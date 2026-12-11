@@ -1,62 +1,48 @@
-# Session Handoff
+# Global Session Handoff (Maintained by Member A — Project Lead)
 
-- **Prepared**: 2026-12-11 14:27 CST (+0800)
-- **From Session**: S007 (Antigravity / Google DeepMind — Gemini)
-- **Archived Copy**: `archive/HANDOFF_2026-12-11_1427_CST.md`
-- **Phase Status**: **Phase 1 Fully Complete** (`Final_project/Lab1/` also cataloged in `VER-010`, left unstaged in Git) — Ready for **Phase 2 (`TASK-007` Ambiguity Resolution & `TASK-008` Kinematics/Frame Alignment)**
-- **Git & Remote State**: Synced with private remote `https://github.com/DiDBro/RDKDC_JHU_2026fall_FInal.git` (`origin/main`); `FinalProject_RDKDC_2026F.pdf`, `Lab1/Lab1_Written/Lab1_Written.pdf`, and `ai_records/S001–S007` Git-ignored; `Final_project/Lab1/` intentionally left untracked pending student authorization (`metadata.yml` & instructor `plot*.m`).
-
----
-
-## 1. Completed Phase 0 & Phase 1 Tasks (All `VERIFIED`)
-
-- **`TASK-001` (`VERIFIED`)**: Multi-agent collaboration infrastructure (`VER-001`, `VER-002`).
-- **`TASK-002` (`VERIFIED`)**: Official requirements & 10 ambiguities extracted into `project_memory/REQUIREMENTS.md` (`VER-004`).
-- **`TASK-003` (`VERIFIED`)**: Local Git & private GitHub `origin/main` integrated with persistent Git workflow in `AGENTS.md` (`VER-003`, `VER-006`, `VER-007`).
-- **`TASK-004` (`VERIFIED`)**: Read-only environment inspection documented in `environment/ENVIRONMENT_STATUS.md` (`VER-008`).
-- **`TASK-005` (`VERIFIED`)**: Authorized read-only inventory of `/home/ubuntu/DDBRO/RDKDC/` & `/home/ubuntu/rdkdc_ws/` documented in `project_memory/RESOURCE_INVENTORY.md`, plus `project_memory/GAP_ANALYSIS.md` and `project_memory/PROJECT_PLAN.md` (`VER-009`).
+- **Prepared**: 2026-12-11 14:50 CST (+0800)
+- **From Session**: S008 (Antigravity / Google DeepMind — Gemini)
+- **Archived Copy**: `archive/HANDOFF_2026-12-11_1450_CST.md`
+- **Phase Status**: **Multi-Member Parallel Collaboration Infrastructure Prepared Locally** (held for Project Owner approval before pushing to `origin`)
+- **Active Local Branches Prepared from Collaboration Baseline**:
+  - `main` (Project Lead integration branch — local S008 checkpoint commit ready for review & push)
+  - `feature/integration` (Member A — Project Lead and Integration)
+  - `feature/kinematics` (Member B — Kinematics and IK)
+  - `feature/rr-control` (Member C — Differential Kinematics and Resolved-Rate Control)
+  - `feature/verification` (Member D — Verification and Documentation)
 
 ---
 
-## 2. Verified Environment & Available Resources
+## 1. What Was Completed in Session S008
 
-- **Environment (`environment/ENVIRONMENT_STATUS.md`)**: Ubuntu 24.04.5 LTS, MATLAB R2025b Update 6 (`/home/ubuntu/DDBRO/RDKDC/MAT/bin/matlab`) with `toolbox/ros` and `toolbox/robotics`, ROS 2 Jazzy (`/opt/ros/jazzy`), `rviz2`, `colcon`, UR ROS 2 packages (`ur_robot_driver`, `ur_description`, `ur_controllers`, `ur_msgs`, `ur_dashboard_msgs`), and built `/home/ubuntu/rdkdc_ws` (`rdkdc` package with both `ur5` and `ur5e` sim & hardware launch files).
-- **Available Course & Lab Code (`project_memory/RESOURCE_INVENTORY.md`)**:
-  - `ur5_interface.m` (verified identical in `rdkdc_ws`, `Lab1_Code`, `Lab2_Code`; supports `switch_to_pendant_control()`, `switch_to_ros_control()`, `get_current_joints()`, `move_joints()`, `move_joints_vel()`, `activate_pos_control()`, `activate_vel_control()`, `enable_freedrive()`, `speed_limit = 0.25`).
-  - `tf_frame.m` (course version in `rdkdc_ws` + Lab 2 direct-TF variant in `Lab2_Code`).
-  - 10 verified Lab 1–2 $SE(3)$/$SO(3)$ functions (`ROTX/Y/Z`, `SKEW3/6`, `EXPCR`, `EXPCF`, `FINV`, `EULERXYZ/INV`) + plotting helpers (`plotf`..`plotv4`) + `lab2_robot_poses.m` (URDF-based) + RViz configs (`view_robot.rviz`, `lab2_preview.rviz`, `screwvis.rviz`).
-  - Prior Lab 2 verification evidence (`Lab2_Written/RESULTS_SUMMARY.json`) confirming end-to-end MATLAB R2025b + ROS 2 Jazzy + `ur5e_simulation.launch.py` works on this host.
-
----
-
-## 3. Critical Missing Dependencies & Blockers
-
-1. **`ISS-004` (Hard Blocker — Missing Lab 3 / Kinematics / RR Files)**: Not present under `/home/ubuntu/DDBRO/RDKDC/` or `/home/ubuntu/rdkdc_ws/` (do NOT assume nonexistent elsewhere):
-   - `Lab3_Work` / Lab 3 handout (UR5e link dimensions)
-   - Instructor-provided `urInvKin.m` / `ur5InvKin.m` and FK-vs-IK Test Function
-   - Analytical Forward Kinematics (`ur5FwdKin.m` / `urFwdKin.m`)
-   - Spatial & Body Jacobians
-   - Prior Resolved-Rate Control MATLAB code (`ur5RRcontrol.m`)
-   - Ryan Keating (2014) UR5 Inverse Kinematics paper `[1]`
-2. **`ISS-006` / `TASK-007` (High — Specification Ambiguities)**: Resolve with instructor/TAs:
-   - `AMB-01`: 2 control modes (RR, IK) vs. Page 6's *"all three algorithm cases"*.
-   - `AMB-04`: Bare `tool0` vs. pen gripper (`pen_tip`; `122.28 mm` marked `SHOULD MEASURE`).
-   - `AMB-06` & `AMB-08`: Hardware model (`ur5` vs. `ur5e`), team number (`TEAM#`), member initials/workload split (4 members listed in `README.md`), exact Dec. 16 demo slot.
-   - `AMB-02`, `AMB-03`, `AMB-07`, `AMB-09`, `AMB-10`: Teaching `(1)` & computing `(2)` from `(end)`; numeric safety/error thresholds; physical cube measurements; AI PDF bundling format.
-3. **`ISS-009` (Medium — Integration Hazards)**:
-   - Actual class name is `ur5_interface` (not `ur_interface`).
-   - Lab 1–2 `SKEW6.m`/`EXPCF.m` use $\xi = [\omega; v]$ ordering (check consistency against Murray–Li–Sastry $[v; \omega]$!).
-   - `tf_frame.m` differs between `rdkdc_ws` and `Lab2_Code`.
-   - Conda `python3` (`3.13.11`) shadows system `/usr/bin/python3` (`3.12.3`) used by ROS 2 Jazzy.
-4. **`ISS-005` / `TASK-006`**: Export complete client-UI chat transcripts (`S001`–`S006`) for `REQ-AI-02` PDF submission, **redacting Turn 4's revoked token**.
+- Fast-forwarded local `main` to preserve owner's remote commit `9539412`.
+- Refactored `README.md` into a clean team-facing collaboration README.
+- Upgraded `AGENTS.md` for parallel multi-member development + per-member sequential agent handoffs.
+- Expanded `.gitignore` to exclude historical laboratory resources (`Lab1/`–`Lab3/`, `Lab*_Work/`, `metadata.yml`) in addition to restricted PDFs, unauthorized instructor code, secrets, and private AI transcripts.
+- Created:
+  - `.github/PULL_REQUEST_TEMPLATE.md`
+  - `project_memory/TEAM_ASSIGNMENTS.md`
+  - `project_memory/INTERFACES.md` *(intentionally unfilled template requiring human approval)*
+  - `project_memory/CONTRIBUTION_MATRIX.md`
+  - `members/member_{a,b,c,d}/{STATE.md,TASKS.md,HANDOFF.md,WORKLOG.md}`
+- Created clean local checkpoint commit on `main` and initialized the 4 feature branches from that baseline without overwriting existing branches, force-pushing, or auto-merging unreviewed work.
 
 ---
 
-## 4. Mandatory Startup & Next Actions for Session S007 (Phase 2)
+## 2. Immediate Project Owner (Member A) Actions Required (`ISS-010`)
 
-1. Follow `AGENTS.md` Section 4: read project memory, run `git status --ignored --short`, `git log --oneline -n 5`, and verify `origin/main` sync.
-2. **Wait for Student Inputs on `ISS-004` & `TASK-007`**:
-   - Once the student provides/places missing Lab 3 / `urInvKin.m` / FK / Jacobian / RR files (keeping unauthorized instructor files Git-ignored) and confirms TA/team answers to `AMB-01`–`AMB-10`, log approved decisions in `DECISIONS.md` and update `RESOURCE_INVENTORY.md` + `GAP_ANALYSIS.md`.
-3. **Guide `TASK-008` (Socratic / Conceptual Only — No Assignment Code!)**:
-   - Support the student in verifying coordinate-frame alignment (`base_link`, `tool0`, `S`, `T`, optional `pen_tip`), twist-ordering consistency (`[omega; v]` vs. `[v; omega]`), and running the instructor's FK-vs-IK Test Function before moving to Phase 3 (`TASK-009`–`TASK-012`).
-4. **Strict Reminders**: Enforce `AGENTS.md` Section 2 (no assignment code/solutions/pseudocode), Section 8 (read-only robot safety; RViz ≠ physical safety), and Sections 10–11 (explicit staging, no secrets/restricted files, push approved checkpoints to `origin/main`).
+1. **Review & Approve S008 Checkpoint Push**: Inspect `git log --oneline --decorate -n 5`, `README.md`, `AGENTS.md`, `project_memory/TEAM_ASSIGNMENTS.md`, and `project_memory/INTERFACES.md`. Once approved, authorize pushing `main` and the four feature branches to `origin`:
+   `git push origin main feature/integration feature/kinematics feature/rr-control feature/verification`
+2. **Assign Human Names to Roles A–D & Set `TEAM#`**: Update `project_memory/TEAM_ASSIGNMENTS.md` and `CONTRIBUTION_MATRIX.md` mapping `Chuhan Zhang`, `Di Xiao`, `Zixuan Chen`, and `Ruihan Zhang` to Members A, B, C, D.
+3. **Locate Missing Lab 3 / Kinematics / RR Resources (`ISS-004`)**: Retrieve `urInvKin.m`, Lab 3 UR5e link dimensions, FK-vs-IK Test Function, analytical FK, Spatial/Body Jacobians, prior Resolved-Rate Control code, and Keating `[1]` (keeping historical lab folders and unauthorized instructor files Git-ignored).
+4. **Resolve TA Ambiguities (`TASK-007` / `ISS-006`)**: Clarify `AMB-01` (2 vs. 3 algorithm cases), `AMB-04` (bare `tool0` vs. pen gripper), `AMB-06` (UR5 vs. UR5e), `AMB-08` (demo slot), and `AMB-10` (AI transcript PDF bundling).
+5. **Freeze `project_memory/INTERFACES.md`**: Have all 4 human members fill in and sign off on frames, units, twist ordering (`[w; v]` vs. `[v; w]`), module function signatures, safety thresholds, and `results/` logging format before parallel coding starts.
+
+---
+
+## 3. Parallel Onboarding Rules for All 4 Members & Future Agents
+
+- **Startup (`AGENTS.md` Sec. 4)**: Identify your member role (`member_a`..`member_d`) and branch; read `AGENTS.md`, global `project_memory/{STATE,HANDOFF,TASKS,TEAM_ASSIGNMENTS,INTERFACES}.md`, AND your own `members/member_<x>/{STATE,HANDOFF,TASKS}.md`.
+- **Workspace Isolation**: Each member must work in their **own separate Git clone** or an **isolated `git worktree`** on their assigned feature branch (`feature/integration`, `feature/kinematics`, `feature/rr-control`, or `feature/verification`).
+- **Global Memory Protection**: Members B, C, D and their agents must **never** directly overwrite shared global `project_memory/STATE.md`, `TASKS.md`, or `HANDOFF.md`; propose global/interface updates via Pull Request for Member A's review.
+- **Academic Integrity & Robot Safety**: Never generate assignment code/solutions/pseudocode (`AGENTS.md` Sec. 2); default to read-only robot inspection and never launch hardware motion (`AGENTS.md` Sec. 8); archive all AI prompts/answers locally under `ai_records/` (redacting Turn 4's revoked token before compiling the final report PDF).

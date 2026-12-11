@@ -1,8 +1,8 @@
 # ==============================================================================
 # RDKDC Final Project (.gitignore)
-# Excludes credentials, restricted course materials, unauthorized instructor
-# code, private AI transcripts, personal info, temporary files, and generated
-# MATLAB / ROS 2 / build / simulation artifacts.
+# Excludes historical laboratory resources, restricted course materials,
+# unauthorized instructor code, private AI transcripts, credentials/secrets,
+# personal info, temporary files, and generated MATLAB / ROS 2 / build artifacts.
 # ==============================================================================
 
 # --- Credentials, Tokens & Environment Secrets ---
@@ -22,6 +22,18 @@
 *password*
 id_rsa*
 id_ed25519*
+
+# --- Historical Laboratory & Homework Resources ---
+# Prevent accidental distribution of historical lab folders, submission bundles,
+# and Gradescope metadata (e.g., Lab1/, Lab2/, Lab3/, Lab*_Work/, metadata.yml).
+Lab1/
+Lab2/
+Lab3/
+Lab*_Work/
+Lab*_Code/
+Lab*_Written/
+HW*/
+metadata.yml
 
 # --- Restricted Instructor-Provided PDFs & Course Materials ---
 FinalProject_RDKDC_2026F.pdf

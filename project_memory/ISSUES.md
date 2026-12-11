@@ -103,3 +103,19 @@
   4. **Conda Python 3.13 vs. ROS 2 Jazzy Python 3.12**: Default `python3` in `PATH` is `/home/ubuntu/miniconda3/bin/python3` (`3.13.11`), while ROS 2 Jazzy targets `/usr/bin/python3` (`3.12.3`). Deactivate Conda (or pass `-DPython3_EXECUTABLE=/usr/bin/python3` to `colcon`) if ROS 2 Python issues occur.
 - **Next Action**: Account for all four caveats during `TASK-008`–`TASK-013`.
 
+---
+
+## ISS-010 — Multi-Member Migration Follow-Ups Pending Project Owner / Team Action
+
+- **Severity**: Medium (Required before parallel coding starts)
+- **Status**: OPEN
+- **Logged**: 2026-12-11 (S008)
+- **Details**:
+  1. **`README.md` Replacement of `9539412` Prompt Text**: Remote commit `9539412` (`origin/main`) contained the raw upgrade prompt text appended to `README.md`. Commit `9539412` was preserved verbatim via fast-forward merge, and `README.md` was then refactored into a clean team-facing collaboration README; project owner should review `README.md` before pushing.
+  2. **Role-to-Member Mapping & `TEAM#` Unassigned**: `README.md` lists four names (`Chuhan Zhang`, `Di Xiao`, `Zixuan Chen`, `Ruihan Zhang`), but which individual corresponds to Member A, B, C, or D (and official `TEAM#`) has not been confirmed; left as `[TBD]` in `project_memory/TEAM_ASSIGNMENTS.md` and `CONTRIBUTION_MATRIX.md`.
+  3. **`INTERFACES.md` Unfilled & Unapproved**: `project_memory/INTERFACES.md` is intentionally an unfilled template requiring human team agreement and sign-off before parallel coding (`TASK-008`–`TASK-012`).
+  4. **Local Checkpoint & Feature Branches Pending Push Approval**: The S008 infrastructure checkpoint on `main` and the four feature branches (`feature/integration`, `feature/kinematics`, `feature/rr-control`, `feature/verification`) are prepared locally and held for the project owner's review before pushing to `origin`.
+  5. **Historical `Lab1/` Folder Now Git-Ignored**: Adding `Lab1/` (and `Lab2/`, `Lab3/`, `metadata.yml`, etc.) to `.gitignore` cleanly shields the existing local `Final_project/Lab1/` directory from accidental distribution without modifying or deleting any file inside it.
+- **Next Action**: Project owner to review the local S008 checkpoint (`main` + 4 feature branches), approve pushing them to `origin`, fill in `TEAM_ASSIGNMENTS.md`, and coordinate team sign-off on `INTERFACES.md`.
+
+

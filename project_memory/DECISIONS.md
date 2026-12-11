@@ -58,5 +58,22 @@
   - Authorized creation of `environment/ENVIRONMENT_STATUS.md`, updated `project_memory/RESOURCE_INVENTORY.md`, `project_memory/GAP_ANALYSIS.md`, and `project_memory/PROJECT_PLAN.md`, with mandatory requirements strictly prioritized ahead of extra credit (`TASK-016`).
 - **Rationale**: Establishes a verified baseline of available course code, software toolchains, and exact resource gaps before the student begins Phase 2/3 design and implementation.
 
+---
+
+## DEC-005 — Upgrade to Multi-Member Parallel Collaboration Architecture
+
+- **Date / Time**: 2026-12-11 14:46–14:51 CST (+0800)
+- **Session**: S008
+- **Status**: Approved (Student-directed upgrade in S008; infrastructure checkpoint prepared locally for owner push approval)
+- **Decision**:
+  - Upgrade from single-owner sequential workflow to a 4-member parallel workflow (Member A: Project Lead & Integration; Member B: Kinematics & IK; Member C: Differential Kinematics & RR Control; Member D: Verification & Documentation).
+  - Preserve all verified Phase 0/1 project memory, Git history (including owner's remote commit `9539412`), academic integrity rules, and robot safety rules.
+  - Isolate per-member memory under `members/member_{a,b,c,d}/{STATE,TASKS,HANDOFF,WORKLOG}.md` and enforce global ownership (Member A maintains global `STATE.md`, `TASKS.md`, `HANDOFF.md`; non-Lead members propose global/interface updates via Pull Request using `.github/PULL_REQUEST_TEMPLATE.md`).
+  - Add `project_memory/TEAM_ASSIGNMENTS.md`, unfilled human-approval template `project_memory/INTERFACES.md`, and `project_memory/CONTRIBUTION_MATRIX.md`.
+  - Expand `.gitignore` to exclude historical laboratory directories (`Lab1/`–`Lab3/`, `Lab*_Work/`, `Lab*_Code/`, `Lab*_Written/`, `HW*/`, `metadata.yml`) in addition to restricted PDFs, unauthorized instructor code, secrets, and private AI transcripts.
+  - Prepare four feature branches (`feature/integration`, `feature/kinematics`, `feature/rr-control`, `feature/verification`) from the approved collaboration baseline on `main` without overwriting existing branches, force-pushing, or auto-merging unreviewed changes.
+- **Rationale**: Enables all four team members to develop and verify modules concurrently in isolated clones/worktrees without colliding on shared project memory or violating course privacy/integrity policies.
+
+
 
 
