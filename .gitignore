@@ -1,0 +1,79 @@
+# ==============================================================================
+# RDKDC Final Project (.gitignore)
+# Excludes credentials, restricted course materials, private AI transcripts,
+# temporary files, and generated build/simulation artifacts.
+# ==============================================================================
+
+# --- Credentials & Secrets ---
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*secret*
+*token*
+*credential*
+id_rsa*
+id_ed25519*
+
+# --- Restricted Course Materials ---
+FinalProject_RDKDC_2026F.pdf
+*.pdf
+*.pptx
+*.docx
+
+# --- Private AI Interaction Transcripts ---
+# Keep SESSION_INDEX.md tracked as project-management metadata; exclude all
+# individual session transcripts and raw exports under ai_records/.
+ai_records/*
+!ai_records/SESSION_INDEX.md
+
+# --- Temporary, Backup & Editor Files ---
+*~
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# --- MATLAB Temporary & Generated Files ---
+*.asv
+*.m~
+*.autosave
+*.mex*
+*.slxc
+slprj/
+
+# --- ROS 2 / Colcon / Python Generated Artifacts ---
+build/
+install/
+log/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+*.bag
+*.db3
+*.mcap
+
+# --- LaTeX / Report Build Artifacts ---
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# --- Large Media Recordings (Keep Local Unless Explicitly Approved) ---
+*.mp4
+*.mov
+*.avi
+*.mkv
