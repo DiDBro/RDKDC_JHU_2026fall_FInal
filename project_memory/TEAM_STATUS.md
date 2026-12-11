@@ -12,7 +12,7 @@ Updated: 2026-12-11T14:53:38.927394+08:00 · Maintainer: project owner until a l
 ## Global summary
 
 - Phase 1 inspection remains verified by its existing evidence; no new technical achievements claimed.
-- Collaboration bootstrap: documentation complete; final validation/publication pending (`TASK-017`, `VER-012`).
+- Collaboration bootstrap: VERIFIED (`TASK-017`, `VER-012`); checkpoint `a473ff728255470f91f501ca76fcc6582db46311` matched on all five local/remote branches.
 - Technical prerequisites: `ISS-004`, `ISS-006`, `ISS-009`; shared interface agreement unapproved.
 - Transcript completeness: `ISS-005`; see local archives and tracked index.
 - Branch protection: unverified, not configured by this session. Review policy is documented but server enforcement is not claimed.

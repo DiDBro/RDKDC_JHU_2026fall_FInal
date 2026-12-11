@@ -12,7 +12,7 @@ Completed English onboarding README; corrected universal/provider protocols; add
 
 - Approved target: `https://github.com/DiDBro/RDKDC_JHU_2026fall_FInal.git`; private visibility verified through authenticated metadata without credential disclosure.
 - Starting remote `main`: `953941210819affc27eb3c2c54b9fc32fa93a462`; starting local branches all `e4366fd`.
-- Infrastructure validation and publication: pending final checks in `VER-012`; record actual checkpoint and live remote hashes before declaring sync complete.
+- Infrastructure validation and publication VERIFIED in `VER-012`: checkpoint `a473ff728255470f91f501ca76fcc6582db46311` matched local and live remote main plus all four feature branches. Worktree was clean. This follow-up receipt records that observed result; use Git for its own commit hash and the latest live refs.
 - Existing feature branches must retain history. Only fast-forward them after checking no divergent local/remote work; never force-push.
 - Direct-to-main bootstrap is expressly authorized in this request (`DEC-006`). Future shared changes require reviewed PRs. Branch protection unverified; permissions unchanged.
 
@@ -28,4 +28,4 @@ Completed English onboarding README; corrected universal/provider protocols; add
 
 Read `AGENTS.md`, current global/member memory and relevant evidence. Reuse Phase 1 inspections. Check Git status and live upstream before modifying anything. This owner session has no member slot assignment. Stop after collaboration infrastructure; do not infer permission for technical work or access-control changes.
 
-Archived copy: `archive/HANDOFF_OWNER-20261211T145338+0800-9b0cff9c.md`.
+Initial snapshot: `archive/HANDOFF_OWNER-20261211T145338+0800-9b0cff9c.md`. Final synchronization-receipt snapshot: `archive/HANDOFF_OWNER-20261211T145338+0800-9b0cff9c_sync_receipt.md`.

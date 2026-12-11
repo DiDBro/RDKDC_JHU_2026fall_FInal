@@ -4,7 +4,7 @@
 - Session: `OWNER-20261211T145338+0800-9b0cff9c` (OpenAI Codex; owner-authorized infrastructure maintenance, no member slot assigned).
 - Project: JHU EN.530.646 RDKDC, Fall 2026, UR5(e) robotic manipulation / push-and-place.
 - Deadline: December 16, 2026, midnight Eastern Time; exact demo slot remains unconfirmed.
-- Current phase: Phase 1 findings preserved. Collaboration infrastructure corrected and awaiting final validation/publication in this session. Technical Phase 2 remains gated by resources and human decisions.
+- Current phase: Phase 1 findings preserved. Collaboration infrastructure validated and published; TASK-017 VERIFIED. Technical Phase 2 remains gated by resources and human decisions.
 
 ## Verified baseline and provenance
 
@@ -21,12 +21,12 @@
 - Global state is maintained by the owner/designated lead; member progress belongs to its corresponding member. One writer per isolated working tree, coordinated shared interfaces, reviewed integration into `main`.
 - Member templates now contain current/completed/remaining work, dependencies, modified files, evidence, issues, checkpoints and next-agent instructions.
 - `INTERFACES.md` is unfilled. Agent-generated infrastructure is not credited as student technical implementation.
-- This bootstrap publication is explicitly authorized by the owner (`DEC-006`); future `main` changes require review. Final synchronization evidence will be appended to `VERIFICATION.md` and recorded in the handoff.
+- This bootstrap publication is explicitly authorized by the owner (`DEC-006`); future `main` changes require review. Checkpoint `a473ff728255470f91f501ca76fcc6582db46311` was verified identical on local/remote main and all four feature branches; see VER-012. This metadata-only receipt follows that verified checkpoint.
 
 ## Tasks and unresolved issues
 
 - Previously verified: `TASK-001`–`TASK-005`. `TASK-006` archival remains `IN_PROGRESS`.
-- `TASK-017`: infrastructure correction and publication in progress; readiness requires actual validation and remote evidence.
+- `TASK-017`: VERIFIED — infrastructure checks passed and five remote branch hashes matched (VER-012). Member onboarding/interface approvals remain pending.
 - `ISS-004`: missing Lab 3/IK/FK/Jacobian/RR/reference resources remain unresolved. The interrupted Phase 1.5 search did not recover them or close the issue.
 - `ISS-006`: specification ambiguities and hardware/demo decisions remain open.
 - `ISS-009`: class naming, twist ordering, differing helper copies and Python environment hazards remain open.
@@ -34,4 +34,4 @@
 
 ## Next actions
 
-Finish infrastructure validation/publication, then stop. Owner next approves provisional roster/lead/branches and initial tasks. The team subsequently resolves resource and specification blockers and agrees interfaces before dependent technical work. No detailed technical allocation, assignment code, source repair, controller launch or motion occurred in this session.
+Infrastructure work is complete; stop here. Owner next approves provisional roster/lead/branches and initial tasks. The team subsequently resolves resource and specification blockers and agrees interfaces before dependent technical work. No detailed technical allocation, assignment code, source repair, controller launch or motion occurred in this session.

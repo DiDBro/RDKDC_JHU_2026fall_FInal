@@ -220,3 +220,14 @@
 - Fourteen ignore samples passed, including nested historical labs, course source, archive files, credentials, generated output and private transcripts. SESSION_INDEX.md remains trackable.
 - Pattern-based credential scan of tracked/proposed content and pending commit passed (a screening check, not a guarantee of absence). No matched values emitted. Reviewed diffs and paths for permitted infrastructure scope.
 - `git diff --check` passed. No MATLAB/ROS/robot tests were executed because this change is collaboration documentation only.
+
+
+### VER-012 verified checkpoint synchronization — 2026-12-11T15:02:12.236321+08:00
+
+- Infrastructure commit: `a473ff728255470f91f501ca76fcc6582db46311` (`[Owner][TASK-017] Complete provisional collaboration infrastructure`); S008 commit `e4366fd` preserved as parent history.
+- Rechecked live remote: only main at `9539412` before first push, no existing remote feature branches. Normal push advanced main to the infrastructure checkpoint.
+- Inspected all four existing local feature branches at `e4366fd`; each was fast-forwarded using `git merge --ff-only main`. No reset, forced branch replacement, destructive operation or conflict resolution used.
+- Atomic feature publication created `feature/integration`, `feature/kinematics`, `feature/rr-control`, `feature/verification` and set their upstreams.
+- `git ls-remote origin 'refs/heads/*'` then returned exactly the same full checkpoint hash for main and all four feature branches. Each local ref matched; working tree was clean.
+- TASK-017 is VERIFIED for infrastructure and synchronization. This metadata-only follow-up receipt records the observed checkpoint; the receipt's own final push/hash audit is retained locally in `ai_records/OWNER-20261211T145338+0800-9b0cff9c/final_sync.json` and reported in chat.
+- Technical readiness remains gated by ISS-004/006/009 and human interface approval; no technical tests or robot operation occurred.

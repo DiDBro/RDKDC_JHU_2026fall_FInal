@@ -129,3 +129,8 @@
 - Required owner action: designate lead, approve four-member configuration and identities, assign branch/file scopes and initial tasks; humans then approve shared interfaces.
 - Server-side branch protection is unverified and was not configured; no access controls changed. Owner may separately authorize a future enforcement review.
 - `ISS-004`, `ISS-006`, `ISS-009` remain OPEN; this infrastructure change provides no evidence to close technical blockers. `ISS-005` remains OPEN pending complete transcript exports.
+
+
+### ISS-010 publication update — 2026-12-11T15:02:12.236321+08:00
+
+Infrastructure publication is resolved: `a473ff728255470f91f501ca76fcc6582db46311` verified on main and all four feature branches (`VER-012`). Remaining ISSUE status stays OPEN solely for owner onboarding/lead/branch assignments and human interface approvals. No additional push approval is required for this authorized bootstrap; future shared work follows PR review policy.
