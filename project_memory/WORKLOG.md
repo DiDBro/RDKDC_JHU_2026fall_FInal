@@ -20,3 +20,46 @@
   9. Verified resulting directory structure and untouched state of `FinalProject_RDKDC_2026F.pdf` via read-only commands, recorded evidence in `VERIFICATION.md`, and archived a timestamped copy of `HANDOFF.md` under `archive/`.
 - **Provenance**: All newly created files in S001 are agent-generated project-management infrastructure based on student-supplied protocol text (`AGENTS.md`). `FinalProject_RDKDC_2026F.pdf` is an unmodified instructor-provided resource. No student assignment code or experimental results exist in this directory yet.
 - **Outcome**: Infrastructure initialized and verified; ready for Session S002 to parse `FinalProject_RDKDC_2026F.pdf` and plan concrete deliverables.
+
+---
+
+## Session S002 — 2026-12-11 13:38–13:45 CST (+0800)
+
+- **Agent**: Antigravity (Google DeepMind / Gemini)
+- **Objective**: Execute Phase 1 — Specification and Resource Analysis (`TASK-003` local Git initialization & initial checkpoint, `TASK-002` local specification extraction into `REQUIREMENTS.md`, and start `TASK-005` workspace resource inventory into `RESOURCE_INVENTORY.md`) without generating assignment code/solutions or uploading restricted materials.
+- **Actions Performed**:
+  1. Completed Mandatory Session Initialization (`AGENTS.md` Sec. 4): read `AGENTS.md`, `STATE.md`, `HANDOFF.md`, `TASKS.md`, `ISSUES.md`, `DECISIONS.md`, `VERIFICATION.md`, `ai_records/SESSION_INDEX.md`, and checked workspace & Git status.
+  2. Completed `TASK-003`: verified no parent Git repo, created `.gitignore` excluding credentials, restricted PDFs/course materials, private AI transcripts (`ai_records/*` except `SESSION_INDEX.md`), temp files, and build artifacts; ran `git init` locally (no remote); verified ignore behavior; committed initial checkpoint **`c98c178`** containing the 13 permitted Phase 0 project-management files (`VER-003`, `DEC-002`).
+  3. Completed `TASK-002`: locally inspected `FinalProject_RDKDC_2026F.pdf` (6 pages) via `pdfinfo`, page-by-page `pdftotext`, and rendered PNG visual verification (in external scratch directory, never uploaded externally) (`VER-004`). Created `project_memory/REQUIREMENTS.md` distinguishing `[MANDATORY]`, `[INSTRUCTOR RECOMMENDATION / HINT]`, `[OPTIONAL / EXTRA CREDIT]`, and `[AGENT RECOMMENDATION]`, with exact page/section citations and 10 ambiguities (`AMB-01`–`AMB-10`).
+  4. Started `TASK-005`: ran read-only inventory of accessible workspace `/home/ubuntu/DDBRO/RDKDC/Final_project` (`VER-005`) and created `project_memory/RESOURCE_INVENTORY.md` without modifying, moving, or assuming external files do not exist.
+  5. Updated `STATE.md`, `TASKS.md` (adding requirement-linked tasks `TASK-007`–`TASK-016`), `DECISIONS.md`, `ISSUES.md`, `VERIFICATION.md`, `HANDOFF.md`, `archive/HANDOFF_2026-12-11_1343_CST.md`, `ai_records/SESSION_INDEX.md`, and `ai_records/S002_2026-12-11.md`.
+- **Outcome**: Phase 1 deliverables complete and ready for student review; stopped before Phase 2 per instructions.
+
+---
+
+## Session S003 — 2026-12-11 13:46–13:50 CST (+0800)
+
+- **Agent**: Antigravity (Google DeepMind / Gemini)
+- **Objective**: Execute `TASK-003` — Git and GitHub Integration (`https://github.com/DiDBro/RDKDC_JHU_2026fall_FInal.git`), subject to mandatory preflight visibility verification and security restrictions.
+- **Actions Performed**:
+  1. Completed Mandatory Session Initialization (`AGENTS.md` Sec. 4): read `AGENTS.md` and all active `project_memory/` files; inspected local Git state (`master` at `c98c178`, no remotes, Phase 1 files uncommitted, restricted PDF and AI transcripts ignored).
+  2. Ran unauthenticated GitHub API visibility check (`curl -sS -i https://api.github.com/repos/DiDBro/RDKDC_JHU_2026fall_FInal`): observed **`HTTP/2 404 Not Found`** (confirms repo is not public, but cannot alone confirm private existence vs. nonexistent URL/typo).
+  3. Ran non-interactive `GIT_TERMINAL_PROMPT=0 git ls-remote https://github.com/DiDBro/RDKDC_JHU_2026fall_FInal.git`: failed with exit `128` (`fatal: could not read Username for 'https://github.com': terminal prompts disabled`), confirming GitHub HTTPS credentials are not configured on this host (`gh` CLI not installed; `ssh`, `git-credential-cache`, `git-credential-store` available).
+  4. **Enforced Section 1 Stop-Gate**: Halted prior to modifying `.gitignore` or `AGENTS.md`, adding `origin`, renaming `master`→`main`, creating new commits, or pushing.
+  5. Updated `VERIFICATION.md` (`VER-006`), `ISSUES.md` (`ISS-008`), `DECISIONS.md` (`DEC-003`), `TASKS.md` (`TASK-003` → `BLOCKED`), `STATE.md`, `WORKLOG.md`, `HANDOFF.md`, archived `archive/HANDOFF_2026-12-11_1348_CST.md`, and logged `ai_records/S003_2026-12-11.md` + `ai_records/SESSION_INDEX.md`.
+- **Outcome**: Safely paused at preflight gate; awaiting student private-visibility confirmation and secure local Git authentication.
+
+---
+
+## Session S004 — 2026-12-11 13:58–13:59 CST (+0800)
+
+- **Agent**: Antigravity (Google DeepMind / Gemini)
+- **Objective**: Security halt after a GitHub Personal Access Token was pasted in chat.
+- **Actions Performed**:
+  1. Refused to use, store, echo, or run any Git/network command with the pasted token.
+  2. Logged a strictly redacted archival note in `ai_records/S004_2026-12-11.md` and `ai_records/SESSION_INDEX.md`.
+  3. Instructed the student to immediately revoke the exposed token on GitHub and authenticate locally in their own terminal outside chat.
+- **Outcome**: No repository or remote changes performed; `TASK-003` remains `BLOCKED` on `ISS-008`.
+
+
+

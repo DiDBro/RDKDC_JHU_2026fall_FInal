@@ -1,33 +1,57 @@
 # ==============================================================================
 # RDKDC Final Project (.gitignore)
-# Excludes credentials, restricted course materials, private AI transcripts,
-# temporary files, and generated build/simulation artifacts.
+# Excludes credentials, restricted course materials, unauthorized instructor
+# code, private AI transcripts, personal info, temporary files, and generated
+# MATLAB / ROS 2 / build / simulation artifacts.
 # ==============================================================================
 
-# --- Credentials & Secrets ---
+# --- Credentials, Tokens & Environment Secrets ---
 .env
 .env.*
+.netrc
 *.pem
 *.key
+*.p8
 *.p12
 *.pfx
+*.jks
+*.kdbx
 *secret*
 *token*
 *credential*
+*password*
 id_rsa*
 id_ed25519*
 
-# --- Restricted Course Materials ---
+# --- Restricted Instructor-Provided PDFs & Course Materials ---
 FinalProject_RDKDC_2026F.pdf
 *.pdf
 *.pptx
 *.docx
+*.doc
 
-# --- Private AI Interaction Transcripts ---
-# Keep SESSION_INDEX.md tracked as project-management metadata; exclude all
-# individual session transcripts and raw exports under ai_records/.
+# --- Unauthorized Instructor-Provided Source Code & Archives ---
+# Keep unauthorized instructor-provided source code or third-party bundles
+# out of version control unless explicitly authorized by the student/course.
+instructor_provided/
+third_party/
+references/*.m
+references/*.py
+references/*.zip
+references/*.tar
+references/*.tar.gz
+references/*.tgz
+
+# --- Complete Private AI Interaction Transcripts ---
+# Keep SESSION_INDEX.md tracked as non-sensitive project-management metadata;
+# exclude all individual session transcripts and raw exports under ai_records/.
 ai_records/*
 !ai_records/SESSION_INDEX.md
+
+# --- Personal or Sensitive Information ---
+personal/
+*private*
+*.private.*
 
 # --- Temporary, Backup & Editor Files ---
 *~
@@ -41,13 +65,17 @@ Thumbs.db
 .vscode/
 .idea/
 
-# --- MATLAB Temporary & Generated Files ---
+# --- MATLAB Temporary Files & Caches ---
 *.asv
 *.m~
 *.autosave
 *.mex*
 *.slxc
+*.mlappinstall
 slprj/
+.matlab/
+matlab_crash_dump.*
+java.log.*
 
 # --- ROS 2 / Colcon / Python Generated Artifacts ---
 build/
@@ -72,7 +100,7 @@ __pycache__/
 *.synctex.gz
 *.toc
 
-# --- Large Media Recordings (Keep Local Unless Explicitly Approved) ---
+# --- Unnecessary Generated & Large Media Artifacts ---
 *.mp4
 *.mov
 *.avi

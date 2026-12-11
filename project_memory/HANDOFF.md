@@ -1,54 +1,56 @@
 # Session Handoff
 
-- **Prepared**: 2026-12-11 13:32 CST (+0800)
-- **From Session**: S001 (Antigravity / Google DeepMind — Gemini)
-- **Archived Copy**: `archive/HANDOFF_2026-12-11_1332_CST.md`
+- **Prepared**: 2026-12-11 13:48 CST (+0800)
+- **From Session**: S003 (Antigravity / Google DeepMind — Gemini)
+- **Archived Copy**: `archive/HANDOFF_2026-12-11_1348_CST.md`
+- **Current Git State**: Local-only Git repository on branch **`master`**, latest commit **`c98c178f88badb34fd8fa21c93595c97b7d82af2`** (13 Phase 0 files); **no remote configured** (`git remote -v` empty); Phase 1 & S003 project-memory changes uncommitted in working tree; restricted files (`FinalProject_RDKDC_2026F.pdf`, `ai_records/S001–S003`) confirmed ignored (`!!`).
 
 ---
 
-## 1. Current Status Summary
+## 1. Session S003 Outcome (`TASK-003` Preflight Stop-Gate)
 
-Persistent multi-agent collaboration infrastructure has been initialized in `/home/ubuntu/DDBRO/RDKDC/Final_project` without modifying any existing files or creating a Git repository:
+`TASK-003` (GitHub remote integration to `https://github.com/DiDBro/RDKDC_JHU_2026fall_FInal.git`) **stopped at Section 1 Preflight** per explicit instruction (*"Stop and report if repository visibility cannot be confirmed as private"*):
 
-- `AGENTS.md` stores the complete verbatim permanent operating protocol.
-- `CLAUDE.md` and `GEMINI.md` direct respective agents to follow `AGENTS.md`.
-- `project_memory/` contains `STATE.md`, `TASKS.md`, `HANDOFF.md`, `WORKLOG.md`, `DECISIONS.md`, `ISSUES.md`, and `VERIFICATION.md`.
-- `ai_records/` contains `SESSION_INDEX.md` and `S001_2026-12-11.md`.
-- Organizational directories `archive/`, `environment/`, `references/`, `results/`, and `report/` are created (with a timestamped handoff copy in `archive/`).
-- `FinalProject_RDKDC_2026F.pdf` (24,080,197 bytes) remains untouched in the project root.
+- **Unauthenticated GitHub API check (`VER-006`)**: `GET https://api.github.com/repos/DiDBro/RDKDC_JHU_2026fall_FInal` returned **`HTTP/2 404 Not Found`**. This confirms the repository is **not public**, but cannot distinguish between a **private** repo and a **nonexistent** repo/typo (note capital `I` in `FInal`).
+- **Remote ref check (`VER-006`)**: `GIT_TERMINAL_PROMPT=0 git ls-remote https://github.com/DiDBro/RDKDC_JHU_2026fall_FInal.git` failed with **`fatal: could not read Username for 'https://github.com': terminal prompts disabled`**.
+- **No destructive or premature changes made**: Did NOT add `origin`, did NOT edit `AGENTS.md`, did NOT rename `master`, did NOT create a new commit, and did NOT push.
 
 ---
 
-## 2. Mandatory Startup Checklist for Next Agent (Session S002)
+## 2. Mandatory Startup Checklist for Next Agent (Session S004)
 
 Per `AGENTS.md` Section 4:
-1. Read `AGENTS.md`.
-2. Read `project_memory/STATE.md`, `project_memory/HANDOFF.md`, `project_memory/TASKS.md`.
-3. Review open entries in `project_memory/ISSUES.md`, `project_memory/DECISIONS.md`, and `project_memory/VERIFICATION.md`.
-4. Check whether the student has initialized Git or added files since S001 (`ls -la`, `git status` if `.git` exists).
-5. Respect Academic Integrity (`AGENTS.md` Section 2) and Robot Safety (`AGENTS.md` Section 8) at all times.
+1. Read `AGENTS.md`, `project_memory/STATE.md`, `project_memory/HANDOFF.md`, `project_memory/TASKS.md`, `project_memory/ISSUES.md`, `project_memory/DECISIONS.md`, and `project_memory/VERIFICATION.md`.
+2. Inspect `git status --ignored --short`, `git branch -a`, `git log --oneline -n 5`, and `git remote -v`.
+3. Verify whether the student has completed GitHub authentication and confirmed private visibility (`ISS-008`).
 
 ---
 
-## 3. Explicit Next Actions
+## 3. Required Student Decisions & Actions to Unblock `TASK-003`
 
-1. **Recommended Primary Task (`TASK-002`)**: Locally inspect `FinalProject_RDKDC_2026F.pdf` (never upload to external services) to extract:
-   - Official deliverables, deadlines, and grading structure.
-   - Robot model specifics (UR5 vs. UR5e), coordinate frame definitions, kinematic/tool specifications, and safety requirements.
-   - Required MATLAB / ROS 2 / RViz deliverables and report prompts.
-   - Official instructor requirements for AI interaction archival.
-   - Decompose these into concrete, requirement-referenced tasks in `project_memory/TASKS.md` (without generating any assignment solutions or code).
-2. **Student Decisions Needed Before Acting**:
-   - Confirm whether to initialize a local Git repository and `.gitignore` (`TASK-003` / `ISS-002`).
-   - Confirm where any existing student code or instructor starter packages reside (`TASK-005` / `ISS-004`).
-   - Verify or export the complete S001 chat transcript to `ai_records/` (`TASK-006` / `ISS-005`).
-3. **Subsequent Task (`TASK-004`)**: Once requirements are known, run read-only checks of the local MATLAB, ROS 2, RViz, and UR5(e) packages and log verified versions/paths under `environment/`.
+1. **Confirm Private Visibility & Exact URL (`ISS-008`)**: Check GitHub web UI to confirm `DiDBro/RDKDC_JHU_2026fall_FInal` (note capital `I` in `FInal`) exists and has visibility **Private**.
+2. **Authenticate Git Securely Locally (Never Paste Tokens in Chat)**:
+   - Either configure an **SSH key** with GitHub (`git@github.com:DiDBro/RDKDC_JHU_2026fall_FInal.git`), **or**
+   - Configure HTTPS with a **fine-grained Personal Access Token** (scoped only to `RDKDC_JHU_2026fall_FInal`, `Contents: Read and write` + `Metadata: Read-only`) cached locally via `git config --global credential.helper 'cache --timeout=3600'` (or `gh auth login` if installing GitHub CLI).
+3. **Confirm Branch & Commit Scope**:
+   - Local Git already exists on branch `master` at root commit `c98c178`, with Phase 1 + S003 documentation uncommitted in the working tree. Confirm whether to:
+     - Set local `git config user.name` and `git config user.email`,
+     - Rename `master` → `main` (`git branch -M main`),
+     - Tighten `.gitignore` (explicitly adding unauthorized instructor source code / personal info rules) and update `AGENTS.md` Section 4/10/11 with the persistent Git workflow,
+     - Commit those permitted project-management files and push `main` to `origin/main` (after verifying remote history is empty, or stopping to reconcile if non-empty).
+4. **Ongoing Phase 1 Student Actions** (still open):
+   - Provide paths to prior labs/HW/`ur_interface`/`urInvKin.m`/ROS 2 workspace (`TASK-005` / `ISS-004`).
+   - Clarify PDF ambiguities `AMB-01`–`AMB-10` (`TASK-007` / `ISS-006`).
+   - Export/verify complete S001–S003 chat transcripts into `ai_records/` (`TASK-006` / `ISS-005`).
 
 ---
 
-## 4. Constraints & Cautions for Next Agent
+## 4. Explicit Next Actions Once `ISS-008` Is Cleared
 
-- **No Assignment Code / Solutions**: Do NOT write MATLAB/ROS 2 assignment code, mathematical solution derivations, assignment-specific pseudocode, or report answers. Provide only organization, environment inspection, conceptual/Socratic Murray–Li–Sastry guidance, and error explanation.
-- **No Unverified Assumptions**: Do NOT guess DH/PoE parameters, frame definitions, joint ordering, tool offsets, or safety limits before verifying them against `FinalProject_RDKDC_2026F.pdf` and actual local setup.
-- **Read-Only Robot Policy**: Never publish ROS 2 motion commands, run hardware scripts, or modify controller/safety configs.
-- **No Unauthorized File/Git Changes**: Do not move or alter `FinalProject_RDKDC_2026F.pdf` or initialize/commit/push Git without explicit student approval.
+1. **Resume & Complete `TASK-003`**:
+   - Re-verify private visibility (authenticated API or student confirmation + successful `git ls-remote`).
+   - Inspect remote commit history before pushing (if non-empty, preserve both histories and stop for reconciliation approval; never force-push).
+   - Update `.gitignore` per S003 Section 2 rules and review staged files explicitly (no blind `git add .`).
+   - Update `AGENTS.md` with the persistent Git startup/shutdown workflow (S003 Section 4).
+   - Rename `master` → `main` (if approved), create clean checkpoint commit, push `git push -u origin main`, and record commit hash & sync status in `STATE.md`, `TASKS.md`, `VERIFICATION.md`, `DECISIONS.md`, `WORKLOG.md`, and `HANDOFF.md`.
+2. **Proceed to `TASK-004`**: Read-only inspection of MATLAB, ROS 2, RViz, and UR5(e) packages, documented in `environment/`.

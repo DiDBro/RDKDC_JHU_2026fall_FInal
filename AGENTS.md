@@ -61,10 +61,12 @@ At the beginning of every session:
 3. Read project_memory/HANDOFF.md.
 4. Read project_memory/TASKS.md.
 5. Read relevant entries in ISSUES.md, DECISIONS.md, and VERIFICATION.md.
-6. Inspect the current Git status and recent commit history, if available.
-7. Identify existing user changes.
-8. Identify the active task and its dependencies.
-9. Determine which information is verified and which remains uncertain.
+6. Inspect `git status` (including ignored status when relevant).
+7. Inspect recent commits (`git log --oneline -n 5`).
+8. Check the remote synchronization status against `origin/main` (without force-pushing or exposing credentials).
+9. Identify uncommitted user changes.
+10. Identify the active task and its dependencies.
+11. Determine which information is verified and which remains uncertain.
 
 Read additional files only when relevant to the current task.
 
@@ -173,13 +175,17 @@ Preserve all existing user work.
 
 Do not overwrite, delete, reset, or reorganize existing files without authorization.
 
-Do not use destructive Git operations.
+Do not use destructive Git operations (never force-push or rewrite shared history).
 
-Do not automatically push to a remote repository.
+Approved private remote repository: `https://github.com/DiDBro/RDKDC_JHU_2026fall_FInal.git` (`origin`, primary branch `main`).
 
-Do not commit restricted course materials, credentials, or private transcripts to a public repository.
+Future pushes are strictly limited to this approved private repository (`origin/main`) and permitted project files only. Do not add or push to any unapproved or public remote repository.
 
-Create checkpoints only when authorized by the student.
+Do not stage or commit restricted course materials, unauthorized instructor-provided source code, credentials/tokens, complete private AI transcripts, personal/sensitive information, or unnecessary generated/temporary files. Never run `git add .` blindly; inspect `git diff` and the complete staged file list before committing.
+
+Never request, display, log, or store authentication tokens or credentials in commands, logs, project memory, or transcripts.
+
+Create descriptive Git checkpoints for authorized changes and push approved changes to `origin/main`, recording the commit hash and synchronization status in project memory.
 
 ## 11. Mandatory Session Shutdown
 
@@ -190,9 +196,12 @@ Before ending a session:
 3. Append a session entry to WORKLOG.md.
 4. Record new issues and student-approved decisions.
 5. Update VERIFICATION.md when actual evidence exists.
-6. Save all available AI interaction records.
+6. Archive all available AI interaction records locally under `ai_records/` (never commit private transcripts; keep `ai_records/SESSION_INDEX.md` updated).
 7. Update HANDOFF.md with explicit next actions.
-8. Archive a timestamped copy of the handoff.
+8. Archive a timestamped copy of the handoff under `archive/`.
+9. Inspect `git diff` and review all files to be staged for sensitive, credential, or restricted content.
+10. Create a descriptive Git checkpoint for authorized changes (using explicit file staging, not blind `git add .`).
+11. Push approved changes to `origin/main` (only if remote synchronization is clean; never force-push) and record the resulting commit hash and synchronization status.
 
 Do not declare a task completed without evidence.
 
