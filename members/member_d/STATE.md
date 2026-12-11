@@ -1,16 +1,17 @@
-# Member D State — Verification and Documentation
+# Member D — State
 
-- **Role**: Member D — Verification and Documentation
-- **Assigned Student**: `[TBD — Confirm in project_memory/TEAM_ASSIGNMENTS.md]`
-- **Assigned Branch**: `feature/verification`
-- **Last Updated**: 2026-12-11 14:49 CST (+0800)
-- **Status**: Initialized (Multi-member collaboration upgrade baseline)
+- Updated: 2026-12-11T14:53:38.927394+08:00
+- Identity / role / branch: **TBD — owner approval required**.
+- Memory scope after assignment: `members/member_d/`.
+- Current task: `MD-ONBOARD-001` (`BLOCKED` pending owner assignment).
+- Completed student work: None attributed to this slot.
+- Completed infrastructure: Memory templates prepared by agents; not student technical credit.
+- Remaining work: Confirm identity, lead/branch/scope, isolated workspace and approved initial task.
+- Dependencies: `TEAM_ASSIGNMENTS.md`; human-approved `INTERFACES.md` where applicable.
+- Modified files: This slot's four memory documents updated during owner bootstrap; no assignment source changes.
+- Verification: Global `VER-012` for infrastructure only; no member technical test evidence.
+- Known issues: `ISS-010` onboarding; project blockers `ISS-004`, `ISS-006`, `ISS-009` remain open.
+- Git checkpoint: Inherited S008 baseline `e4366fd`; current bootstrap receipt recorded in global handoff/verification. No member-authored checkpoint yet.
+- Last member session: None. Bootstrap session `OWNER-20261211T145338+0800-9b0cff9c` is owner maintenance, not Member D work.
 
-## Ownership Scope
-- RViz simulation testing (`gst1`, `gst2` + multi-pose workbench sweeps), pose-error evaluation & logging ($d_{SO(3)}$, $d_{\mathbb{R}^3}$ per `REQ-ERR-01`) under `results/`, curating actual observed evidence for `VERIFICATION.md`, drafting the final PDF report under `report/` (`FinalProjectReport_TEAM#_MemberInitials`, `REQ-SUB-03`), coordinating `CONTRIBUTION_MATRIX.md` workload reporting, and assembling the redacted AI prompts/answers PDF (`REQ-AI-02`).
-- **Governance Boundary**: Maintain ONLY `members/member_d/*`, verification artifacts, and documentation on `feature/verification`. Do **NOT** directly overwrite shared global `project_memory/STATE.md`, `TASKS.md`, or `HANDOFF.md`; submit PRs to Member A.
-
-## Current Blockers
-- `ISS-006`: Confirm 2 vs. 3 algorithm cases (`AMB-01`), team `TEAM#` & demo slot (`AMB-08`), and AI transcript PDF bundling format (`AMB-10`).
-- `INTERFACES.md`: Awaiting human agreement on `results/` logging schema and acceptance criteria.
-- `ISS-005`: Collect complete exported AI transcripts from all four members (redacting Member A's Turn 4 revoked token before PDF compilation).
+S008 detailed role/task proposals remain in Git history; they are superseded as assignments until owner approval.

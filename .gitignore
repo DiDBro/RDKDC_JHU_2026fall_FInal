@@ -117,3 +117,34 @@ __pycache__/
 *.mov
 *.avi
 *.mkv
+
+
+# --- Collaboration resource boundaries (all member workspaces) ---
+[Ll][Aa][Bb][0-9]*/
+[Ll][Aa][Bb]_[0-9]*/
+[Ll][Aa][Bb]-[0-9]*/
+[Ll][Aa][Bb] [0-9]*/
+course_materials/
+course_codes/
+restricted/
+metadata.yaml
+metadata.json
+submission_metadata.*
+[Gg]radescope*/
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+*.mlx
+*.mat
+*.fig
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.svg
+*.m
+# Student-authored assignment .m files require explicit provenance/distribution
+# review and an owner-approved narrow exception before tracking. No blanket add -f.

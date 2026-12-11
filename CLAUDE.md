@@ -1,17 +1,12 @@
-# Claude Agent Instructions — RDKDC Final Project
+# Claude Agent Entry Point
 
-You are operating inside a multi-agent academic project repository for **EN.530.646 Robot Devices, Kinematics, Dynamic and Control** (Johns Hopkins University, Fall 2026 — UR5(e) Push-and-Place).
+Read and follow [AGENTS.md](AGENTS.md), the authoritative protocol, before acting.
 
-## Mandatory Directive
+1. Identify the approved member, branch, task scope and single active writer. Each human uses an independent clone or isolated worktree; agents hand off sequentially.
+2. Read global state, handoff, tasks, team assignments/status, interfaces and [collaboration protocol](project_memory/COLLABORATION_PROTOCOL.md), then the active member's state/tasks/handoff/worklog. Read relevant issues, decisions and evidence; reuse verified findings.
+3. Inspect Git status/history/upstream; preserve existing edits. Maintain only the assigned member scope. The lead owns global state; cross-module/interface changes require coordination and human review.
+4. Preserve academic integrity: no assignment solutions, code, algorithms/pseudocode, automatic source repairs or fabricated results. No robot motion commands, hardware launches or controller/safety changes.
+5. Use member-specific session IDs, save complete private AI records locally, update member memory and archive the handoff. Mark incomplete transcripts PARTIAL and request client export.
+6. Explicitly stage permitted files, use `[Member][Task ID] Description`, and push the assigned feature branch. Shared changes enter `main` through reviewed PRs. Never force-push, rewrite shared history or automatically resolve conflicts.
 
-Before taking any action, read and strictly follow [`AGENTS.md`](AGENTS.md) in this project root.
-
-`AGENTS.md` is the authoritative operating protocol for this repository, including:
-
-1. **Academic Integrity (Section 2)**: Do NOT generate assignment code, direct assignment answers, assignment-specific solution algorithms/pseudocode, automatic code repairs, or fabricated results.
-2. **Mandatory Session Initialization (Section 4)**: Read `AGENTS.md`, `project_memory/STATE.md`, `project_memory/HANDOFF.md`, `project_memory/TASKS.md`, and relevant entries in `ISSUES.md`, `DECISIONS.md`, and `VERIFICATION.md`, and check Git status/history if available.
-3. **Robot Safety (Section 8)**: Default to read-only inspection; never publish motion commands, launch hardware-control scripts, or alter safety settings.
-4. **AI Interaction Archival (Section 9)**: Preserve complete prompts and answers under `ai_records/` and update `ai_records/SESSION_INDEX.md`.
-5. **Mandatory Session Shutdown (Section 11)** and **Final Response Format (Section 12)**: Update all required `project_memory/` files, archive a timestamped copy of `HANDOFF.md` under `archive/`, and report in the required shutdown format.
-
-Do not duplicate or diverge from `AGENTS.md`; if any conflict arises, `AGENTS.md` governs.
+These instructions apply alongside `AGENTS.md`; do not duplicate technical decisions or infer role assignments. Owner-authorized bootstrap maintenance follows the documented exception in DEC-006.

@@ -200,3 +200,23 @@
 
 
 
+
+
+## VER-012 — Collaboration bootstrap recovery and publication audit (`TASK-017`)
+
+- Time / session: 2026-12-11T14:53:38.927394+08:00, `OWNER-20261211T145338+0800-9b0cff9c` (OpenAI Codex).
+- Observed startup: `git status --short --branch` clean except main ahead by one commit; `git branch -avv` showed main and four feature branches at `e4366fd80eb26ae44e3c319f8755965f7741abd2`. `git worktree list` showed one working tree.
+- `git ls-remote origin 'refs/heads/*'` succeeded: only remote main at `953941210819affc27eb3c2c54b9fc32fa93a462`. Fetch succeeded; no remote branch overwritten.
+- Confirmed fetch/push URL exactly equals the approved repository. GitHub connector metadata request returned 404; authenticated REST metadata using existing local Git authentication returned matching `full_name`, `private: true`, `visibility: private`, `default_branch: main`. Only non-sensitive metadata emitted; no credential displayed or stored.
+- Read required global/member records and inspected pending S008 commit paths; no resource/environment reinspection, assignment execution, hardware launch or motion.
+- `git diff --check` passed after initial documentation edits. Final structural/resource/staged-content checks and publication evidence to be appended after execution.
+- Boundary: branch protection not verified or altered. Technical functions and hardware are untested by this session.
+
+### VER-012 local validation results
+
+- Required 28 onboarding/protocol/template/member files exist. All relative Markdown links in the 38 changed/new files resolve.
+- Academic-integrity, task-status, robotics-concept and robot-safety sections match S008 byte-for-byte. Existing global/member worklogs retain their full earlier contents; prior handoff snapshots, requirements, inventory, gap analysis and environment notes unchanged.
+- Reviewed 45 existing tracked paths plus proposed files and pending S008 commit. No tracked PDF, MATLAB source, archive, lab directory, Gradescope metadata or private transcript found. Existing historical project-management summaries remain preserved; original restricted resources were not added.
+- Fourteen ignore samples passed, including nested historical labs, course source, archive files, credentials, generated output and private transcripts. SESSION_INDEX.md remains trackable.
+- Pattern-based credential scan of tracked/proposed content and pending commit passed (a screening check, not a guarantee of absence). No matched values emitted. Reviewed diffs and paths for permitted infrastructure scope.
+- `git diff --check` passed. No MATLAB/ROS/robot tests were executed because this change is collaboration documentation only.

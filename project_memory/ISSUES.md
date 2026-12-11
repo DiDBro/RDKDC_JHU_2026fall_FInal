@@ -119,3 +119,13 @@
 - **Next Action**: Project owner to review the local S008 checkpoint (`main` + 4 feature branches), approve pushing them to `origin`, fill in `TEAM_ASSIGNMENTS.md`, and coordinate team sign-off on `INTERFACES.md`.
 
 
+
+
+## ISS-010 — Current follow-up (OWNER-20261211T145338+0800-9b0cff9c)
+
+- Status: OPEN — onboarding/interface approvals remain pending.
+- Owner authorization to publish the infrastructure is now explicit; it is no longer an approval blocker. Actual remote publication still requires verification in `VER-012`.
+- All names/roles/branch ownership and the lead designation are TBD. Earlier S008 mappings are proposals, not approved assignments.
+- Required owner action: designate lead, approve four-member configuration and identities, assign branch/file scopes and initial tasks; humans then approve shared interfaces.
+- Server-side branch protection is unverified and was not configured; no access controls changed. Owner may separately authorize a future enforcement review.
+- `ISS-004`, `ISS-006`, `ISS-009` remain OPEN; this infrastructure change provides no evidence to close technical blockers. `ISS-005` remains OPEN pending complete transcript exports.

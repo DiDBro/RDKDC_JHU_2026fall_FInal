@@ -1,48 +1,31 @@
-# Global Session Handoff (Maintained by Member A — Project Lead)
+# Global Handoff
 
-- **Prepared**: 2026-12-11 14:50 CST (+0800)
-- **From Session**: S008 (Antigravity / Google DeepMind — Gemini)
-- **Archived Copy**: `archive/HANDOFF_2026-12-11_1450_CST.md`
-- **Phase Status**: **Multi-Member Parallel Collaboration Infrastructure Prepared Locally** (held for Project Owner approval before pushing to `origin`)
-- **Active Local Branches Prepared from Collaboration Baseline**:
-  - `main` (Project Lead integration branch — local S008 checkpoint commit ready for review & push)
-  - `feature/integration` (Member A — Project Lead and Integration)
-  - `feature/kinematics` (Member B — Kinematics and IK)
-  - `feature/rr-control` (Member C — Differential Kinematics and Resolved-Rate Control)
-  - `feature/verification` (Member D — Verification and Documentation)
+Prepared: 2026-12-11T14:53:38.927394+08:00 · Session: `OWNER-20261211T145338+0800-9b0cff9c` · OpenAI Codex
 
----
+## Scope and completed work
 
-## 1. What Was Completed in Session S008
+Owner authorized completing and publishing collaboration infrastructure, then confirmed Antigravity had stopped. Recovered its clean local checkpoint `e4366fd80eb26ae44e3c319f8755965f7741abd2` and four existing local feature branches. Preserved all history and S001–S008 records.
 
-- Fast-forwarded local `main` to preserve owner's remote commit `9539412`.
-- Refactored `README.md` into a clean team-facing collaboration README.
-- Upgraded `AGENTS.md` for parallel multi-member development + per-member sequential agent handoffs.
-- Expanded `.gitignore` to exclude historical laboratory resources (`Lab1/`–`Lab3/`, `Lab*_Work/`, `metadata.yml`) in addition to restricted PDFs, unauthorized instructor code, secrets, and private AI transcripts.
-- Created:
-  - `.github/PULL_REQUEST_TEMPLATE.md`
-  - `project_memory/TEAM_ASSIGNMENTS.md`
-  - `project_memory/INTERFACES.md` *(intentionally unfilled template requiring human approval)*
-  - `project_memory/CONTRIBUTION_MATRIX.md`
-  - `members/member_{a,b,c,d}/{STATE.md,TASKS.md,HANDOFF.md,WORKLOG.md}`
-- Created clean local checkpoint commit on `main` and initialized the 4 feature branches from that baseline without overwriting existing branches, force-pushing, or auto-merging unreviewed work.
+Completed English onboarding README; corrected universal/provider protocols; added missing team status, collaboration protocol and issue templates; replaced assumed member allocations with provisional onboarding; left all shared technical values unfilled; added collision-resistant member session IDs, contribution provenance and resource protection. No assignment implementation, detailed allocation, controller launch or robot motion occurred.
 
----
+## Git and validation
 
-## 2. Immediate Project Owner (Member A) Actions Required (`ISS-010`)
+- Approved target: `https://github.com/DiDBro/RDKDC_JHU_2026fall_FInal.git`; private visibility verified through authenticated metadata without credential disclosure.
+- Starting remote `main`: `953941210819affc27eb3c2c54b9fc32fa93a462`; starting local branches all `e4366fd`.
+- Infrastructure validation and publication: pending final checks in `VER-012`; record actual checkpoint and live remote hashes before declaring sync complete.
+- Existing feature branches must retain history. Only fast-forward them after checking no divergent local/remote work; never force-push.
+- Direct-to-main bootstrap is expressly authorized in this request (`DEC-006`). Future shared changes require reviewed PRs. Branch protection unverified; permissions unchanged.
 
-1. **Review & Approve S008 Checkpoint Push**: Inspect `git log --oneline --decorate -n 5`, `README.md`, `AGENTS.md`, `project_memory/TEAM_ASSIGNMENTS.md`, and `project_memory/INTERFACES.md`. Once approved, authorize pushing `main` and the four feature branches to `origin`:
-   `git push origin main feature/integration feature/kinematics feature/rr-control feature/verification`
-2. **Assign Human Names to Roles A–D & Set `TEAM#`**: Update `project_memory/TEAM_ASSIGNMENTS.md` and `CONTRIBUTION_MATRIX.md` mapping `Chuhan Zhang`, `Di Xiao`, `Zixuan Chen`, and `Ruihan Zhang` to Members A, B, C, D.
-3. **Locate Missing Lab 3 / Kinematics / RR Resources (`ISS-004`)**: Retrieve `urInvKin.m`, Lab 3 UR5e link dimensions, FK-vs-IK Test Function, analytical FK, Spatial/Body Jacobians, prior Resolved-Rate Control code, and Keating `[1]` (keeping historical lab folders and unauthorized instructor files Git-ignored).
-4. **Resolve TA Ambiguities (`TASK-007` / `ISS-006`)**: Clarify `AMB-01` (2 vs. 3 algorithm cases), `AMB-04` (bare `tool0` vs. pen gripper), `AMB-06` (UR5 vs. UR5e), `AMB-08` (demo slot), and `AMB-10` (AI transcript PDF bundling).
-5. **Freeze `project_memory/INTERFACES.md`**: Have all 4 human members fill in and sign off on frames, units, twist ordering (`[w; v]` vs. `[v; w]`), module function signatures, safety thresholds, and `results/` logging format before parallel coding starts.
+## Outstanding work for the owner and team
 
----
+1. Approve member identities, designate the lead, assign branches/file scopes and initial tasks in `TEAM_ASSIGNMENTS.md`. No detailed technical assignments were made here.
+2. Use independent clones or worktrees with one active writer each; agents read global and member handoffs and use member-specific session IDs.
+3. Resolve `ISS-004` resource recovery and `ISS-006` clarifications; `ISS-009` integration hazards still need verification. Interrupted Phase 1.5 inspection found no recovery; do not report it complete.
+4. Humans populate/review `INTERFACES.md` before dependent cross-module implementation. Prior observations are not approved agreements.
+5. Save/export this entire chat and verify legacy archives for `ISS-005`. Partial local records do not satisfy complete transcript archival.
 
-## 3. Parallel Onboarding Rules for All 4 Members & Future Agents
+## Resume instructions
 
-- **Startup (`AGENTS.md` Sec. 4)**: Identify your member role (`member_a`..`member_d`) and branch; read `AGENTS.md`, global `project_memory/{STATE,HANDOFF,TASKS,TEAM_ASSIGNMENTS,INTERFACES}.md`, AND your own `members/member_<x>/{STATE,HANDOFF,TASKS}.md`.
-- **Workspace Isolation**: Each member must work in their **own separate Git clone** or an **isolated `git worktree`** on their assigned feature branch (`feature/integration`, `feature/kinematics`, `feature/rr-control`, or `feature/verification`).
-- **Global Memory Protection**: Members B, C, D and their agents must **never** directly overwrite shared global `project_memory/STATE.md`, `TASKS.md`, or `HANDOFF.md`; propose global/interface updates via Pull Request for Member A's review.
-- **Academic Integrity & Robot Safety**: Never generate assignment code/solutions/pseudocode (`AGENTS.md` Sec. 2); default to read-only robot inspection and never launch hardware motion (`AGENTS.md` Sec. 8); archive all AI prompts/answers locally under `ai_records/` (redacting Turn 4's revoked token before compiling the final report PDF).
+Read `AGENTS.md`, current global/member memory and relevant evidence. Reuse Phase 1 inspections. Check Git status and live upstream before modifying anything. This owner session has no member slot assignment. Stop after collaboration infrastructure; do not infer permission for technical work or access-control changes.
+
+Archived copy: `archive/HANDOFF_OWNER-20261211T145338+0800-9b0cff9c.md`.

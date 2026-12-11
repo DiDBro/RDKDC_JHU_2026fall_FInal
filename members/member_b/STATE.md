@@ -1,16 +1,17 @@
-# Member B State — Kinematics and IK
+# Member B — State
 
-- **Role**: Member B — Kinematics and IK
-- **Assigned Student**: `[TBD — Confirm in project_memory/TEAM_ASSIGNMENTS.md]`
-- **Assigned Branch**: `feature/kinematics`
-- **Last Updated**: 2026-12-11 14:49 CST (+0800)
-- **Status**: Initialized (Multi-member collaboration upgrade baseline)
+- Updated: 2026-12-11T14:53:38.927394+08:00
+- Identity / role / branch: **TBD — owner approval required**.
+- Memory scope after assignment: `members/member_b/`.
+- Current task: `MB-ONBOARD-001` (`BLOCKED` pending owner assignment).
+- Completed student work: None attributed to this slot.
+- Completed infrastructure: Memory templates prepared by agents; not student technical credit.
+- Remaining work: Confirm identity, lead/branch/scope, isolated workspace and approved initial task.
+- Dependencies: `TEAM_ASSIGNMENTS.md`; human-approved `INTERFACES.md` where applicable.
+- Modified files: This slot's four memory documents updated during owner bootstrap; no assignment source changes.
+- Verification: Global `VER-012` for infrastructure only; no member technical test evidence.
+- Known issues: `ISS-010` onboarding; project blockers `ISS-004`, `ISS-006`, `ISS-009` remain open.
+- Git checkpoint: Inherited S008 baseline `e4366fd`; current bootstrap receipt recorded in global handoff/verification. No member-authored checkpoint yet.
+- Last member session: None. Bootstrap session `OWNER-20261211T145338+0800-9b0cff9c` is owner maintenance, not Member B work.
 
-## Ownership Scope
-- Coordinate-frame alignment (`base_link`, `tool0`, `S`, `T`, optional `pen_tip`), analytical Forward Kinematics (Keating `[1]` / Lab 3 UR5(e) link dimensions), `urInvKin.m` integration (`6 x 8` output), "best" IK solution selection & report justification, and FK-vs-IK consistency verification.
-- **Governance Boundary**: Maintain ONLY `members/member_b/*` and code on `feature/kinematics`. Do **NOT** directly overwrite shared global `project_memory/STATE.md`, `TASKS.md`, or `HANDOFF.md`; propose global/interface updates via PR to Member A.
-
-## Current Blockers
-- `ISS-004`: Missing `Lab3_Work` / UR5e link dimensions, instructor `urInvKin.m` (`ur5InvKin.m`), FK-vs-IK Test Function, analytical FK, and Keating `[1]` reference.
-- `ISS-006`: Confirm UR5 vs. UR5e (`AMB-06`), bare `tool0` vs. pen gripper (`AMB-04`), and physical measurement of pen length (`122.28 mm` marked `SHOULD MEASURE`).
-- `INTERFACES.md`: Awaiting human agreement on twist ordering (`[w; v]` vs. `[v; w]`), frames, and function signatures.
+S008 detailed role/task proposals remain in Git history; they are superseded as assignments until owner approval.

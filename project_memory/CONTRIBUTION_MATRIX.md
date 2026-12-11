@@ -1,46 +1,25 @@
-# Team Contribution & Workload Distribution Matrix
+# Contribution Matrix
 
-- **Last Updated**: 2026-12-11 14:48 CST (+0800)
-- **Session**: S008
-- **Requirement Reference**: `REQ-SUB-03` (`FinalProject_RDKDC_2026F.pdf` Page 6 — the submitted PDF report must clearly state team members and workload distribution between team members).
-- **Evidence Rule (`AGENTS.md` Sec. 5)**: Distinguish **Planned Responsibilities** from **Verified Actual Contributions**. Never fabricate contribution percentages or work records; update the verified columns only from actual commits, test logs, and student-confirmed work.
+Updated: 2026-12-11T14:53:38.927394+08:00 · Session: `OWNER-20261211T145338+0800-9b0cff9c`
 
----
+Human names, technical responsibilities, and workload shares are unassigned. Earlier role proposals do not establish authorship. Record evidence and human confirmation; do not derive contribution percentages from commit counts.
 
-## 1. Team Member Directory
+| Member | Approved task / scope | Planned work | Actual human-authored work | Agent assistance (provider/session) | Commit / PR | Verification evidence | Human confirmation / workload share |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Member A (name TBD) | TBD | TBD | Not recorded | Not recorded | — | — | Pending |
+| Member B (name TBD) | TBD | TBD | Not recorded | Not recorded | — | — | Pending |
+| Member C (name TBD) | TBD | TBD | Not recorded | Not recorded | — | — | Pending |
+| Member D (name TBD) | TBD | TBD | Not recorded | Not recorded | — | — | Pending |
 
-| Role | Full Name | Initials (for Submission Filenames) | Feature Branch | Workload Share (Update Before Final Report) |
-| --- | --- | --- | --- | --- |
-| **Member A** | `[TBD — Map from: Chuhan Zhang, Di Xiao, Zixuan Chen, Ruihan Zhang]` | `[TBD]` | `feature/integration` | `[TBD — Actual Verified Share]` |
-| **Member B** | `[TBD]` | `[TBD]` | `feature/kinematics` | `[TBD — Actual Verified Share]` |
-| **Member C** | `[TBD]` | `[TBD]` | `feature/rr-control` | `[TBD — Actual Verified Share]` |
-| **Member D** | `[TBD]` | `[TBD]` | `feature/verification` | `[TBD — Actual Verified Share]` |
+## Infrastructure provenance
 
----
+- S001–S008: historical agent-assisted project setup; retain original attribution and verification records. Do not assign those contributions to an unconfirmed member slot.
+- `OWNER-20261211T145338+0800-9b0cff9c`: OpenAI Codex completed collaboration documentation and governance corrections under project-owner instructions. This is infrastructure assistance, not student technical work.
 
-## 2. Deliverable & Task Ownership Matrix
+## Transcript collection (lead consolidates; private records remain local)
 
-| Deliverable / Work Package | Requirement Ref | Primary Owner | Supporting Member(s) | Planned Student Deliverables | Verified Commits / Evidence | Status |
-| --- | --- | --- | --- | --- | --- | --- |
-| **Project Setup, Git/GitHub & Global Coordination** | `TASK-001`–`005`, `TASK-007` | **Member A** | All | Global memory management, TA ambiguity resolution, `INTERFACES.md` approval coordination, PR merges | Phase 0/1 setup (`c98c178`..`9539412`) | `IN_PROGRESS` |
-| **Frame Alignment, Analytical FK & Tool Transform** | `REQ-FRM-01`–`04`, `REQ-SW-06` (`TASK-008`) | **Member B** | Member A, C | Aligned FK (`base_link`→`tool0`), `tool0`↔`pen_tip` transform (if used), FK-vs-IK Test Function validation | `[None yet]` | `TODO` |
-| **Inverse Kinematics Mode & "Best" Selector** | `REQ-CTL-01`, `REQ-CTL-03`, `REQ-SW-04` (`TASK-012`) | **Member B** | Member A | `urInvKin.m` integration, best-solution selector & written rationale for report | `[None yet]` | `TODO` |
-| **Differential Kinematics & Resolved-Rate Control** | `REQ-CTL-01`, `REQ-CTL-02`, `REQ-MATH-02` (`TASK-011`) | **Member C** | Member B | Spatial/Body Jacobian, twist-ordering alignment, RR control loop & singularity handling | `[None yet]` | `TODO` |
-| **Push-and-Place Trajectory, Freedrive Teaching & Safety Checks** | `REQ-OBJ-01`–`06`, `REQ-SW-01`–`03`, `REQ-SAFE-01`–`02` (`TASK-009`, `TASK-010`) | **Member A** | Member B, C | `ur_project.m` entry point, teach-`(1)`/compute-`(2)` workflow, table/joint/speed safety checks | `[None yet]` | `TODO` |
-| **RViz Simulation Testing & Error Metrics ($d_{SO(3)}$, $d_{\mathbb{R}^3}$)** | `REQ-SIM-01`–`02`, `REQ-ERR-01` (`TASK-013`) | **Member D** | Member A, B, C | Multi-pose RViz simulation tests (`gst1`/`gst2` + extra poses), quantitative error logs & plots under `results/` | `[None yet]` | `TODO` |
-| **Physical UR5(e) Lab Testing & Live Demo** | `REQ-DEMO-01`, `REQ-SAFE-01`–`03`, `REQ-DL-03` (`TASK-014`) | **All (Coordinated by Member A)** | Member B, C, D | Supervised physical dry-runs, workbench/cube/pen measurements, final live demo (Dec. 16, 2026) | `[None yet]` | `TODO` |
-| **Final PDF Report, AI Transcript PDF & Standalone ZIP** | `REQ-SUB-01`–`04`, `REQ-AI-02` (`TASK-006`, `TASK-015`) | **Member D** | Member A (ZIP check), B & C (technical sections) | `FinalProjectReport_TEAM#_MemberInitials.pdf` (with redacted AI prompts/answers PDF), standalone-tested `FinalProject_TEAM#_MemberInitials.zip` | `[None yet]` | `TODO` |
-| **[OPTIONAL] Extra Credit** | `REQ-EC-01` (`TASK-016`) | `[TBD — Only Post-Mandatory + TA Approval]` | `[TBD]` | Deferred until all mandatory deliverables are verified | `[Deferred]` | `TODO` |
-
----
-
-## 3. Individual AI Interaction Archival Compliance (`REQ-AI-02`)
-
-Every team member using any LLM/GenAI tool must preserve complete prompts and answers locally and submit them for compilation into the final report PDF:
-
-| Role | Local Archive Verified? | Sensitive Data / Token Redaction Checked? | Ready for Final PDF Compilation? |
-| --- | --- | --- | --- |
-| **Member A** | `IN_PROGRESS` (`ai_records/S001–S008` partial; manual UI export pending) | `ACTION REQUIRED` (redact Turn 4 revoked token) | `NO` |
-| **Member B** | `NOT_STARTED` | `N/A` | `NO` |
-| **Member C** | `NOT_STARTED` | `N/A` | `NO` |
-| **Member D** | `NOT_STARTED` | `N/A` | `NO` |
+| Member / history | Archive state | Required next action |
+| --- | --- | --- |
+| Legacy S001–S008 | See `ai_records/SESSION_INDEX.md`; completeness pending | Verify client exports and required redaction before submission |
+| Current owner session | Partial until full client export verified | Save/export this chat locally |
+| Member A / B / C / D | No member sessions attributed yet | Use member session IDs and publish only non-sensitive session metadata |

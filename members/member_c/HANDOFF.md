@@ -1,15 +1,21 @@
-# Member C Handoff — Differential Kinematics and Resolved-Rate Control
+# Member C — Handoff
 
-- **Prepared**: 2026-12-11 14:49 CST (+0800)
-- **Branch**: `feature/rr-control` (work strictly in your own clone or isolated Git worktree)
+Prepared: 2026-12-11T14:53:38.927394+08:00 · Owner bootstrap: `OWNER-20261211T145338+0800-9b0cff9c`
 
-## Next Actions
-1. Check out `feature/rr-control` in an isolated clone or worktree (`git worktree add ../wt_rr_control feature/rr-control`).
-2. Locate your prior Jacobian and Resolved-Rate Control MATLAB files (`MC-001`; note `FinalProject_RDKDC_2026F.pdf` Page 1 references prior RR control work).
-3. Coordinate with Members A & B to freeze `project_memory/INTERFACES.md` — pay close attention to `ISS-009` (Lab 1–2 `SKEW6.m`/`EXPCF.m` use `[w; v]` while Murray–Li–Sastry uses `[v; w]`) and whether `ur5_interface` runs `activate_pos_control` vs. `activate_vel_control` within `speed_limit`.
-4. Implement & verify Jacobian + RR control independently (`MC-003`, `MC-004`) and open a PR to `main` for Member A review.
+- Active member session: None; use `MC-YYYYMMDDTHHMMSS+0800-<unique-suffix>` when assigned (actual timezone offset required).
+- Member identity / role / assigned branch: TBD; do not infer from the branch pool.
+- Current work: Onboarding only. No member technical contribution or tests claimed.
+- Completed: Persistent-memory templates. Remaining: approved assignment, isolated workspace and initial task.
+- Dependencies / issues: Owner approval (`ISS-010`); consult global blockers before technical work.
+- Changed files: This member's state, tasks and handoff; bootstrap worklog entry appended.
+- Evidence / Git: S008 baseline `e4366fd`; global `VER-012` and latest global handoff record bootstrap verification/sync. No member checkpoint yet.
 
-## Ownership & Safety Reminders
-- Update ONLY `members/member_c/*` (never overwrite global `project_memory/STATE.md`, `TASKS.md`, or `HANDOFF.md` directly).
-- Keep all AI interactions archived locally under `ai_records/` for `REQ-AI-02`.
-- Never ask agents to generate assignment code or direct solution algorithms (`AGENTS.md` Sec. 2); never execute physical motion via agents (`AGENTS.md` Sec. 8).
+## Next agent
+
+1. Ensure the prior writer has stopped. Read `AGENTS.md`, global state/handoff, assignments/status/interfaces, and this member's four memory files.
+2. Confirm owner-assigned identity, role, branch and file scope. Without these, limit activity to read-only recovery and clarification.
+3. Inspect status, history and upstream in an independent clone/worktree. Preserve edits and existing branches.
+4. Start only the approved task. Record actual evidence, changed files and checkpoint; maintain only your scope and propose shared changes for review.
+5. Save full private transcript locally; publish permitted metadata at `members/member_c/sessions/<session-id>.md`. Archive handoff at `archive/member_c/HANDOFF_<session-id>.md` and stop before switching agents.
+
+No assignment code/solutions, automatic source repairs, fabricated results, robot motion or hardware controller launches by agents.

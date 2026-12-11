@@ -77,3 +77,13 @@
 
 
 
+
+
+## DEC-006 — Owner-authorized completion of provisional collaboration bootstrap
+
+- Time / session: 2026-12-11T14:53:38.927394+08:00, `OWNER-20261211T145338+0800-9b0cff9c`.
+- Source: explicit user collaboration-upgrade request, authorization to commit/push permitted infrastructure, and confirmation that Antigravity stopped.
+- Approved scope: English README, provisional four-member memory, governance/templates, resource protection, global handoff, and synchronization to the existing private repository.
+- Clarification superseding S008 role assumptions in DEC-005: all human names, roles, lead designation, branch mappings and technical task allocations remain TBD until owner approval. No slot is automatically the lead. Historical records remain intact.
+- One-time bootstrap exception: commit/publish reviewed infrastructure to `main` as explicitly requested, preserving S008 history; preserve existing feature branches and fast-forward only after inspecting their history. Future main changes require PR review; no general direct-push permission.
+- No permission for access-control changes, invitations, detailed technical allocation, assignment code, algorithms or robot motion. Branch protection is not claimed.
