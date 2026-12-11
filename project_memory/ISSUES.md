@@ -23,28 +23,27 @@
 
 ## ISS-003 — MATLAB, ROS 2, RViz, and UR5(e) Environment Uninspected
 
-- **Severity**: High (Blocker for simulation & testing)
-- **Status**: OPEN
-- **Logged**: 2026-12-11 (S001); reaffirmed in S002
-- **Details**: Development environment has not yet been inspected for MATLAB version/toolboxes, ROS 2 distribution, workspace paths, RViz launch files, or UR5/UR5e packages.
-- **Next Action**: Run read-only environment inspection (`TASK-004`) in the next phase and record verified tool versions/paths under `environment/`.
+- **Severity**: High
+- **Status**: RESOLVED (2026-12-11, S006)
+- **Resolution**: Read-only environment inspection completed (`VER-008`) and documented in `environment/ENVIRONMENT_STATUS.md`: Ubuntu 24.04.5 LTS, MATLAB R2025b Update 6 with `toolbox/ros` and `toolbox/robotics`, ROS 2 Jazzy, `rviz2`, `colcon`, `ur_robot_driver`/`ur_description`/`ur_controllers`, and built `/home/ubuntu/rdkdc_ws` (`rdkdc` package with both `ur5` and `ur5e` sim/hardware launch files). Note Python Conda vs. system caution tracked in `ISS-009`.
 
 ---
 
-## ISS-004 — Prior Lab/HW Code, Starter APIs (`ur_interface`, `urInvKin.m`), and Lab Logistics Not Yet Located
+## ISS-004 — Missing Lab 3, Analytical FK, `urInvKin.m`, Jacobians, Resolved-Rate Control & Keating `[1]`
 
-- **Severity**: High (Blocker for implementation & simulation)
-- **Status**: OPEN (Partially investigated in S002)
-- **Logged**: 2026-12-11 (S001); updated in S002
-- **Details**: Read-only scan of the accessible workspace (`VER-005`, `project_memory/RESOURCE_INVENTORY.md`) confirmed that none of the following exist inside `/home/ubuntu/DDBRO/RDKDC/Final_project`:
-  - `ur_interface` API (referenced Page 3)
-  - `urInvKin.m` / `ur5InvKin.m` (referenced Pages 3–5)
-  - Lab 3 UR5e link dimensions & FK-vs-IK Test Function (referenced Page 4)
-  - Student's prior Resolved-Rate Control, Forward Kinematics, and Jacobian MATLAB code (referenced Pages 1, 4)
-  - Ryan Keating (2014) UR5 IK paper `[1]` (referenced Page 4, 6)
-  - ROS 2 / RViz configuration files
-  - *Note*: Do NOT assume these files do not exist elsewhere; they likely reside outside this sandboxed directory (e.g., prior lab folders, ROS 2 workspace, lab workstation, or Canvas).
-- **Next Action**: Student to confirm where prior lab/HW files and instructor packages reside and authorize how/where to reference or stage them, plus confirm robot variant (`ur5` vs. `ur5e`) and team/demo details.
+- **Severity**: High (Hard blocker for RR & IK implementation)
+- **Status**: OPEN (Exact gaps verified in S006)
+- **Logged**: 2026-12-11 (S001); updated in S002, S006
+- **Details**: Authorized read-only inspection of `/home/ubuntu/DDBRO/RDKDC/` and `/home/ubuntu/rdkdc_ws/` (`VER-009`, `project_memory/RESOURCE_INVENTORY.md`) confirmed that Lab 1, Lab 2, `ur5_interface.m`, `tf_frame.m`, and `rdkdc` ROS 2 launch stacks **ARE available**, while `course_codes/` is empty and the following critical resources are **NOT present** under `/home/ubuntu/DDBRO/RDKDC/` or `/home/ubuntu/rdkdc_ws/`:
+  - `Lab3_Work` / Lab 3 handout (UR5e link dimensions, referenced PDF Page 4)
+  - Instructor-provided `urInvKin.m` / `ur5InvKin.m` (referenced Pages 3–5)
+  - Instructor-provided FK-vs-IK Test Function (referenced Page 4)
+  - Analytical Forward Kinematics (`ur5FwdKin.m` / `urFwdKin.m`)
+  - Spatial & Body Jacobians (`ur5BodyJacobian.m` / `urSpatialJacobian.m`)
+  - Prior Resolved-Rate Control implementation (`ur5RRcontrol.m`, referenced Page 1)
+  - Ryan Keating (2014) UR5 Inverse Kinematics paper `[1]` (referenced Pages 4, 6)
+  - *Note*: Do NOT assume these files do not exist elsewhere (check Canvas/Gradescope, teammates, `~/Downloads`, or JHU lab workstations).
+- **Next Action**: Student to locate/retrieve these files (keeping unauthorized instructor files Git-ignored) and confirm their paths for Phase 2 (`TASK-008`).
 
 ---
 
@@ -89,4 +88,18 @@
 - **Severity**: High
 - **Status**: RESOLVED (2026-12-11, S005)
 - **Resolution**: Student confirmed `DiDBro/RDKDC_JHU_2026fall_FInal` is **Private** and configured local HTTPS authentication via a repository-scoped PAT in Git's in-memory credential cache (no credentials exposed in chat, commands, or files). Authenticated `git ls-remote`, `git fetch origin`, non-destructive merge of initial remote `README.md` (`e2d6ca5` + `c98c178` → `f132de3`), Phase 1 + workflow commit (`3c42ee7`), and push to `origin/main` succeeded with verified matching local/remote hashes (`VER-007`).
+
+---
+
+## ISS-009 — Verified Technical Caveats: Naming (`ur5_interface`), Twist Ordering (`[omega; v]`), `tf_frame.m` Divergence & Conda Python
+
+- **Severity**: Medium (Important integration hazards to avoid in Phase 2–4)
+- **Status**: OPEN (Awareness / verification required during implementation)
+- **Logged**: 2026-12-11 (S006)
+- **Details**: Four concrete technical details observed during `VER-008` / `VER-009`:
+  1. **Class Name**: PDF Page 3 refers to `ur_interface`, whereas the actual installed MATLAB class in `/home/ubuntu/rdkdc_ws/src/rdkdc/ur5e_interface/` is **`ur5_interface`** (`ur5_interface.m`).
+  2. **Twist Ordering**: Lab 1–2 `SKEW6.m` and `EXPCF.m` pack twists as $\xi = [\omega; v]$ (`omega = xi(1:3); v = xi(4:6)`), whereas Murray–Li–Sastry typically uses $[v; \omega]$. Student must enforce one consistent convention across FK, Adjoint, and Jacobians.
+  3. **`tf_frame.m` Divergence**: `Lab2_Work/Lab2_Code/tf_frame.m` differs from `/home/ubuntu/rdkdc_ws/src/rdkdc/ur5e_interface/tf_frame.m` (Lab 2 added direct-TF mode to avoid 1.5 s bridge frame dropping). Choose intentionally if visualizing frames in RViz.
+  4. **Conda Python 3.13 vs. ROS 2 Jazzy Python 3.12**: Default `python3` in `PATH` is `/home/ubuntu/miniconda3/bin/python3` (`3.13.11`), while ROS 2 Jazzy targets `/usr/bin/python3` (`3.12.3`). Deactivate Conda (or pass `-DPython3_EXECUTABLE=/usr/bin/python3` to `colcon`) if ROS 2 Python issues occur.
+- **Next Action**: Account for all four caveats during `TASK-008`–`TASK-013`.
 

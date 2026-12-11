@@ -46,4 +46,17 @@
   - Pushed Phase 1 + workflow checkpoint **`3c42ee79c5081382d1803ffff2bba4be0cf5f192`** to `origin/main` using Git's local in-memory credential cache without exposing or storing secrets.
 - **Rationale**: Synchronizes persistent multi-agent project memory safely across sessions and collaborators on a private repository while preserving strict course-material and credential boundaries.
 
+---
+
+## DEC-004 — Authorized Read-Only Inspection of `/home/ubuntu/DDBRO/RDKDC/` & Host Environment (`TASK-004`, `TASK-005`)
+
+- **Date / Time**: 2026-12-11 14:15 CST (+0800)
+- **Session**: S006
+- **Status**: Approved & Completed (`VER-008`, `VER-009`)
+- **Decision**:
+  - Student authorized strictly read-only inspection of `/home/ubuntu/DDBRO/RDKDC/` (while keeping writable scope strictly limited to `/home/ubuntu/DDBRO/RDKDC/Final_project/`) and non-motion, read-only diagnostics of the Ubuntu/MATLAB/ROS 2/RViz environment.
+  - Authorized creation of `environment/ENVIRONMENT_STATUS.md`, updated `project_memory/RESOURCE_INVENTORY.md`, `project_memory/GAP_ANALYSIS.md`, and `project_memory/PROJECT_PLAN.md`, with mandatory requirements strictly prioritized ahead of extra credit (`TASK-016`).
+- **Rationale**: Establishes a verified baseline of available course code, software toolchains, and exact resource gaps before the student begins Phase 2/3 design and implementation.
+
+
 

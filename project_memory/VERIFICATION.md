@@ -122,6 +122,46 @@
   8. `git rev-parse main` and `git rev-parse origin/main` both returned **`3c42ee79c5081382d1803ffff2bba4be0cf5f192`** (`HASHES_MATCH_EXACTLY`); `git status -sb --ignored` confirmed clean working tree `## main...origin/main` with all restricted files ignored (`!!`).
 - **Conclusion**: `TASK-003` fully verified complete; `ISS-008` resolved.
 
+---
+
+## VER-008 — Read-Only Development Environment Inspection (`TASK-004`)
+
+- **Date / Time**: 2026-12-11 14:15:27–14:17:29 CST (+0800)
+- **Session**: S006
+- **Related Tasks / Issues**: `TASK-004`, `ISS-003`, `ISS-009`
+- **Commands Run (Read-Only, Zero Installs / Zero Robot Motion)**:
+  1. Remote sync verification: `GIT_TERMINAL_PROMPT=0 git ls-remote origin main` → confirmed `d7e69e7e98c09f62fb42b4130013aaa879ba6a6c` matches local `HEAD`.
+  2. OS / MATLAB / ROS 2 / RViz inspection: `cat /etc/os-release`, `cat /home/ubuntu/DDBRO/RDKDC/MAT/VersionInfo.xml`, `ls /home/ubuntu/DDBRO/RDKDC/MAT/toolbox`, `ls /opt/ros`, `which ros2 rviz2 colcon`, `ros2 pkg list`, `which python3 && /usr/bin/python3 --version`, `cat /home/ubuntu/rdkdc_ws/src/rdkdc/package.xml`, `ls` & `grep` on `/home/ubuntu/rdkdc_ws/src/rdkdc/launch/*.launch.py` and `ur5_interface.m`.
+- **Observed Results**:
+  - Ubuntu `24.04.5 LTS (Noble Numbat)` on Wayland.
+  - MATLAB **R2025b Update 6** (`25.2.0.3312555`) at `/home/ubuntu/DDBRO/RDKDC/MAT/bin/matlab`; `toolbox/ros` (`mlros2`, `slros2`) and `toolbox/robotics` (`robotmanip`, `robotmodels`) present on disk.
+  - ROS 2 **Jazzy** at `/opt/ros/jazzy`, `/opt/ros/jazzy/bin/rviz2`, `/usr/bin/colcon`.
+  - Sourced workspace `/home/ubuntu/rdkdc_ws` with built `rdkdc` package (rebuilt `2026-12-02`) plus `ur_robot_driver`, `ur_description`, `ur_controllers`, `ur_msgs`, `ur_dashboard_msgs`, `ur_client_library`, `robot_state_publisher`, `joint_state_publisher*`, `tf2_ros`, `xacro`, `urdf`.
+  - Both `ur5_simulation.launch.py` and `ur5e_simulation.launch.py` (`use_fake_hardware: True`) and hardware launch files (`use_fake_hardware: False`) present.
+  - Python mismatch observed: default `python3` is `/home/ubuntu/miniconda3/bin/python3` (`3.13.11`) while ROS 2 Jazzy targets `/usr/bin/python3` (`3.12.3`).
+- **Conclusion**: `TASK-004` verified complete; documented in `environment/ENVIRONMENT_STATUS.md`.
+
+---
+
+## VER-009 — Authorized Read-Only Resource Inventory of `/home/ubuntu/DDBRO/RDKDC/` & `/home/ubuntu/rdkdc_ws/` (`TASK-005`)
+
+- **Date / Time**: 2026-12-11 14:15:52–14:17:29 CST (+0800)
+- **Session**: S006
+- **Related Tasks / Issues**: `TASK-005`, `ISS-004`, `ISS-009`
+- **Commands Run (Read-Only, Zero Modifications / Zero Copies)**:
+  1. `find /home/ubuntu/DDBRO/RDKDC -maxdepth 4 -not -path '*/.git/*' -not -path '/home/ubuntu/DDBRO/RDKDC/MAT/*' | sort`
+  2. `find /home/ubuntu/DDBRO/RDKDC /home/ubuntu/rdkdc_ws -maxdepth 5 ...` searching for `*lab3*`, `*invkin*`, `*fwdkin*`, `*jacob*`, `*resolved*`, `*rr*`, `*ur_interface*`.
+  3. `diff -q` on `ur5_interface.m`, `tf_frame.m`, and Lab 1–2 math functions; `head`/`grep` on function headers & `Lab2_Work/Lab2_Written/RESULTS_SUMMARY.json` and `REVIEW_CHECKLIST.md`.
+- **Observed Results**:
+  - Found `Lab1_Work`, `Lab2_Work`, empty `course_codes/`, `ShellScripts/`, `MAT/`, `Final_project/`, and `/home/ubuntu/rdkdc_ws/`.
+  - Verified byte-identical `ur5_interface.m` across `rdkdc_ws`, `Lab1_Code`, and `Lab2_Code`, implementing `switch_to_pendant_control()`, `switch_to_ros_control()`, `get_current_joints()`, `move_joints()`, `move_joints_vel()`, `activate_pos_control()`, `activate_vel_control()`, `enable_freedrive()`, `home`, and `speed_limit = 0.25`.
+  - Verified `tf_frame.m` differs between `rdkdc_ws` and `Lab2_Code` (Lab 2 direct-TF enhancement).
+  - Verified 10 Lab 1–2 $SE(3)$/$SO(3)$ utilities (`ROTX`, `ROTY`, `ROTZ`, `SKEW3`, `SKEW6`, `EXPCR`, `EXPCF`, `FINV`, `EULERXYZ`, `EULERXYZINV`) byte-identical across Lab 1 and Lab 2, with `SKEW6`/`EXPCF` using `xi = [omega; v]` ordering.
+  - Verified Lab 2 end-to-end MATLAB+ROS 2+RViz mock UR5e results (`position_errors <= 2.54e-16`, `rotation_errors <= 7.14e-16`, `EXPCF vs expm = 2.81e-15`).
+  - Confirmed **not present** anywhere under `/home/ubuntu/DDBRO/RDKDC/` or `/home/ubuntu/rdkdc_ws/`: `Lab3_Work`, `urInvKin.m` / `ur5InvKin.m`, analytical FK, Spatial/Body Jacobians, Resolved-Rate Control code, FK-vs-IK Test Function, and Keating `[1]` PDF.
+- **Conclusion**: `TASK-005` verified complete for `/home/ubuntu/DDBRO/RDKDC/` and `/home/ubuntu/rdkdc_ws/`; documented in `project_memory/RESOURCE_INVENTORY.md`, `GAP_ANALYSIS.md`, and `PROJECT_PLAN.md`.
+
+
 
 
 
