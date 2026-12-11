@@ -161,6 +161,25 @@
   - Confirmed **not present** anywhere under `/home/ubuntu/DDBRO/RDKDC/` or `/home/ubuntu/rdkdc_ws/`: `Lab3_Work`, `urInvKin.m` / `ur5InvKin.m`, analytical FK, Spatial/Body Jacobians, Resolved-Rate Control code, FK-vs-IK Test Function, and Keating `[1]` PDF.
 - **Conclusion**: `TASK-005` verified complete for `/home/ubuntu/DDBRO/RDKDC/` and `/home/ubuntu/rdkdc_ws/`; documented in `project_memory/RESOURCE_INVENTORY.md`, `GAP_ANALYSIS.md`, and `PROJECT_PLAN.md`.
 
+---
+
+## VER-010 — Read-Only Inspection of Newly Added `Final_project/Lab1/` Folder
+
+- **Date / Time**: 2026-12-11 14:26:26–14:26:33 CST (+0800)
+- **Session**: S007
+- **Related Tasks / Issues**: `TASK-005`, `ISS-004`, `ISS-009`
+- **Commands Run (Read-Only)**:
+  1. `git status -sb --ignored && find /home/ubuntu/DDBRO/RDKDC/Final_project/Lab1 -maxdepth 4 | sort`
+  2. Read headers/implementations of all 13 `.m` files in `Final_project/Lab1/Lab1_Code/`.
+- **Observed Results**:
+  - `Final_project/Lab1/` contains `Lab1_Code/` (`ROTX/Y/Z`, `SKEW3/6`, `EXPCR`, `EXPCF`, `FINV`, `EULERXYZ/INV`, `plotf/r/p3/p4/v3/v4`, `lab1_1.m`, `lab1_2.m`, `lab1_2_test.m`), `Lab1_Written/` (PNGs + `Lab1_Written.pdf`, which is ignored by `*.pdf`), and `metadata.yml` (untracked).
+  - Confirmed `SKEW6.m` and `EXPCF.m` use `xi = [w; v]` ordering (consistent with `Lab1_Work`/`Lab2_Work`, opposite of Murray–Li–Sastry `[v; w]`).
+  - Confirmed `EULERXYZ.m` in `Final_project/Lab1/Lab1_Code/` uses `R = ROTX(a)*ROTY(b)*ROTZ(c)` (`ang = [a b c]`), differing from `Lab2_Work/Lab2_Code/EULERXYZ.m`'s reversed `[psi theta phi]` argument order.
+  - Confirmed `Final_project/Lab1/` does **not** contain Lab 3, `urInvKin.m`, analytical FK, Spatial/Body Jacobians, Resolved-Rate Control, FK-vs-IK Test Function, or Keating `[1]` (`ISS-004` remains open).
+  - Left `Final_project/Lab1/` completely untouched and unstaged in Git (to avoid committing `metadata.yml` or instructor `plot*.m` without authorization).
+- **Conclusion**: Cataloged `Final_project/Lab1/` in `project_memory/RESOURCE_INVENTORY.md`; reported remaining missing dependencies to student.
+
+
 
 
 

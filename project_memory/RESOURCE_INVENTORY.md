@@ -1,8 +1,8 @@
 # Resource Inventory (`TASK-005`)
 
-- **Last Updated**: 2026-12-11 14:18 CST (+0800)
-- **Session**: S006
-- **Authorized Read-Only Inspection Scope**: `/home/ubuntu/DDBRO/RDKDC/` and `/home/ubuntu/rdkdc_ws/` (`VER-009`).
+- **Last Updated**: 2026-12-11 14:27 CST (+0800)
+- **Session**: S007
+- **Authorized Read-Only Inspection Scope**: `/home/ubuntu/DDBRO/RDKDC/` (including newly added `/home/ubuntu/DDBRO/RDKDC/Final_project/Lab1/`) and `/home/ubuntu/rdkdc_ws/` (`VER-009`, `VER-010`).
 - **Writable Workspace**: `/home/ubuntu/DDBRO/RDKDC/Final_project/` only.
 - **Integrity Guarantee**: Zero existing lab, homework, or ROS 2 source files were modified, moved, or duplicated.
 - **Important Caveat**: Resources listed as **Not found under `/home/ubuntu/DDBRO/RDKDC/` or `/home/ubuntu/rdkdc_ws/`** may still exist elsewhere (e.g., teammate machines, Canvas/Gradescope downloads, `~/Downloads`, or a JHU lab workstation). Do **not** assume they do not exist globally.
@@ -36,7 +36,8 @@
 | `EXPCR.m` | `/home/ubuntu/DDBRO/RDKDC/Lab2_Work/Lab2_Code/EXPCR.m` | Rodrigues exponential map $\exp(\hat{\omega}\theta) \in SO(3)$ with input validation | `SKEW3.m` | Generic $SO(3)$ | **Verified in Lab 1 & Lab 2** |
 | `EXPCF.m` | `/home/ubuntu/DDBRO/RDKDC/Lab2_Work/Lab2_Code/EXPCF.m` | Closed-form twist exponential map $\exp(\hat{\xi}\theta) \in SE(3)$ (with small-angle Taylor branch; uses `xi = [omega; v]`) | `SKEW6.m`, `SKEW3.m` | Generic $SE(3)$ | **Verified in Lab 2** (`closed_form_vs_expm_max_error = 2.81e-15` in `RESULTS_SUMMARY.json`) |
 | `FINV.m` | `/home/ubuntu/DDBRO/RDKDC/Lab2_Work/Lab2_Code/FINV.m` | Rigid-body inverse $g^{-1} \in SE(3)$ with 4×4 matrix validation | Core MATLAB | Generic $SE(3)$ | **Verified in Lab 1 & Lab 2** |
-| `EULERXYZ.m`, `EULERXYZINV.m` | `/home/ubuntu/DDBRO/RDKDC/Lab2_Work/Lab2_Code/{EULERXYZ,EULERXYZINV}.m` | Euler XYZ rotation conversion & inverse with input/orthogonality checks | `ROTX.m`, `ROTY.m`, `ROTZ.m` | Generic $SO(3)$ | **Verified in Lab 1 & Lab 2** |
+| `EULERXYZ.m`, `EULERXYZINV.m` | `/home/ubuntu/DDBRO/RDKDC/Lab2_Work/Lab2_Code/{EULERXYZ,EULERXYZINV}.m`<br>`/home/ubuntu/DDBRO/RDKDC/Final_project/Lab1/Lab1_Code/{EULERXYZ,EULERXYZINV}.m` *(newly added in S007)* | Euler XYZ rotation conversion & inverse. **DIFFERENCE OBSERVED (`VER-010`)**: `Final_project/Lab1` uses `ang = [a b c]` → `ROTX(a)*ROTY(b)*ROTZ(c)` matching its `EULERXYZINV.m`, whereas `Lab2_Work` uses reversed angle order `[psi theta phi]` → `ROTX(phi)*ROTY(theta)*ROTZ(psi)` | `ROTX.m`, `ROTY.m`, `ROTZ.m` | Generic $SO(3)$ | **Verified in Lab 1 & Lab 2** (prefer one canonical copy — do not mix both on MATLAB path) |
+| Newly added `Final_project/Lab1/` package | `/home/ubuntu/DDBRO/RDKDC/Final_project/Lab1/{Lab1_Code,Lab1_Written,metadata.yml}` | Alternate Lab 1 submission added by student in S007: clean implementations of `ROTX/Y/Z`, `SKEW3/6` (`[w; v]`), `EXPCR`, `EXPCF`, `FINV`, `EULERXYZ/INV`, instructor `plotf..plotv4`, `lab1_1.m` (UR5e RViz demo via `ur5_interface`), `lab1_2.m`, `lab1_2_test.m`, figures, `Lab1_Written.pdf` (Git-ignored), and `metadata.yml` | Core MATLAB (`lab1_1.m` adds `~/rdkdc_ws/src/rdkdc/ur5e_interface`) | `lab1_1.m`: **UR5e**; math helpers: generic $SO(3)$/$SE(3)$ | **Inspected read-only (`VER-010`)**; currently untracked in Git pending student decision on what to track vs. ignore (`metadata.yml`, `plot*.m`) |
 
 ---
 

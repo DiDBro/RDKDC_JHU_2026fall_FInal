@@ -1,7 +1,7 @@
 # Project State
 
-- **Last Updated**: 2026-12-11 14:20 CST (+0800)
-- **Last Session**: S006
+- **Last Updated**: 2026-12-11 14:27 CST (+0800)
+- **Last Session**: S007
 - **Course**: EN.530.646 Robot Devices, Kinematics, Dynamic and Control (JHU, Fall 2026)
 - **Project**: UR5(e) Push-and-Place
 - **Deadline**: Wednesday, December 16, 2026, midnight Eastern Time (live demo presumably Dec. 16, 2026 — must show final outcome)
@@ -19,8 +19,8 @@
   - **Ubuntu 24.04.5 LTS**, **MATLAB R2025b Update 6** (`/home/ubuntu/DDBRO/RDKDC/MAT/bin/matlab`) with `toolbox/ros` and `toolbox/robotics` on disk, **ROS 2 Jazzy** (`/opt/ros/jazzy`), **`rviz2`**, **`colcon`**, UR ROS 2 driver/description packages, and built **`/home/ubuntu/rdkdc_ws`** (`rdkdc` package with both `ur5` and `ur5e` sim & hardware launch files).
   - **Caveat**: Default `python3` in `PATH` is Conda Python `3.13.11`, while ROS 2 Jazzy uses system `/usr/bin/python3` (`3.12.3`) (`ISS-009`).
 - **Course Resource Inventory (`VER-009`, `project_memory/RESOURCE_INVENTORY.md`)**:
-  - **Available under `/home/ubuntu/DDBRO/RDKDC/` & `/home/ubuntu/rdkdc_ws/`**: `ur5_interface.m` (byte-identical across `rdkdc_ws`, `Lab1_Code`, `Lab2_Code`), `tf_frame.m` (course + Lab 2 direct-TF variant), 10 verified Lab 1–2 $SE(3)$/$SO(3)$ utilities (`ROTX/Y/Z`, `SKEW3/6`, `EXPCR`, `EXPCF`, `FINV`, `EULERXYZ/INV` — note `SKEW6`/`EXPCF` use `xi = [omega; v]`), MATLAB plotting helpers, `lab2_robot_poses.m` (URDF-based), RViz configs, and Lab 2 mock-UR5e verification evidence.
-  - **Missing from `/home/ubuntu/DDBRO/RDKDC/` & `/home/ubuntu/rdkdc_ws/` (`ISS-004`, not assumed nonexistent elsewhere)**: `Lab3_Work`, `urInvKin.m` / `ur5InvKin.m`, analytical FK, Spatial/Body Jacobians, Resolved-Rate Control code, FK-vs-IK Test Function, and Keating `[1]` PDF.
+  - **Available under `/home/ubuntu/DDBRO/RDKDC/` & `/home/ubuntu/rdkdc_ws/`**: `ur5_interface.m` (byte-identical across `rdkdc_ws`, `Lab1_Code`, `Lab2_Code`), `tf_frame.m` (course + Lab 2 direct-TF variant), 10 verified Lab 1–2 $SE(3)$/$SO(3)$ utilities (`ROTX/Y/Z`, `SKEW3/6`, `EXPCR`, `EXPCF`, `FINV`, `EULERXYZ/INV` — note `SKEW6`/`EXPCF` use `xi = [omega; v]`), MATLAB plotting helpers, `lab2_robot_poses.m` (URDF-based), RViz configs, Lab 2 mock-UR5e verification evidence, plus newly added `Final_project/Lab1/` (`VER-010`, clean Lab 1 $SO(3)$/$SE(3)$ helpers + `lab1_1.m` UR5e demo; kept unstaged pending student Git-tracking decision).
+  - **Still Missing (`ISS-004`, not assumed nonexistent elsewhere)**: `Lab3_Work`, `urInvKin.m` / `ur5InvKin.m`, analytical FK, Spatial/Body Jacobians, Resolved-Rate Control code, FK-vs-IK Test Function, and Keating `[1]` PDF.
 - **Gap Analysis & Project Plan**: Documented in `project_memory/GAP_ANALYSIS.md` and `project_memory/PROJECT_PLAN.md` (mandatory tasks prioritized strictly ahead of extra credit).
 
 ---
