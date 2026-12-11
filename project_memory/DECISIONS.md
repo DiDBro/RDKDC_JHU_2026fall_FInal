@@ -33,17 +33,17 @@
 
 ---
 
-## DEC-003 — Conditional Authorization for GitHub Remote Integration (`TASK-003`)
+## DEC-003 — Private GitHub Remote Integration & Persistent Git Workflow (`TASK-003`)
 
-- **Date / Time**: 2026-12-11 13:48 CST (+0800)
-- **Session**: S003
-- **Status**: Conditionally Approved (Gated on Private Visibility Verification & Authentication — `ISS-008`)
+- **Date / Time**: 2026-12-11 13:48 CST (proposed S003); 2026-12-11 14:10 CST (verified & completed S005)
+- **Session**: S003 / S005
+- **Status**: Approved & Completed (`VER-007`)
 - **Decision**:
-  - Student authorized connecting `/home/ubuntu/DDBRO/RDKDC/Final_project` to `https://github.com/DiDBro/RDKDC_JHU_2026fall_FInal.git`, tightening `.gitignore`, establishing a persistent Git startup/shutdown workflow in `AGENTS.md`, and pushing to `origin/main` **strictly subject to**:
-    1. Confirming the remote repository is **private** (mandatory stop-gate if unconfirmed).
-    2. Inspecting remote history prior to pushing (no force-push or history overwrite).
-    3. Authenticating securely outside the conversation (never sharing credentials in chat).
-    4. Never committing restricted course PDFs, unauthorized instructor code, complete private AI transcripts, credentials, or temp/build files.
-- **Current Gate Status**: **STOPPED at Preflight (`VER-006`)** because GitHub authentication is not yet configured and unauthenticated `404` cannot conclusively confirm private visibility vs. nonexistent URL. Remote connection, `AGENTS.md` update, and push will proceed only after `ISS-008` is cleared.
+  - Connected `/home/ubuntu/DDBRO/RDKDC/Final_project` to the verified **Private** GitHub repository `https://github.com/DiDBro/RDKDC_JHU_2026fall_FInal.git` (`origin`, primary branch `main`).
+  - Renamed local `master` → `main` and merged the pre-existing remote initial commit (`e2d6ca5`, `README.md`) cleanly with `--allow-unrelated-histories` (`f132de3`), preserving both histories without force-pushing.
+  - Expanded `.gitignore` to exclude restricted course materials, unauthorized instructor-provided source code, private AI transcripts (`ai_records/*` except `SESSION_INDEX.md`), credentials/tokens, personal/sensitive files, MATLAB caches/temp files, ROS 2 build/install/log artifacts, and unnecessary generated files.
+  - Updated `AGENTS.md` (Sections 4, 10, 11) with the persistent Git startup/shutdown workflow; restricted all future pushes strictly to `origin/main` and permitted project files.
+  - Pushed Phase 1 + workflow checkpoint **`3c42ee79c5081382d1803ffff2bba4be0cf5f192`** to `origin/main` using Git's local in-memory credential cache without exposing or storing secrets.
+- **Rationale**: Synchronizes persistent multi-agent project memory safely across sessions and collaborators on a private repository while preserving strict course-material and credential boundaries.
 
 

@@ -103,5 +103,25 @@
   - Local helpers available: `/usr/bin/ssh`, `git-credential-cache`, `git-credential-store`; `gh` CLI is not installed.
 - **Conclusion**: Preflight stop-gate triggered per S003 Section 1 ("Stop and report if repository visibility cannot be confirmed as private"). No remote added, no `AGENTS.md` edit applied, no commit created, and no push attempted.
 
+---
+
+## VER-007 — GitHub Private Remote Authentication, History Merge & Initial Push (`TASK-003`)
+
+- **Date / Time**: 2026-12-11 14:06:39–14:10:33 CST (+0800)
+- **Session**: S005
+- **Related Tasks / Issues**: `TASK-003`, `ISS-008`, `DEC-003`
+- **Remote URL**: `https://github.com/DiDBro/RDKDC_JHU_2026fall_FInal.git` (confirmed **Private** by student + prior unauthenticated HTTP 404 + authenticated `git ls-remote` success)
+- **Commands Run & Observed Results**:
+  1. `GIT_TERMINAL_PROMPT=0 git ls-remote https://github.com/DiDBro/RDKDC_JHU_2026fall_FInal.git` (unsandboxed with user approval, no token read/displayed/logged) → exited `0`; observed existing remote commit `e2d6ca5c67afdb83c22b4e5b86f1a54f29e4af0b` on `refs/heads/main`.
+  2. `git remote add origin https://github.com/DiDBro/RDKDC_JHU_2026fall_FInal.git` & `git fetch origin` → inspected `origin/main` (`e2d6ca5`: single file `README.md`, zero overlap with local files).
+  3. `git branch -m master main` & `git merge --allow-unrelated-histories origin/main` → created clean merge commit `f132de3` preserving both `e2d6ca5` and `c98c178` with zero conflicts.
+  4. Updated `.gitignore` (expanded credential, unauthorized instructor code, personal info, and MATLAB cache exclusions) and `AGENTS.md` (persistent Git startup/shutdown workflow in Sections 4, 10, 11).
+  5. Ran secret regex scan across workspace (excluding `.git` and PDF) → `NO_SECRETS_FOUND`; verified `FinalProject_RDKDC_2026F.pdf` and `ai_records/S001–S004` remained ignored (`!!`).
+  6. Explicitly staged 14 permitted project-management files (no blind `git add .`) and committed **`3c42ee79c5081382d1803ffff2bba4be0cf5f192`**.
+  7. `GIT_TERMINAL_PROMPT=0 git push -u origin main` (unsandboxed with user approval, no force-push) → succeeded cleanly (`e2d6ca5..3c42ee7 main -> main`; upstream tracking set to `origin/main`).
+  8. `git rev-parse main` and `git rev-parse origin/main` both returned **`3c42ee79c5081382d1803ffff2bba4be0cf5f192`** (`HASHES_MATCH_EXACTLY`); `git status -sb --ignored` confirmed clean working tree `## main...origin/main` with all restricted files ignored (`!!`).
+- **Conclusion**: `TASK-003` fully verified complete; `ISS-008` resolved.
+
+
 
 

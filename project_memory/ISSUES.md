@@ -74,26 +74,19 @@
 
 ---
 
-## ISS-007 — Local Git Author Identity & Phase 1 Checkpoint Approval
+## ISS-007 — Local Git Author Identity Configuration
 
 - **Severity**: Low
-- **Status**: OPEN
-- **Logged**: 2026-12-11 (S002)
-- **Details**: Initial checkpoint `c98c178` captured Phase 0 infrastructure using neutral local committer metadata (`RDKDC Project Local <local@rdkdc.local>`) because no Git `user.name`/`user.email` was configured. Phase 1 files (`REQUIREMENTS.md`, `RESOURCE_INVENTORY.md`, updated `project_memory/*`, `archive/HANDOFF_2026-12-11_1343_CST.md`) remain uncommitted in the working tree awaiting student review and commit authorization per `AGENTS.md` Section 10.
-- **Next Action**: Student to optionally set local `git config user.name` / `user.email` and authorize a Phase 1 checkpoint commit after reviewing Phase 1 deliverables.
+- **Status**: OPEN (Optional student preference)
+- **Logged**: 2026-12-11 (S002); updated in S005
+- **Details**: Phase 1 deliverables have now been committed and pushed (`VER-007`). Repo-local `git config user.name` / `user.email` remain unset inside the sandboxed view, so agent checkpoints have used neutral committer metadata (`RDKDC Project Local <local@rdkdc.local>`).
+- **Next Action**: Student may optionally set repo-local `git config user.name` and `git config user.email` if desired for future commits.
 
 ---
 
 ## ISS-008 — GitHub Remote Visibility Unconfirmed & HTTPS Authentication Missing (`TASK-003` Stop-Gate)
 
-- **Severity**: High (Blocker for GitHub remote connection & push)
-- **Status**: OPEN (BLOCKED at Preflight Gate)
-- **Logged**: 2026-12-11 (S003)
-- **Details**:
-  - Target URL: `https://github.com/DiDBro/RDKDC_JHU_2026fall_FInal.git`.
-  - Unauthenticated `curl https://api.github.com/repos/DiDBro/RDKDC_JHU_2026fall_FInal` returned **HTTP/2 404 Not Found** (`VER-006`). While this proves the repo is **not public**, an unauthenticated `404` cannot distinguish a **private** repository from a **nonexistent** repository or URL typo (note capital `I` in `FInal`).
-  - `GIT_TERMINAL_PROMPT=0 git ls-remote https://github.com/DiDBro/RDKDC_JHU_2026fall_FInal.git` failed with **`fatal: could not read Username for 'https://github.com': terminal prompts disabled`**, confirming GitHub HTTPS credentials are not configured on this host (`gh` CLI is also not installed).
-  - Consequently, neither private visibility nor remote commit history could be confirmed, triggering the mandatory Section 1 stop-gate before adding `origin`, updating `AGENTS.md`, or pushing.
-  - Additionally, local Git already exists on branch `master` (root commit `c98c178`) with uncommitted Phase 1 files; student should confirm whether to rename `master` → `main` and commit Phase 1 + updated `.gitignore`/`AGENTS.md` once authenticated.
-- **Next Action**: Student to (1) verify on GitHub that `DiDBro/RDKDC_JHU_2026fall_FInal` exists with exact spelling and is set to **Private**, (2) configure secure local Git authentication (SSH key or HTTPS fine-grained PAT via `git-credential-cache` / `gh auth login`, never in chat), and (3) confirm branch rename (`master` → `main`) and whether to commit Phase 1 changes before pushing.
+- **Severity**: High
+- **Status**: RESOLVED (2026-12-11, S005)
+- **Resolution**: Student confirmed `DiDBro/RDKDC_JHU_2026fall_FInal` is **Private** and configured local HTTPS authentication via a repository-scoped PAT in Git's in-memory credential cache (no credentials exposed in chat, commands, or files). Authenticated `git ls-remote`, `git fetch origin`, non-destructive merge of initial remote `README.md` (`e2d6ca5` + `c98c178` → `f132de3`), Phase 1 + workflow commit (`3c42ee7`), and push to `origin/main` succeeded with verified matching local/remote hashes (`VER-007`).
 
