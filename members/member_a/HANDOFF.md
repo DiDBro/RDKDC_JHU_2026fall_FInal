@@ -123,3 +123,17 @@ See `INTERFACES.md` Section 6 and `DEC-008`.
   2. Or is the recovered 2023 1-argument `ur5InvKin(gd)` (hardcoded UR5 DH lengths) the intended course resource?
   3. If so, are students authorized to modify its 6 DH parameters to UR5e (and guard `real()` / `sin(t5)=0`)?
 - Next: send TA request; coordinate `TASK-008` split & IK hazards with Member B; open PR `feature/integration -> main`; decide D4/D5 (pos vs vel mode & `io.stop()`).
+
+## Latest — 2026-12-13T06:20 (`MA-20261213T061520+0800-4c9b7e10`)
+- Completed `VER-019`: read-only audit of `ur_control.launch.py`, `ur_rsp.launch.py`, default vs. `rdkdc` `ur_controllers.yaml`, `frame_publisher.cpp`, and Member C `rdkdc_rr/{follow,step}.m`.
+- Newly verified sub-requirements: `TASK-009a–c` and `TASK-010a–b` (offline/static). Overall `TASK-009` and `TASK-010` remain `IN_PROGRESS` (student specs `009d`/`010d` actionable now; `009e`/`010c` gated on `ISS-004`, `INTERFACES.md`, D4–D6, lab measurements).
+- Key `VER-019` discoveries:
+  1. `urscript_interface`/`dashboard_client`/`controller_stopper` are NOT spawned in mock-hw simulation → `ur_project.m` needs sim-vs-hw teaching switch.
+  2. `ur5e_interface.launch.py` passes `controller_config_file` instead of `controllers_file` → Jazzy loads default `ur_controllers.yaml` (`enforce_command_limits: false`, tighter JTC `0.2/0.1 rad` tolerances). Verify on lab workstation before hardware tests (do NOT edit controller configs).
+  3. `rdkdc_rr/step.m` already applies `cfg.tool` to FK + body Jacobian and computes `REQ-ERR-01` `rotationErrorFro`; A's adapter still owns `io.read()` timeout/freshness, `cfg.maxSpeed <= 0.25`, full-segment $z_{\min}$ in `segmentSafe`, and position-mode `io.stop()`.
+- **Concise Member D Handoff — Independent RViz FK-vs-`tool0` Verification (`TASK-008` / `TASK-013`)**:
+  - Launch `ur5e_simulation.launch.py` (`ur_type:=ur5e`, `velocity_control:=true`, system Python 3.12 without Conda conflict) with canonical `rdkdc_ws/src/rdkdc/ur5e_interface/{ur5_interface,tf_frame}.m` + `Lab3_Code/{urFwdKin,SKEW3}.m`.
+  - Test ≥ 4 poses (`ur.home`, two general configs, poses near `gst1`/`gst2`). After each motion settles (`max|q(t2)-q(t1)|` small), record: exact SHA-256 of every `.m` file used, MATLAB/ROS 2 versions, `/joint_states` `header.stamp` + `q_actual`, `base_link`→`tool0` TF `header.stamp` + `g_tf`, `g_fk = urFwdKin(q_actual, "ur5e")`, and observed $d_{\mathbb{R}^3}$ & $d_{SO(3)}$ residuals.
+  - **Freshness rule (`VER-019`)**: `frame_publisher.cpp` delays existing-frame updates up to 1500 ms and re-stamps cached transforms with `now()`. Never use `tf_frame` timestamps as proof of fresh robot feedback; verify advancing `/joint_states` and `tool0` TF timestamps directly.
+  - Commit raw evidence under `results/` on `feature/verification` and open PR to `main`. Final FK-vs-IK verification remains with Member B (A coordinates).
+- Next: (1) Send TA IK/ambiguity request; (2) Decide D1–D6 (especially RR pos-vs-vel & `io.stop()`) and share Member D RViz handoff + Member B `TASK-008` split; (3) Open PR `feature/integration -> main` and student-author `TASK-009d`/`010d` specs.

@@ -29,3 +29,9 @@ Updated: 2026-12-12T10:32:00+08:00 · Maintainer: **Di Xiao (Member A — Design
 - **Member B (`TODO` / `BLOCKED` on UR5e IK)**: Retains UR5e IK, IK control/selector, final FK-vs-IK verification, and `TASK-012`. Legacy 2023 `ur5InvKin.m` recovered locally (`FAILED` for UR5e; silent `real()` truncation & `theta5=0` NaN hazards communicated via `IK_QUALIFICATION_AUDIT.md`).
 - **Member C (`TEST_PENDING`)**: Local package offline-verified (`VER-014`); `ISS-011` (`finalJoints`), position-mode/stop compatibility (`VER-016`), and PR on `feature/rr-control` pending.
 - **Member D (`TODO` — RViz ready)**: `rdkdc_ws/install` binaries + MATLAB ROS Toolbox 25.2 verified (`VER-016`); `frame_publisher` rebroadcasts `/tf` every 1500 ms (`VER-018`); ready for hash-bound RViz `urFwdKin` vs `tool0` check.
+
+## Status Update — 2026-12-13T06:20+08:00 (`MA-20261213T061520+0800-4c9b7e10`)
+
+- **Member A (`IN_PROGRESS`)**: Completed `VER-019` (`TASK-009a–c`, `TASK-010a–b` verified via read-only driver/launch/C-contract audits). Identified sim-vs-hw freedrive divergence, `ur5e_interface.launch.py` `controller_config_file` vs. `controllers_file` mismatch, and exact `rdkdc_rr` adapter/safety obligations. `TASK-009d` & `TASK-010d` student specs actionable now.
+- **Member D (`TODO` — RViz FK-vs-`tool0` Handoff Ready)**: Concise handoff prepared in `members/member_a/HANDOFF.md` for independent RViz `urFwdKin` vs. `tool0` verification (requiring file SHA-256s, actual `/joint_states` + `tool0` TF timestamps, settled checks, and observed $d_{\mathbb{R}^3}$/$d_{SO(3)}$; warning against `frame_publisher` 1500 ms rebroadcast timestamps).
+- **Member B / C**: No new remote commits/PRs (`origin/feature/{kinematics,rr-control,verification,main}` all remain at `64bc8ff`).
