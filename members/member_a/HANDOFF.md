@@ -97,3 +97,8 @@ See `INTERFACES.md` Section 6 and `DEC-008`.
 - Read-only review of Lab3 ur5_interface.m produced facts for TASK-010 (all unverified on hardware): speed_limit 0.25 is compared directly with joint speed in rad/s (comment says "percentage"); move_joints checks per-waypoint finite-difference speed only; move_joints returns immediately (no completion/cancel API); position mode has no stop call, velocity mode stop = zero command; get_current_joints uses receive() without timeout; no joint-limit/table checks exist in the interface; pendant/ROS switch calls use 1 s timeouts and return a success flag.
 - Open individual decisions (D1–D6) are listed in the session final response; none approved.
 - Next A task (student-authored): write own I/O adapter requirements list (read/move/wait/stop) against the facts above, and own main-program state outline for TASK-009.
+
+## Latest — 2026-12-13T04:30 (MA-20261213T042032+0800-c41f6a2e)
+- Lab 3 qualification done: project_memory/LAB3_QUALIFICATION_AUDIT.md, VER-015 (offline MATLAB diagnostics on isolated copy; no ROS). No task VERIFIED. Official IK still missing.
+- For TASK-010: σ_min detection works but threshold must be approved and is unit-mixed; ur_description joint limits are model limits, not safety limits.
+- Next: send TA IK request; draft I/O adapter + safety requirements; ask D to re-check FK vs tool0 in RViz with tf_frame (hash-bound).

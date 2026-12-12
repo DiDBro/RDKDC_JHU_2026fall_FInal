@@ -56,3 +56,9 @@
    - Coordinating freedrive teaching of `(1)`, computing `(2)` from `(end)`, enforcing table clearance ($z_{\min}$), joint limits, speed caps, and singularity aborts prior to every motion step.
 6. **Simulation Verification & Error Metrics (`TASK-013`)**:
    - Evaluating $d_{SO(3)} = \sqrt{\operatorname{tr}((R - R_d)(R - R_d)^\top)}$ and $d_{\mathbb{R}^3} = \|\mathbf{r} - \mathbf{r}_d\|$ in consistent SI units across `gst1`, `gst2`, and varied workbench poses in RViz before any supervised physical lab test.
+
+## Update — 2026-12-13 Lab 3 qualification (VER-015)
+
+- REQ-CTL-02 / REQ-MATH-02: math helpers verified offline (Jacobian FD 1.1e-9, log/exp 7.2e-14); remaining gap is C module integration/runtime evidence.
+- REQ-FRM-01/02: FK SE(3)-valid and UR5e lengths match ur_description; `type` ignored confirmed; official FK-vs-IK still MISSING (ISS-004). REQ-OBJ-06 tool offset not in Lab 3 code.
+- REQ-SAFE-01: singularity detection verified; joint-limit/table/stop checks still MISSING.

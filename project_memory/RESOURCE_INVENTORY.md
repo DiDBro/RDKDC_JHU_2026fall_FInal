@@ -69,3 +69,7 @@
 | **Official Lab 3 Handout PDF** | Page 4: *"For the UR5e, the frames are defined the same but the link dimensions are different. Please refer back to Lab 3 for more."* | Needed to cross-check exact instructor-specified UR5e parameters & Fig. 2 referenced in `urFwdKin.m` |
 | **Ryan Keating (2014), *UR5 Inverse Kinematics* `[1]`** | Pages 4, 6: D-H convention and `base_link` → `tool0` frame definitions | Needed to confirm exact D-H alignment (`REQ-FRM-01`–`02`) |
 | **Student-Authored Final Project Code (`ur_project.m` & project modules)** | Page 5: main ROS 2 script selecting IK or RR + modular helpers | To be independently authored by Members A, B, C, D after `INTERFACES.md` approval |
+
+## Lab 3 qualification update — 2026-12-13 (VER-015)
+
+Qualification status per [LAB3_QUALIFICATION_AUDIT.md](LAB3_QUALIFICATION_AUDIT.md): getXi, FINV, SKEW3, manipulability QUALIFIED (function level); urFwdKin, urBodyJacobian, ur5_interface PARTIALLY_QUALIFIED; urRRcontrol, tf_frame UNVERIFIED; official urInvKin/ur5InvKin/FK-vs-IK Test Function re-searched in /home/ubuntu/DDBRO and /home/ubuntu/rdkdc_ws — still missing. Member C's kinematicsUR5e is numerically identical to Lab 3 FK/Jacobian.

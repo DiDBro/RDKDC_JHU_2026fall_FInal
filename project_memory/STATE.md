@@ -41,3 +41,6 @@ C local delivery is received; existing offline/mock tests independently reproduc
 1. Refresh local Git HTTPS credentials if remote push in this session is blocked, then push `main` and fast-forward all 4 feature branches on `origin`.
 2. Members B, C, and D clone/worktree their assigned branches, acknowledge roles, and launch Day-1 concurrent tasks (`MB-WP-001/002`, `MC-WP-001/002`, `MD-WP-001/002/003`).
 3. Member A (Di Xiao) contacts instructor/TAs (`AMB-01`/`04`/`06`/`08`/`10`), obtains official `urInvKin.m` + FK-vs-IK Test Function (`ISS-004`), and convenes human team sign-off of `INTERFACES.md` before parallel coding freezes.
+
+## 2026-12-13T04:30+08:00 — Lab 3 qualification (MA-20261213T042032+0800-c41f6a2e)
+- LAB3_QUALIFICATION_AUDIT.md + VER-015: 4 helpers QUALIFIED (function level), FK/Jacobian/interface PARTIALLY_QUALIFIED, urRRcontrol/tf_frame UNVERIFIED, official IK BLOCKED. No task newly VERIFIED; statuses unchanged (TASK-008/012 BLOCKED, TASK-011 TEST_PENDING, TASK-009/010 TODO).
