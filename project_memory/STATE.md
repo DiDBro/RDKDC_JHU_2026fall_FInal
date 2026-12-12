@@ -1,5 +1,9 @@
 # Project State
 
+## Latest evidence update — 2026-12-13
+
+C local delivery is received; existing offline/mock tests independently reproduced on MATLAB R2025b Update 6 (VER-014). TASK-011 is TEST_PENDING, not fully verified. See [review](REVIEW_MEMBER_C_2026-12-13.md) and [progress](PROGRESS_2026-12-13.md). AI algorithm/corresponding MATLAB source assistance is owner-authorized (DEC-009); true provenance remains required. Latest local policy baseline is 4eb936e; remote publication remains pending authentication. Earlier dated state below is historical where superseded by this update.
+
 - Updated: 2026-12-12T10:32:00+08:00 (CST / Asia/Shanghai, UTC+08:00).
 - Session: `OWNER-20261212T103200+0800-02811af0` (Antigravity / Gemini; owner-authorized maintenance for **Di Xiao**, repository owner and designated project lead).
 - Project: JHU EN.530.646 RDKDC, Fall 2026, UR5(e) Push-and-Place.
@@ -11,7 +15,7 @@
 - Preserved all S001–S008 history/records, `OWNER-20261211T145338+0800-9b0cff9c` bootstrap (`a473ff7` / `64bc8ff`, `VER-012`), and `OWNER-20261212T095305+0800-2b791994` local Lab 3 read-only audit (`AUDIT.md`).
 - Environment (`VER-008`, `environment/ENVIRONMENT_STATUS.md`): Ubuntu 24.04.5 LTS, MATLAB R2025b Update 6 (`toolbox/ros`, `toolbox/robotics`), ROS 2 Jazzy, `rviz2`, `colcon`, UR ROS 2 packages, built `/home/ubuntu/rdkdc_ws`. Live hardware remains unverified.
 - Consolidated Resources (`VER-009`, `VER-010`, `VER-013`, `RESOURCE_INVENTORY.md`): `ur5_interface.m`, `tf_frame.m`, Lab 1–2 $SO(3)$/$SE(3)$ helpers, RViz launch stacks, and newly consolidated local `Lab3/rdkdclab3/Lab3_Code/` (`urFwdKin.m`, `urBodyJacobian.m`, `urRRcontrol.m`, `getXi.m`, `manipulability.m`, historical logs/plots). Original lab files and course PDF remain local and Git-ignored.
-- No final-project assignment code, student technical implementation, or experimental results are claimed yet.
+- At the dated December 12 baseline, no final-project technical implementation or experimental result had been recorded. The December 13 update above supersedes this for C's local AI-assisted offline module only.
 
 ## Team Allocation & Collaboration Status (`DEC-007`)
 

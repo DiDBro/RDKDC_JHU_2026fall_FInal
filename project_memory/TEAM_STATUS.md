@@ -1,12 +1,14 @@
 # Team Status
 
+Latest evidence update: 2026-12-13, MA-20261213T035407+0800-5e51ac83. See [progress report](PROGRESS_2026-12-13.md); older dated infrastructure summary below is historical. B/D private progress is not inferred.
+
 Updated: 2026-12-12T10:32:00+08:00 · Maintainer: **Di Xiao (Member A — Designated Project Lead)** · Session: `OWNER-20261212T103200+0800-02811af0`
 
 | Member Slot | Assigned Member (Proposal Status) | Branch | Primary Global Tasks | Immediate Active Tasks | Status | Key Dependencies / Blockers | Work Package & Handoff |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Member A** | **Di Xiao (DX)** — Lead *(owner-approved)* | `feature/integration` | `TASK-007`, `TASK-009`, `TASK-010`, `TASK-014`, `TASK-018` | `MA-WP-001` (TA Qs + `urInvKin.m`), `MA-WP-002` (`INTERFACES.md`), `MA-WP-003` | `IN_PROGRESS` | `ISS-004` (`urInvKin.m`/Test Function), `ISS-006`, teammate acknowledgements (`ISS-010`) | [`WORK_PACKAGE`](../members/member_a/WORK_PACKAGE.md) · [`HANDOFF`](../members/member_a/HANDOFF.md) |
 | **Member B** | **Chuhan Zhang (CZ)** *(pending ack)* | `feature/kinematics` | `TASK-008`, `TASK-012` | `MB-ONBOARD-001`/`002`, `MB-WP-001` (`Lab3` FK audit), `MB-WP-002` (IK selector design) | `TODO` | Member B ack (`ISS-010`), `ISS-004` (`urInvKin.m`, Test Function, Keating `[1]`), `ISS-006`, `ISS-009`, `INTERFACES.md` | [`WORK_PACKAGE`](../members/member_b/WORK_PACKAGE.md) · [`HANDOFF`](../members/member_b/HANDOFF.md) |
-| **Member C** | **Zixuan Chen (ZC)** *(pending ack)* | `feature/rr-control` | `TASK-011` | `MC-ONBOARD-001`/`002`, `MC-WP-001` (`Lab3` Jacobian/RR audit), `MC-WP-002` (offline Jacobian check) | `TODO` | Member C ack (`ISS-010`), `ISS-006` (`AMB-01`/`04`/`06`), `ISS-009` (`[v; w]` vs. `[w; v]`, cm vs. m), `INTERFACES.md` | [`WORK_PACKAGE`](../members/member_c/WORK_PACKAGE.md) · [`HANDOFF`](../members/member_c/HANDOFF.md) |
+| **Member C** | **Zixuan Chen (ZC)** — local delivery received; formal acknowledgement record pending | `feature/rr-control` | `TASK-011` | Delivery review; RC-01/ISS-011; interface/runtime integration | `TEST_PENDING` | Offline suite reproduced (`VER-014`); model/interface, runtime/RViz and version/PR pending | [Review](REVIEW_MEMBER_C_2026-12-13.md); C updates own member memory |
 | **Member D** | **Ruihan Zhang (RZ)** *(pending ack)* | `feature/verification` | `TASK-006`, `TASK-013`, `TASK-015` | `MD-ONBOARD-001`/`002`, `MD-WP-001` (report outline), `MD-WP-002` (logging schema), `MD-WP-003` (AI archive audit) | `TODO` | Member D ack (`ISS-010`), `ISS-005` (full team exports + Turn 4 redaction), `ISS-006` (`AMB-01`/`08`/`10`), `INTERFACES.md`, integrated PRs | [`WORK_PACKAGE`](../members/member_d/WORK_PACKAGE.md) · [`HANDOFF`](../members/member_d/HANDOFF.md) |
 
 ## Global Summary

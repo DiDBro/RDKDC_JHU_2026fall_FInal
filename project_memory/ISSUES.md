@@ -140,3 +140,10 @@ Infrastructure publication is resolved: `a473ff728255470f91f501ca76fcc6582db4631
 - Owner (Di Xiao) formally designated Member A (Di Xiao) as Project Lead (`feature/integration`) and approved proposed assignments for Member B (Chuhan Zhang, `feature/kinematics`), Member C (Zixuan Chen, `feature/rr-control`), and Member D (Ruihan Zhang, `feature/verification`) (`DEC-007`).
 - Status remains **OPEN** solely for: (1) individual acknowledgements by Members B, C, and D, (2) recording official `TEAM#`, and (3) human team sign-off of the 8-item checklist in `project_memory/INTERFACES.md`.
 - Note: Server-side branch protection remains unverified and unconfigured; PR review is enforced by repository protocol.
+
+## ISS-011 — C finalJoints may not preserve latest feedback on step/model exception
+
+- Status: OPEN. Priority P2; owner Member C; integration reviewers A/D. Report date 2026-12-13.
+- Static evidence: member_c_handoff/+rdkdc_rr/follow.m lines 25–27 reads q, invokes step, then stores finalJoints. If step/model throws, catch/abort returns without that assignment. INTERFACE.md line 52 promises last-read feedback.
+- Impact: stale/NaN diagnostic feedback on this exception path; no claim of incorrect motion command. Existing tests do not check this field under model exceptions.
+- Next: C resolves behavior/contract and supplies targeted evidence on its branch; A/D review. No automatic repair or new reproduction test performed in this review. Reference RC-01 in REVIEW_MEMBER_C_2026-12-13.md and VER-014.
