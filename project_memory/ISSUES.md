@@ -147,3 +147,19 @@ Infrastructure publication is resolved: `a473ff728255470f91f501ca76fcc6582db4631
 - Static evidence: member_c_handoff/+rdkdc_rr/follow.m lines 25–27 reads q, invokes step, then stores finalJoints. If step/model throws, catch/abort returns without that assignment. INTERFACE.md line 52 promises last-read feedback.
 - Impact: stale/NaN diagnostic feedback on this exception path; no claim of incorrect motion command. Existing tests do not check this field under model exceptions.
 - Next: C resolves behavior/contract and supplies targeted evidence on its branch; A/D review. No automatic repair or new reproduction test performed in this review. Reference RC-01 in REVIEW_MEMBER_C_2026-12-13.md and VER-014.
+
+## ISS-012 — Remote repository appears PUBLIC; push halted — 2026-12-13 (MA-20261213T040450+0800-b3c91d7a)
+
+- Status: OPEN, P0 (privacy/distribution). Owner: Di Xiao (repo settings; the agent cannot and did not change access controls).
+- Evidence: unauthenticated `GET api.github.com/repos/DiDBro/RDKDC_JHU_2026fall_FInal/pulls?state=all` returned HTTP 200 with `[]` (a private repo returns 404 anonymously). This contradicts the earlier "private visibility verified" note; only the unauthenticated response was observed, not the settings page. Visibility should be confirmed by the owner.
+- Action: push of local faff2c8 (3 commits ahead of 70b1756) NOT performed. Remote refs checked via ls-remote: B/C/D branches and main all still 64bc8ff; no PRs exist.
+- Exposure review (owner): already-published commits (up to 70b1756) contain management Markdown only; owner decides whether to make the repo private. Unpushed diff contains Markdown only, no .m/PDF/ai_records/member_c_handoff, no credential-pattern hits except doc text about a "revoked token" redaction rule.
+- Next: owner sets repo private (or explicitly authorizes publishing management docs publicly), then `git push origin feature/integration` (fast-forward).
+
+## ISS-011 addendum — C acceptance checklist (issue text for Member C)
+
+Issue: `follow.m:25–27` assigns `result.finalJoints` only after step success; on read-OK/step-throws, field is stale/NaN vs. INTERFACE.md:52 ("last-read feedback").
+Checklist (C provides evidence on rr-control branch; A/D review): [ ] fix or revised contract for finalJoints; [ ] targeted test asserting the field on model/step exception; [ ] results bound to commit hash + MATLAB version; [ ] twist [v; omega], m/rad/s confirmed against approved INTERFACES rows; [ ] robot model (UR5e) consistency vs. B's official FK/IK evidence; [ ] error/status/failure codes mapped to D's log schema; [ ] I/O, feedback freshness, timeout, stop and safety-callback contract agreed with A (limits human-approved); [ ] gst1/gst2 + multi-pose RViz run recorded by D; [ ] own memory updated, PR opened, provenance recorded.
+
+### ISS-012 — CLOSED 2026-12-13T04:10+08:00
+- Resolution: visibility was an intentional owner decision (DEC-010); policy updated in AGENTS.md, README.md, COLLABORATION_PROTOCOL.md. Not a blocker; reopen only for an actual content-security finding.

@@ -136,15 +136,15 @@ Preserve complete AI prompts and answers as required by the instructor. Record s
 
 Preserve existing work and history. Do not overwrite, delete, reset or reorganize existing files without authorization. No destructive Git operations, force-pushes, shared-history rewrites, branch overwrites or automatic conflict resolution.
 
-Approved private remote: `https://github.com/DiDBro/RDKDC_JHU_2026fall_FInal.git` (`origin`). `main` is the reviewed integration baseline. Provisional branch pool: `feature/integration`, `feature/kinematics`, `feature/rr-control`, `feature/verification`; owner assignment is required before member development.
+Approved remote: `https://github.com/DiDBro/RDKDC_JHU_2026fall_FInal.git` (`origin`). Repository visibility is **PUBLIC by intentional owner decision (DEC-010, 2026-12-13)**; public visibility alone must not block authorized synchronization. Only explicitly approved, non-sensitive project-management/collaboration files may be published; restricted course materials, assignment solutions, unauthorized source, personal information, credentials and private AI transcripts stay local and Git-ignored. Public visibility does not override instructor copyright, distribution or academic-integrity requirements. `main` is the reviewed integration baseline. Provisional branch pool: `feature/integration`, `feature/kinematics`, `feature/rr-control`, `feature/verification`; owner assignment is required before member development.
 
 - Work only on the assigned feature branch in an independent clone/worktree. Shared changes require PR review by the lead and affected humans; no unreviewed direct pushes to `main`.
 - The expressly authorized collaboration bootstrap publication is a one-time exception recorded in DEC-006. It is not ongoing permission to bypass reviews.
 - Commit format: `[Member][Task ID] Description`; use `[Owner][TASK-017] ...` for this owner-authorized setup without inventing a member attribution.
 - Never blindly `git add .`. Inspect working/staged diffs, the complete staged list, existing tracked content and pending commits before pushing. Explicitly stage permitted paths.
-- Exclude restricted PDFs, unauthorized course source, historical laboratory/homework folders and archives, Gradescope metadata, private AI transcripts, personal/sensitive data, credentials and generated files. Private visibility does not override course distribution restrictions. `.gitignore` does not untrack existing content.
+- Exclude restricted PDFs, unauthorized course source, historical laboratory/homework folders and archives, Gradescope metadata, private AI transcripts, personal/sensitive data, credentials and generated files. Neither private nor public visibility overrides course distribution restrictions. `.gitignore` does not untrack existing content.
 - Never request, display, log or store credentials/tokens in commands, output, project memory or transcripts. Existing authentication may be used without exposing credential values.
-- Verify repository identity and private visibility before publication. Push only permitted work to the authorized branch on `origin`, then verify hashes and record synchronization.
+- Verify repository identity before publication and apply the full content review below; visibility (public by owner decision) is recorded, not a blocker. Push only permitted work to the authorized branch on `origin`, then verify hashes and record synchronization.
 - Preserve existing branches and inspect history before any coordinated fast-forward update. Stop for coordination if a remote branch has new or divergent work.
 - Do not change permissions, invite collaborators or alter access controls without separate authorization. Do not claim branch protection is enabled without evidence.
 

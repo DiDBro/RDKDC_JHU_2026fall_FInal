@@ -9,7 +9,7 @@ A 4-member collaborative robotics course project using MATLAB and ROS 2 for **EN
 | **Course / Term** | JHU EN.530.646 RDKDC — Fall 2026 |
 | **Platform** | UR5(e), MATLAB R2025b (ROS & Robotics System Toolboxes), ROS 2 Jazzy, Ubuntu 24.04.5 LTS, RViz |
 | **Deadline** | **Wednesday, December 16, 2026, midnight Eastern Time** (live demo presumably Dec. 16; exact slot TBD) |
-| **Repository** | Private (`https://github.com/DiDBro/RDKDC_JHU_2026fall_FInal.git`); access managed by owner Di Xiao |
+| **Repository** | Public by owner decision DEC-010; only approved non-sensitive management files may be published (`https://github.com/DiDBro/RDKDC_JHU_2026fall_FInal.git`); access managed by owner Di Xiao |
 | **Designated Project Lead** | **Di Xiao** (Member A) |
 | **Official Team Number** | **TBD** *(update once confirmed for Gradescope submission filenames)* |
 
@@ -50,7 +50,7 @@ A 4-member collaborative robotics course project using MATLAB and ROS 2 for **EN
 
 Each member works in an **independent Git clone** (or isolated `git worktree`) on their assigned feature branch. Never share an active working tree between simultaneous humans or AI agents.
 
-1. **Clone the private repository** using your own authorized GitHub credentials (never paste tokens into URLs, chat, logs, or tracked files):
+1. **Clone the repository** using your own authorized GitHub credentials (never paste tokens into URLs, chat, logs, or tracked files):
    ```bash
    git clone https://github.com/DiDBro/RDKDC_JHU_2026fall_FInal.git
    cd RDKDC_JHU_2026fall_FInal

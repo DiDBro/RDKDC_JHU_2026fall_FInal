@@ -88,3 +88,6 @@ See `INTERFACES.md` Section 6 and `DEC-008`.
 - Open: ISS-004 partial recovery; ISS-006 ambiguities; ISS-009 integration hazards; ISS-010 acknowledgements/sign-off; ISS-005 complete private exports; reviewed distribution of 4551c9a to other branches.
 - Archive: available chat/tool export under `ai_records/MA-20261212T110459+0800-ebecba78/`, **PARTIAL**. Di Xiao must export/save the complete chat including final output and verify credential redaction. Metadata is public-to-team; transcript is Git-ignored.
 - Next agent: use Member A mode on feature/integration, inspect only changed status/refs and new human answers; do not repeat inventories, independently approve conventions or write assignment code.
+
+## Latest — 2026-12-13T04:05 (MA-20261213T040450+0800-b3c91d7a)
+- Push of faff2c8 BLOCKED: repo appears public (ISS-012). Owner must confirm/make private, then fast-forward push feature/integration. Remote B/C/D unchanged at 64bc8ff, no PRs. C checklist in ISSUES.md (ISS-011 addendum). Archive PARTIAL.

@@ -131,3 +131,8 @@
 - Di Xiao explicitly confirmed that permitted AI assistance includes algorithms and their corresponding MATLAB source code. This resolves and supersedes the pending scope question recorded above; the earlier entry is retained as history.
 - Future algorithm/source generation, modification and debugging are permitted within assigned task/file scope. Record AI provenance, human review and actual verification; no retroactive claim of independent student authorship.
 - Course authorization remains a separate unverified fact. This does not approve C's package, shared interfaces, hardware operation or source distribution. Existing privacy, safety, branch and review requirements remain effective.
+
+## DEC-010 — Repository visibility intentionally PUBLIC — 2026-12-13T04:10+08:00 (owner decision, Di Xiao)
+
+- Owner intentionally changed visibility Private → Public to simplify onboarding/resource access; not a security incident.
+- Policy: public visibility alone does not block authorized sync. Only explicitly approved, non-sensitive management/collaboration files are published. Restricted course materials, assignment solutions, unauthorized source, personal info, credentials and private AI transcripts stay local/Git-ignored. Content review before every push remains mandatory. Visibility does not override instructor copyright/distribution/academic-integrity rules. Supersedes earlier "private" wording in AGENTS.md Sec. 10, README and COLLABORATION_PROTOCOL.
