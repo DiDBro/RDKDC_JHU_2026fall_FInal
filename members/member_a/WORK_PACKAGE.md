@@ -83,3 +83,10 @@
 
 - **Handoff**: Use session ID `MA-YYYYMMDDTHHMMSS+0800-<8-hex>`, save local private archive under `ai_records/<session-id>/`, write non-sensitive metadata at `members/member_a/sessions/<session-id>.md`, archive handoff at `archive/member_a/HANDOFF_<session-id>.md`, commit with `[Member A][<TASK-ID>] <Description>`, and push only permitted files.
 - **Completion Criteria**: All four members acknowledged; `INTERFACES.md` signed by all humans; `ur_project.m` runs both IK and RR modes safely in RViz and supervised physical demo; all PRs reviewed and merged cleanly into `main`; Gradescope ZIP verified standalone.
+
+---
+
+## 8. Proposed `TASK-008` FK Sub-Requirement Takeover (2026-12-13 — Pending Member B Coordination)
+
+- **Proposed Member A scope**: `TASK-008a` FK qualification (`VERIFIED` offline), `TASK-008b` UR5e geometric model (`VERIFIED` nominal), `TASK-008c` DH-to-POE alignment w/ `theta1 + pi` (`VERIFIED`), `TASK-008d` canonical MATLAB dependency audit (`VERIFIED`), `TASK-008e` FK integration readiness (`PARTIALLY_VERIFIED`).
+- **Retained by Member B**: UR5e-compatible IK, IK control/selector, final FK-vs-IK verification, optional `g_tool0_pen`, and `TASK-012`.

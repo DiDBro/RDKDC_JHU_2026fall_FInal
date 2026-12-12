@@ -158,3 +158,11 @@ Executed in MATLAB `25.2.0.3312555 (R2025b) Update 6`, strictly offline in `ai_r
 1. **Ask TA/Instructor immediately (`ISS-004`)**: Confirm whether a UR5e `urInvKin(g06, "ur5e")` exists on Canvas or if updating the 6 DH parameters in `ur5InvKin.m` to UR5e is authorized (and resolve `AMB-01`/`04`/`06`/`08`/`10`).
 2. **Copy `UR5_Inverse_Kinematics.pdf` into `references/`** (if available locally outside `RDKDC/`) and open PR `feature/integration` → `main` so B/C/D can sync.
 3. **Unblock parallel coding**: Member B designs the IK wrapper/selector with mandatory FK-residual + NaN filtering (`TASK-012`); Member A decides D4/D5 (position vs. velocity mode & `io.stop()`) and drafts `ur_project.m` / safety adapter specs (`TASK-009`/`010`); Member C resolves `ISS-011` and opens PR (`TASK-011`).
+
+---
+
+## 14. Precision Clarifications (MA-20261213T044726+0800-e52d8b41)
+
+- **DH-to-POE alignment scope**: The `1.387e-15` match (`VER-017`) was verified **with an explicit `theta1 + pi` adjustment** (`DH(..., q(1)+pi)`, corresponding to `ur5InvKin.m` line 139 `theta(1,:) - pi`). It does **not** establish identical unadjusted DH vs. POE conventions.
+- **Legacy UR5 IK scope**: `ur5InvKin.m` is a **legacy UR5 implementation**, qualified only for the tested UR5 self-consistency cases (`N=200`), **not** UR5e (`FAILED` for UR5e). Reachability (`theta = real(theta)` silent truncation) and wrist singularity (`/sin(t5)` NaNs) handling remain unresolved.
+- **Keating PDF location**: `UR5_Inverse_Kinematics.pdf` is available to the project owner but has not been located within the agent's authorized local search scope (`/home/ubuntu/DDBRO/RDKDC/`).

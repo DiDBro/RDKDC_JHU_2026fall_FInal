@@ -107,3 +107,10 @@ Coordinate every interface revision through a Pull Request before implementation
 | Missing instructor clarification/resources | Official IK/test/reference materials; two-vs-three method ambiguity; tool requirement; teaching wording; acceptance authority; team/demo details and transcript packaging. | A sends the prepared questions in members/member_a/HANDOFF.md §3. |
 
 **Interactive approval process:** owner answers are recorded with scope/source in DECISIONS; affected owners propose rows in their own notes/PRs; A and affected humans explicitly approve each row with date/revision; all required sign-offs precede full agreement approval. Silence, resource defaults and prior test logs do not count as approval. Independent preparation and explicitly scoped offline checks may proceed while approval is pending; shared implementation contracts must not be silently adopted.
+
+## 7. Additional Verified Observations (`VER-015`–`VER-018`, Consult Only — NOT Approved)
+
+- **DH-to-POE convention (`VER-017`/`VER-018`)**: `DH.m` with `alpha = [pi/2, 0, 0, pi/2, -pi/2, 0]` and **`theta1 + pi` adjustment** matches Lab 3 `urFwdKin.m` and Member C `kinematicsUR5e` to `1.387e-15` (UR5e lengths). Unadjusted DH is not equivalent.
+- **Canonical helpers (`VER-016`/`VER-018`)**: `ROTX`/`ROTZ`/`SKEW3` are mathematically identical between `Final_project/Lab1` and `Lab1_Work`; `rdkdc_ws` `ur5_interface.m` and `tf_frame.m` match `Lab3_Code` byte-for-byte. Still requires human selection of ONE canonical folder.
+- **ROS 2 bridge & RViz (`VER-016`/`VER-018`)**: `ur_mid_control` position mode has no deadman/cancel/`enforce_command_limits: false`; velocity mode has 1 s deadman + `MAX_ACCEL=0.5`. `ur5e_interface.launch.py` loads `ur5e_calibration.yaml` (~0.3–0.7 mm delta vs nominal sim). `frame_publisher` rebroadcasts `/tf` every 1500 ms.
+- **IK hazard (`VER-017`)**: Legacy `ur5InvKin.m` is UR5-only (`FAILED` for UR5e), truncates imaginary outputs via `real()`, and produces NaNs at `theta5=0`.

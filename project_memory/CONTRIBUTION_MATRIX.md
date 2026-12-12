@@ -30,3 +30,9 @@ Owner-approved proposed assignments are recorded below (`DEC-007`, pending indiv
 | **Member B (Chuhan Zhang)** | No `MB-*` sessions yet | Use `MB-YYYYMMDDTHHMMSS+0800-<8-hex>`, save under local `ai_records/`, publish metadata in `members/member_b/sessions/` |
 | **Member C (Zixuan Chen)** | No `MC-*` sessions yet | Use `MC-YYYYMMDDTHHMMSS+0800-<8-hex>`, save under local `ai_records/`, publish metadata in `members/member_c/sessions/` |
 | **Member D (Ruihan Zhang)** | No `MD-*` sessions yet | Use `MD-YYYYMMDDTHHMMSS+0800-<8-hex>`, save under local `ai_records/`, coordinate final team PDF compilation (`TASK-006`) |
+
+## Audit & Redistribution Update — 2026-12-13 (`MA-20261213T044726+0800-e52d8b41`)
+
+- **Member A (Di Xiao)**: Agent-assisted read-only audits & offline diagnostics `VER-014`–`VER-018` (`MA-20261213T034108`..`MA-20261213T044726`, Codex / Claude / Gemini). Audit/qualification evidence only — not counted as student-authored assignment implementation. Proposed takeover of `TASK-008a–e` FK sub-requirements pending Member B coordination.
+- **Member B (Chuhan Zhang)**: Retains UR5e IK, IK control/selector, final FK-vs-IK verification, and `TASK-012` (original `TASK-008` ownership history preserved).
+- **Member C (Zixuan Chen)**: Local untracked `member_c_handoff/` offline-verified (`VER-014`, AI-assisted provenance confirmed per `DEC-009`; `ISS-011` and PR pending).

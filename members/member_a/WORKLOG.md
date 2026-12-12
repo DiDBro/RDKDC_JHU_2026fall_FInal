@@ -70,3 +70,6 @@
 
 ## 2026-12-13T04:45+08:00 — IK qualification audit (MA-20261213T044035+0800-a7e3b912)
 - Audited `ur5InvKin/ur5InvKin/{ur5InvKin,DH,test_ur5InvKin}.m` and executed offline MATLAB checks (`VER-017`). Created `IK_QUALIFICATION_AUDIT.md`, added `ur5InvKin/` to `.gitignore`, updated `VERIFICATION`, `RESOURCE_INVENTORY`, `GAP_ANALYSIS`, `TASKS`, `ISSUES`, `STATE`, and Member A handoff. Originals untouched; no code generated; no ROS/robot operations.
+
+## 2026-12-13T04:50+08:00 — FK acceptance & IK blocker coordination (`MA-20261213T044726+0800-e52d8b41`)
+- Consolidated `VER-015`–`VER-017` precision corrections; executed `VER-018` read-only helper diffs (`ROTX`/`ROTZ`/`SKEW3`/`FINV`/`tf_frame`) and `frame_publisher.cpp` check (1500 ms rebroadcast). Recorded proposed `TASK-008a–e` split to Member A (pending Member B coordination) and 3-part TA IK request. Updated `TASKS`, `TEAM_ASSIGNMENTS`, `TEAM_STATUS`, `CONTRIBUTION_MATRIX`, `VERIFICATION`, `ISSUES`, `INTERFACES`, `IK_QUALIFICATION_AUDIT`, Member A `WORK_PACKAGE`/`HANDOFF`. No code generated; no ROS/robot ops; Member B & Lab 3/IK originals untouched.

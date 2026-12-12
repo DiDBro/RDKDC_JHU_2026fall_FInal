@@ -27,3 +27,10 @@ These assignments are **owner-approved proposed assignments, pending acknowledge
 | Member B — Chuhan Zhang (`feature/kinematics`) | Approved (proposed) | Pending | 2026-12-12 | `DEC-007` |
 | Member C — Zixuan Chen (`feature/rr-control`) | Approved (proposed) | Pending | 2026-12-12 | `DEC-007` |
 | Member D — Ruihan Zhang (`feature/verification`) | Approved (proposed) | Pending | 2026-12-12 | `DEC-007` |
+
+## Proposed `TASK-008` Sub-Requirement Redistribution — 2026-12-13 (Pending Member B Coordination)
+
+*Historical ownership preserved: Member B (Chuhan Zhang) remains original primary owner of `TASK-008` (`DEC-007`). Member B's branch (`feature/kinematics`) and `members/member_b/` are unmodified.*
+
+- **Proposed transfer to Member A (Di Xiao)**: `TASK-008a` FK qualification, `TASK-008b` UR5e geometric model verification, `TASK-008c` DH-to-POE coordinate-frame verification (with `theta1 + pi` adjustment), `TASK-008d` canonical MATLAB dependency verification, and `TASK-008e` FK integration readiness (`VER-015`–`VER-018`).
+- **Retained by Member B (Chuhan Zhang)**: UR5e-compatible inverse kinematics, IK control and "best" solution selector, final UR5e FK-vs-IK verification, optional `g_tool0_pen` offset, and full ownership of `TASK-012`.

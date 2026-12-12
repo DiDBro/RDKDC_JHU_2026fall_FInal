@@ -303,3 +303,23 @@
   4. Sample poses `gst1`, `gst2` (`REQ-SIM-02`): UR5 FK error `1.03e-15` / `4.22e-16`; Lab 3 UR5e FK position error **`0.0612 m` (6.12 cm)** on both.
   5. Edge cases: unreachable `[2,0,0]` returns 8 real, NaN-free bogus branches (`min_fk_err = 1.0928 m`, silent `real()` truncation); wrist singularity `theta5=0` returns `16` NaNs + `RCOND = NaN` warnings.
 - **Verdict**: `ur5InvKin.m` `FAILED` for UR5e (`PARTIALLY_QUALIFIED` for UR5); `DH.m` `QUALIFIED`; `test_ur5InvKin.m` `PARTIALLY_QUALIFIED`. `TASK-008`/`TASK-012` remain `BLOCKED`.
+
+## VER-018 — Canonical Helper Diffs, `frame_publisher` Check & `TASK-008` FK Sub-Requirement Qualification (MA-20261213T044726+0800-e52d8b41)
+
+- **Time / Session**: 2026-12-13T04:47+08:00, `MA-20261213T044726+0800-e52d8b41` (Antigravity / Gemini 4 Neon; Member A / Di Xiao). Base `a75d5f8`. Read-only; no tests re-run, no source edited, no ROS/hardware launched.
+- **Precision Clarifications to `VER-017`**:
+  - DH-to-POE alignment (`1.387e-15`) holds **with `theta1 + pi` adjustment** (not unadjusted DH).
+  - Legacy `ur5InvKin.m` is qualified only for tested UR5 self-consistency cases, **not** UR5e; reachability (`real()`) and wrist singularity (`/sin(t5)`) remain unresolved.
+  - Keating PDF (`UR5_Inverse_Kinematics.pdf`) is available to the owner, not yet in the agent's authorized local search scope (`/home/ubuntu/DDBRO/RDKDC/`).
+- **Canonical Helper Diffs (Read-Only)**:
+  - `ROTX.m`, `ROTZ.m`, `SKEW3.m` (`Final_project/Lab1/Lab1_Code/` vs `Lab1_Work/Lab1_Code/`): **mathematically identical** (radians, right-handed); differ only in variable names/comments.
+  - `FINV.m`: same formula `[R' -R'*p; 0 0 0 1]`; `Lab1_Work`/`Lab2_Work` adds finite/real/4×4/row-4 input validation; `Final_project/Lab1`==`Lab3_Code` omits validation.
+  - `tf_frame.m`: `rdkdc_ws`==`Lab3_Code` (`3e6670ee...`, instructor canonical); `Lab2_Work` (`bfdb7bef...`) adds custom `direct_tf` animation publisher.
+- **RViz Frame Publisher Check (`/home/ubuntu/rdkdc_ws/src/rdkdc/src/frame_publisher.cpp`)**:
+  - `MultiFramePublisher` subscribes to `rdkdc/tf_msg` and rebroadcasts registered frames on `/tf` every **1500 ms** (Member D `TASK-013` scripts must wait ≥1.5 s after `move_frame` before reading/capturing TF).
+- **`TASK-008` Sub-Requirement Qualification Matrix (Proposed Member A Scope — Overall `TASK-008` Remains `BLOCKED`)**:
+  - `TASK-008a` (FK numerical validity — `Lab3_Code/urFwdKin.m`, `e704341a...`, UR5e, `base_link`→`tool0`): **`VERIFIED` (offline)** via `VER-015` (D1 `FK(0)=gst0` 0; D2 `N=500` `||R'R-I||<=1.27e-15`, `|detR-1|<=8.88e-16`; D1b `ur.home` upright). Remaining dep: `type` unused (`ISS-009`), hash-bound RViz re-check (`TASK-013`).
+  - `TASK-008b` (UR5e geometric model consistency): **`VERIFIED` (nominal)** via `VER-015` (Lab 3 `L=[0.1625 0.425 0.3922 0.1333 0.0997 0.0996]` matches `ur_description/config/ur5e/default_kinematics.yaml`) + `VER-016` (hardware `ur5e_calibration.yaml` ~0.3–0.7 mm delta documented). Remaining dep: confirm sim/hw UR5e scope (`AMB-06`).
+  - `TASK-008c` (DH-to-POE frame alignment — `DH.m` `aa2a7bed...` vs `urFwdKin.m` `e704341a...`): **`VERIFIED` (with `theta1 + pi` adjustment)** via `VER-017` (`N=200`, `max_pose_diff = 1.387e-15`; `R` diff at `q=0`: `1.369e-16`). Does not claim unadjusted DH equality.
+  - `TASK-008d` (Canonical MATLAB helper dependency audit): **`VERIFIED` (audit complete)** via `VER-016` + `VER-018` (SHA-256 + functional diff matrix complete; default path clean; R2025b ROS/Robotics toolboxes active). Remaining dep: human sign-off of canonical folder in `INTERFACES.md`.
+  - `TASK-008e` (FK integration readiness): **`PARTIALLY_VERIFIED`** — Lab 3 `urFwdKin.m` matches Member C `kinematicsUR5e` (`0` diff, `VER-015`) and `ur5_interface.joint_names`; remaining dep: `INTERFACES.md` sign-off and `AMB-04` (`tool0` vs `pen_tip`).

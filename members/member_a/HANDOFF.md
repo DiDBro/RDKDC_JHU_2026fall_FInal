@@ -113,3 +113,13 @@ See `INTERFACES.md` Section 6 and `DEC-008`.
 - IK Qualification Audit completed: `project_memory/IK_QUALIFICATION_AUDIT.md`, `VER-017`. Added `ur5InvKin/` to `.gitignore`.
 - Key findings: (1) `base_link`→`tool0` frame convention between Lab 3 `urFwdKin.m` and `ur5InvKin.m`/`DH.m` is verified identical (`1.39e-15`). (2) Recovered `ur5InvKin.m` is 2023 UR5-only (`FAILED` for UR5e: 6.12 cm error on `gst1`/`gst2`). (3) `ur5InvKin.m` silently drops imaginary parts via `real()` on unreachable poses and returns NaNs at `theta5=0`. (4) `UR5_Inverse_Kinematics.pdf` not found in `/home/ubuntu/DDBRO/RDKDC/`.
 - Next: (1) Ask TA for UR5e `urInvKin.m` or permission to update 6 DH params in `ur5InvKin.m`; (2) Place `UR5_Inverse_Kinematics.pdf` in `references/` if available; (3) Open PR `feature/integration -> main` and coordinate B/C/D parallel work.
+
+## Latest — 2026-12-13T04:50 (`MA-20261213T044726+0800-e52d8b41`)
+- Consolidated `VER-015`–`VER-018`; corrected overly broad claims (`theta1 + pi` adjustment required for DH-to-POE; legacy UR5 `ur5InvKin.m` qualified only for tested UR5 self-consistency; reachability/wrist singularity unresolved; Keating PDF available to owner, not in authorized local search scope).
+- Proposed `TASK-008` split recorded across `TASKS`, `TEAM_ASSIGNMENTS`, `TEAM_STATUS`, `CONTRIBUTION_MATRIX`, and Member A `WORK_PACKAGE` (pending Member B coordination; Member B branch/files untouched). `TASK-008a–d` verified offline/read-only; `TASK-008e` partially verified; overall `TASK-008` remains `BLOCKED`.
+- `VER-018` read-only diagnostics: `ROTX`/`ROTZ`/`SKEW3` mathematically identical across `Final_project/Lab1` and `Lab1_Work`; `frame_publisher.cpp` rebroadcasts `/tf` every 1500 ms (important for Member D RViz checks).
+- **Concise TA/Instructor IK Request (ready for Di Xiao to send)**:
+  1. Is the intended 2-argument UR5e-compatible `urInvKin(g06, "ur5"|"ur5e")` available on Canvas?
+  2. Or is the recovered 2023 1-argument `ur5InvKin(gd)` (hardcoded UR5 DH lengths) the intended course resource?
+  3. If so, are students authorized to modify its 6 DH parameters to UR5e (and guard `real()` / `sin(t5)=0`)?
+- Next: send TA request; coordinate `TASK-008` split & IK hazards with Member B; open PR `feature/integration -> main`; decide D4/D5 (pos vs vel mode & `io.stop()`).

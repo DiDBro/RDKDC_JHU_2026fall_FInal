@@ -22,3 +22,10 @@ Updated: 2026-12-12T10:32:00+08:00 · Maintainer: **Di Xiao (Member A — Design
   4. `ISS-009`: Concrete integration hazards (UR5e hardcoded lengths, unused `type`, `[v; w]` vs. `[w; v]`, duplicate MATLAB helpers / path shadowing, Conda Python 3.13 vs. ROS 2 Python 3.12).
   5. `ISS-005`: Complete client-UI transcript exports & Turn 4 (`S004`) revoked-token redaction required for final PDF submission (`REQ-AI-02`).
 - **Branch Protection**: Unverified on GitHub server; PR review and ownership boundaries are governed by `AGENTS.md` and `COLLABORATION_PROTOCOL.md`.
+
+## Status Update — 2026-12-13T04:50+08:00 (`MA-20261213T044726+0800-e52d8b41`)
+
+- **Member A (`IN_PROGRESS`)**: Completed `VER-015`–`VER-018` (Lab 3 qualification, ROS 2 bridge/path audit, legacy UR5 IK audit, canonical helper diff & `frame_publisher` 1500 ms check). Proposed takeover of `TASK-008a–e` FK sub-requirements (`008a–d` verified offline/read-only) pending Member B coordination. `TASK-009`/`010` `IN_PROGRESS`.
+- **Member B (`TODO` / `BLOCKED` on UR5e IK)**: Retains UR5e IK, IK control/selector, final FK-vs-IK verification, and `TASK-012`. Legacy 2023 `ur5InvKin.m` recovered locally (`FAILED` for UR5e; silent `real()` truncation & `theta5=0` NaN hazards communicated via `IK_QUALIFICATION_AUDIT.md`).
+- **Member C (`TEST_PENDING`)**: Local package offline-verified (`VER-014`); `ISS-011` (`finalJoints`), position-mode/stop compatibility (`VER-016`), and PR on `feature/rr-control` pending.
+- **Member D (`TODO` — RViz ready)**: `rdkdc_ws/install` binaries + MATLAB ROS Toolbox 25.2 verified (`VER-016`); `frame_publisher` rebroadcasts `/tf` every 1500 ms (`VER-018`); ready for hash-bound RViz `urFwdKin` vs `tool0` check.
