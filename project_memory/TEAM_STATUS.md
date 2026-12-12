@@ -1,19 +1,22 @@
 # Team Status
 
-Updated: 2026-12-11T14:53:38.927394+08:00 · Maintainer: project owner until a lead is designated.
+Updated: 2026-12-12T10:32:00+08:00 · Maintainer: **Di Xiao (Member A — Designated Project Lead)** · Session: `OWNER-20261212T103200+0800-02811af0`
 
-| Member slot | Identity / role / branch | Current task | Status | Dependencies / blockers | Evidence / handoff |
-| --- | --- | --- | --- | --- | --- |
-| Member A | TBD | MA-ONBOARD-001 | BLOCKED | Owner assignment | `members/member_a/HANDOFF.md` |
-| Member B | TBD | MB-ONBOARD-001 | BLOCKED | Owner assignment | `members/member_b/HANDOFF.md` |
-| Member C | TBD | MC-ONBOARD-001 | BLOCKED | Owner assignment | `members/member_c/HANDOFF.md` |
-| Member D | TBD | MD-ONBOARD-001 | BLOCKED | Owner assignment | `members/member_d/HANDOFF.md` |
+| Member Slot | Assigned Member (Proposal Status) | Branch | Primary Global Tasks | Immediate Active Tasks | Status | Key Dependencies / Blockers | Work Package & Handoff |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Member A** | **Di Xiao (DX)** — Lead *(owner-approved)* | `feature/integration` | `TASK-007`, `TASK-009`, `TASK-010`, `TASK-014`, `TASK-018` | `MA-WP-001` (TA Qs + `urInvKin.m`), `MA-WP-002` (`INTERFACES.md`), `MA-WP-003` | `IN_PROGRESS` | `ISS-004` (`urInvKin.m`/Test Function), `ISS-006`, teammate acknowledgements (`ISS-010`) | [`WORK_PACKAGE`](../members/member_a/WORK_PACKAGE.md) · [`HANDOFF`](../members/member_a/HANDOFF.md) |
+| **Member B** | **Chuhan Zhang (CZ)** *(pending ack)* | `feature/kinematics` | `TASK-008`, `TASK-012` | `MB-ONBOARD-001`/`002`, `MB-WP-001` (`Lab3` FK audit), `MB-WP-002` (IK selector design) | `TODO` | Member B ack (`ISS-010`), `ISS-004` (`urInvKin.m`, Test Function, Keating `[1]`), `ISS-006`, `ISS-009`, `INTERFACES.md` | [`WORK_PACKAGE`](../members/member_b/WORK_PACKAGE.md) · [`HANDOFF`](../members/member_b/HANDOFF.md) |
+| **Member C** | **Zixuan Chen (ZC)** *(pending ack)* | `feature/rr-control` | `TASK-011` | `MC-ONBOARD-001`/`002`, `MC-WP-001` (`Lab3` Jacobian/RR audit), `MC-WP-002` (offline Jacobian check) | `TODO` | Member C ack (`ISS-010`), `ISS-006` (`AMB-01`/`04`/`06`), `ISS-009` (`[v; w]` vs. `[w; v]`, cm vs. m), `INTERFACES.md` | [`WORK_PACKAGE`](../members/member_c/WORK_PACKAGE.md) · [`HANDOFF`](../members/member_c/HANDOFF.md) |
+| **Member D** | **Ruihan Zhang (RZ)** *(pending ack)* | `feature/verification` | `TASK-006`, `TASK-013`, `TASK-015` | `MD-ONBOARD-001`/`002`, `MD-WP-001` (report outline), `MD-WP-002` (logging schema), `MD-WP-003` (AI archive audit) | `TODO` | Member D ack (`ISS-010`), `ISS-005` (full team exports + Turn 4 redaction), `ISS-006` (`AMB-01`/`08`/`10`), `INTERFACES.md`, integrated PRs | [`WORK_PACKAGE`](../members/member_d/WORK_PACKAGE.md) · [`HANDOFF`](../members/member_d/HANDOFF.md) |
 
-## Global summary
+## Global Summary
 
-- Phase 1 inspection remains verified by its existing evidence; no new technical achievements claimed.
-- Collaboration bootstrap: VERIFIED (`TASK-017`, `VER-012`); checkpoint `a473ff728255470f91f501ca76fcc6582db46311` matched on all five local/remote branches.
-- Technical prerequisites: `ISS-004`, `ISS-006`, `ISS-009`; shared interface agreement unapproved.
-- Transcript completeness: `ISS-005`; see local archives and tracked index.
-- Branch protection: unverified, not configured by this session. Review policy is documented but server enforcement is not claimed.
-- Lead consolidates member reports after review; members do not concurrently edit this global summary.
+- **Completed Infrastructure & Phase 1**: `TASK-001`–`TASK-005`, `TASK-017`, and `TASK-018` (`VER-001`–`VER-013`).
+- **Lab 3 Consolidation (`VER-013`)**: Local `Lab3/rdkdclab3/Lab3_Code/` (`urFwdKin.m`, `urBodyJacobian.m`, `urRRcontrol.m`, `getXi.m`, `manipulability.m`) is now consolidated into `RESOURCE_INVENTORY.md`, `GAP_ANALYSIS.md`, `ISSUES.md`, `VERIFICATION.md`, and `PROJECT_PLAN.md`; kept strictly Git-ignored.
+- **Top Critical Blockers**:
+  1. `ISS-004` (Partially Resolved): Official **`urInvKin.m`** (or `ur5InvKin.m`), instructor **FK-vs-IK Test Function**, official **Lab 3 handout**, and **Keating `[1]`** are still MISSING.
+  2. `ISS-006` (`TASK-007`): TA clarifications needed for `AMB-01` (2 vs. 3 algorithms), `AMB-04` (bare `tool0` vs. pen gripper), `AMB-06` (`ur5` vs. `ur5e`), `AMB-08` (`TEAM#` & demo slot), `AMB-10` (AI PDF bundling).
+  3. `ISS-010` / `INTERFACES.md`: Pending individual acknowledgements from Members B, C, D and human team sign-off of `INTERFACES.md`.
+  4. `ISS-009`: Concrete integration hazards (UR5e hardcoded lengths, unused `type`, `[v; w]` vs. `[w; v]`, duplicate MATLAB helpers / path shadowing, Conda Python 3.13 vs. ROS 2 Python 3.12).
+  5. `ISS-005`: Complete client-UI transcript exports & Turn 4 (`S004`) revoked-token redaction required for final PDF submission (`REQ-AI-02`).
+- **Branch Protection**: Unverified on GitHub server; PR review and ownership boundaries are governed by `AGENTS.md` and `COLLABORATION_PROTOCOL.md`.

@@ -1,116 +1,101 @@
-# UR5(e) Robotic Manipulation — RDKDC Final Project
+# UR5(e) Push-and-Place — EN.530.646 RDKDC Final Project
 
-A collaborative robotics course project using MATLAB and ROS 2. This repository holds permitted project coordination, contribution records, and reviewed student work. Obtain restricted course resources through authorized course channels; they are not distributed here.
+A 4-member collaborative robotics course project using MATLAB and ROS 2 for **EN.530.646 Robot Devices, Kinematics, Dynamic and Control** (Johns Hopkins University, Fall 2026). This README is the **single entry point** for all team members and AI agents.
 
-| Project information | Details |
+> Restricted course PDFs, historical laboratory folders (`Lab1/`, `Lab3/`), unauthorized instructor source files, credentials, and raw AI transcripts are **excluded from Git** and must be obtained only through authorized JHU course channels.
+
+| Project Info | Details |
 | --- | --- |
-| Course | EN.530.646 Robot Devices, Kinematics, Dynamic and Control |
-| Institution / semester | Johns Hopkins University / Fall 2026 |
-| Platform | UR5(e), MATLAB R2025b, ROS 2 Jazzy, Ubuntu 24.04, RViz |
-| Deadline | December 16, 2026, midnight Eastern Time; exact demo slot pending |
-| Repository | Private; access managed by the project owner |
+| **Course / Term** | JHU EN.530.646 RDKDC — Fall 2026 |
+| **Platform** | UR5(e), MATLAB R2025b (ROS & Robotics System Toolboxes), ROS 2 Jazzy, Ubuntu 24.04.5 LTS, RViz |
+| **Deadline** | **Wednesday, December 16, 2026, midnight Eastern Time** (live demo presumably Dec. 16; exact slot TBD) |
+| **Repository** | Private (`https://github.com/DiDBro/RDKDC_JHU_2026fall_FInal.git`); access managed by owner Di Xiao |
+| **Designated Project Lead** | **Di Xiao** (Member A) |
+| **Official Team Number** | **TBD** *(update once confirmed for Gradescope submission filenames)* |
 
-## Status and milestones
+---
 
-Phase 1 environment and resource inspection is recorded in [project state](project_memory/STATE.md). Collaboration infrastructure is available; names, roles, branch ownership, and shared technical agreements remain provisional. Missing resources (`ISS-004`), specification clarifications (`ISS-006`), and integration hazards (`ISS-009`) remain open. No final-project implementation or experimental success is claimed.
+## 1. Team Roster, Branches, Work Packages & Agent Prompts
 
-| Milestone | Status / entry condition |
-| --- | --- |
-| Project setup and environment inspection | Verified previously; see [verification log](project_memory/VERIFICATION.md) |
-| Team onboarding | Infrastructure prepared; owner approves roster and responsibilities next |
-| Phase 2: conventions and kinematics verification | Pending resource recovery and human-approved interfaces |
-| Student implementation and simulation verification | Pending prerequisite evidence |
-| Supervised demonstration and submission | Due December 16; demo slot needs confirmation |
+*Assignments below are **owner-approved proposed assignments** (`DEC-007`); Members B, C, and D should acknowledge their role on their first session.*
 
-## Team architecture
+| Role | Team Member | Primary Responsibilities | Assigned Branch | Work Package | Agent Prompt | Member Memory |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Member A** *(Project Lead)* | **Di Xiao (DX)** | System integration (`ur_project.m`), freedrive teaching, safety checks (`TASK-007`, `009`, `010`, `014`), PR reviews, global memory | `feature/integration` | [Member A Work Package](members/member_a/WORK_PACKAGE.md) | [Member A Prompt](prompts/MEMBER_A_AGENT.md) | [STATE](members/member_a/STATE.md) · [TASKS](members/member_a/TASKS.md) · [HANDOFF](members/member_a/HANDOFF.md) |
+| **Member B** | **Chuhan Zhang (CZ)** | Kinematics & IK: coordinate-frame alignment (`base_link`, `tool0`, `pen_tip`), analytical FK, `urInvKin.m` & "best" selector (`TASK-008`, `012`) | `feature/kinematics` | [Member B Work Package](members/member_b/WORK_PACKAGE.md) | [Member B Prompt](prompts/MEMBER_B_AGENT.md) | [STATE](members/member_b/STATE.md) · [TASKS](members/member_b/TASKS.md) · [HANDOFF](members/member_b/HANDOFF.md) |
+| **Member C** | **Zixuan Chen (ZC)** | Differential kinematics & Resolved-Rate control: Body/Spatial Jacobian, twist/unit alignment, RR controller & singularities (`TASK-011`) | `feature/rr-control` | [Member C Work Package](members/member_c/WORK_PACKAGE.md) | [Member C Prompt](prompts/MEMBER_C_AGENT.md) | [STATE](members/member_c/STATE.md) · [TASKS](members/member_c/TASKS.md) · [HANDOFF](members/member_c/HANDOFF.md) |
+| **Member D** | **Ruihan Zhang (RZ)** | Simulation, verification & docs: multi-pose RViz testing, $d_{SO(3)}$ & $d_{\mathbb{R}^3}$ logging, final PDF report, team AI transcript PDF (`TASK-006`, `013`, `015`) | `feature/verification` | [Member D Work Package](members/member_d/WORK_PACKAGE.md) | [Member D Prompt](prompts/MEMBER_D_AGENT.md) | [STATE](members/member_d/STATE.md) · [TASKS](members/member_d/TASKS.md) · [HANDOFF](members/member_d/HANDOFF.md) |
 
-Four members are provisional. Humans work in parallel in independent clones or isolated worktrees. Agents work sequentially within each member's workspace, with only one agent writing that working tree at a time. The designated project lead maintains global state; each member maintains their own memory. Branch names describe available workstreams, not approved assignments.
+**Shared Agent Workflow Prompts**:
+- [Resume an Existing Session](prompts/RESUME_SESSION.md) (cross-agent sequential handoff inside one member's workspace)
+- [Session Checkpoint & Handoff](prompts/CHECKPOINT_HANDOFF.md) (mandatory shutdown, local archival, explicit staging & push)
+- [Integration & PR Review](prompts/INTEGRATION_REVIEW.md) (for Project Lead Di Xiao reviewing PRs into `main`)
 
-| Member slot | Name | Role / responsibilities | Branch assignment | Memory |
-| --- | --- | --- | --- | --- |
-| Member A | TBD | TBD — owner approval required | TBD | [member_a](members/member_a/STATE.md) |
-| Member B | TBD | TBD — owner approval required | TBD | [member_b](members/member_b/STATE.md) |
-| Member C | TBD | TBD — owner approval required | TBD | [member_c](members/member_c/STATE.md) |
-| Member D | TBD | TBD — owner approval required | TBD | [member_d](members/member_d/STATE.md) |
+---
 
-See [team assignments](project_memory/TEAM_ASSIGNMENTS.md), [team status](project_memory/TEAM_STATUS.md), and the [collaboration protocol](project_memory/COLLABORATION_PROTOCOL.md). The owner must explicitly designate the lead; Member A is not automatically the lead.
+## 2. Current Project Status & Critical Blockers
 
-## Repository layout
+- **Completed & Verified**: Phase 0 & Phase 1 infrastructure (`TASK-001`–`TASK-005`, `TASK-017`, `TASK-018`) — local environment verified ([ENVIRONMENT_STATUS.md](environment/ENVIRONMENT_STATUS.md)), specifications parsed ([REQUIREMENTS.md](project_memory/REQUIREMENTS.md)), Lab 1–3 resources consolidated ([RESOURCE_INVENTORY.md](project_memory/RESOURCE_INVENTORY.md)), gap analysis ([GAP_ANALYSIS.md](project_memory/GAP_ANALYSIS.md)), and Dec. 12–16 parallel schedule ([PROJECT_PLAN.md](project_memory/PROJECT_PLAN.md)).
+- **Lab 3 Resources Recovered Locally (Git-Ignored)**: `urFwdKin.m`, `urBodyJacobian.m`, `urRRcontrol.m`, `getXi.m`, and `manipulability.m` are present locally under `Lab3/rdkdclab3/Lab3_Code/` (`VER-013`).
+- **Critical Remaining Blockers (Must Clear First)**:
+  1. **`ISS-004` (Hard Technical Blocker)**: Official instructor-provided **`urInvKin.m`** (or `ur5InvKin.m`), instructor **FK-vs-IK Test Function**, official **Lab 3 handout**, and **Keating `[1]`** are still missing. Do **not** substitute unofficial IK code without instructor approval.
+  2. **`ISS-006` (`TASK-007`)**: TA clarifications pending for `AMB-01` (2 vs. 3 algorithm cases), `AMB-04` (bare `tool0` vs. pen gripper), `AMB-06` (`ur5` vs. `ur5e`), `AMB-08` (`TEAM#`, demo slot), and `AMB-10` (AI PDF bundling).
+  3. **`INTERFACES.md` Approval (`ISS-010`)**: [INTERFACES.md](project_memory/INTERFACES.md) is **DRAFT / UNAPPROVED**. All 4 team members must review and check off its 8-item Human Approval Checklist before parallel module coding freezes.
+  4. **`ISS-009` (Integration Hazards)**: `Lab3` `urFwdKin.m`/`urBodyJacobian.m` hardcode UR5e link lengths and ignore `type`; `Lab3` uses `[v; w]` twists while `Lab1`/`Lab2` `SKEW6`/`EXPCF` use `[w; v]`; `urRRcontrol.m` returns `finalerr` in cm vs. `hist` in m; duplicate helper filenames risk MATLAB path shadowing; Conda Python 3.13 shadows ROS 2 Jazzy system Python 3.12 (`/usr/bin/python3`).
+  5. **`ISS-005` (`TASK-006`)**: Full client-UI AI transcript exports + redaction of legacy Turn 4 (`S004`) revoked token required for the final report PDF (`REQ-AI-02`).
 
-```text
-AGENTS.md                         Universal operating protocol
-CLAUDE.md / GEMINI.md              Provider entry points
-.github/                          Pull request and task/bug templates
-project_memory/                    Global status, tasks, issues, decisions and evidence
-  TEAM_ASSIGNMENTS.md              Provisional roster and ownership
-  INTERFACES.md                    Unfilled agreement requiring human approval
-  CONTRIBUTION_MATRIX.md           Planned versus evidenced contributions
-  TEAM_STATUS.md                   Lead-maintained cross-member summary
-  COLLABORATION_PROTOCOL.md        Daily workflow and review rules
-members/member_{a,b,c,d}/           STATE.md, TASKS.md, HANDOFF.md, WORKLOG.md
-members/<member>/sessions/         Permitted session metadata (created as needed)
-environment/                      Previously verified environment notes
-archive/                          Historical handoffs; member subfolders as needed
-ai_records/                       Private local transcripts; only index is tracked
-references/ results/ report/       Local working folders; may be empty in a fresh clone
-```
+---
 
-## Clone and join an assigned branch
+## 3. Team Onboarding Instructions (Start Here)
 
-Use your own GitHub account with existing authorized access. Do not put tokens in URLs, commands, chat, or files. The canonical existing workspace is `/home/ubuntu/DDBRO/RDKDC/Final_project`; new members must use a separate location.
+Each member works in an **independent Git clone** (or isolated `git worktree`) on their assigned feature branch. Never share an active working tree between simultaneous humans or AI agents.
 
-```bash
-git clone https://github.com/DiDBro/RDKDC_JHU_2026fall_FInal.git
-cd RDKDC_JHU_2026fall_FInal
-git fetch origin
-git branch --all
-```
+1. **Clone the private repository** using your own authorized GitHub credentials (never paste tokens into URLs, chat, logs, or tracked files):
+   ```bash
+   git clone https://github.com/DiDBro/RDKDC_JHU_2026fall_FInal.git
+   cd RDKDC_JHU_2026fall_FInal
+   git fetch origin
+   ```
+2. **Switch to your assigned feature branch** (example for Member B — substitute your branch from Section 1):
+   ```bash
+   git switch --track origin/feature/kinematics
+   ```
+   *(If you already have a local repo and prefer an isolated worktree instead of a separate clone, see [COLLABORATION_PROTOCOL.md](project_memory/COLLABORATION_PROTOCOL.md).)*
+3. **Read your onboarding files**:
+   - [AGENTS.md](AGENTS.md) (universal protocol)
+   - Your `members/member_<x>/WORK_PACKAGE.md` and `members/member_<x>/{STATE,TASKS,HANDOFF}.md`
+   - [INTERFACES.md](project_memory/INTERFACES.md) (Human Approval Checklist) and [PROJECT_PLAN.md](project_memory/PROJECT_PLAN.md) (Dec. 12–16 schedule)
+4. **Launch your AI assistant** (Codex, Claude Code, Gemini, Antigravity, etc.) by pasting your member prompt from `prompts/MEMBER_<X>_AGENT.md`. Acknowledge your assignment in your first session and start your immediate Day-1 tasks!
 
-After the owner assigns a branch, join it. The example below applies only if you were assigned `feature/kinematics`:
+---
 
-```bash
-git switch --track origin/feature/kinematics
-```
+## 4. Daily Git Workflow, Ownership & Pull Request Review
 
-If that local branch already exists, use `git switch feature/kinematics` instead. Never recreate or reset an existing branch. An isolated worktree is an alternative; see the [protocol](project_memory/COLLABORATION_PROTOCOL.md).
+- **Strict Ownership**:
+  - **Member A (Di Xiao, Project Lead)** owns global `project_memory/{STATE,TASKS,HANDOFF,TEAM_STATUS,CONTRIBUTION_MATRIX}.md` and `ai_records/SESSION_INDEX.md`, and coordinates merges into `main`.
+  - **Members B, C, and D** maintain ONLY their own `members/member_<x>/` files and assigned feature branches. Never directly overwrite shared global `STATE.md`, `TASKS.md`, or `HANDOFF.md` or another member's directory.
+- **Daily Sync & Commit Rules**:
+  1. Start by checking `git status --short --branch`, `git log --oneline -n 5`, and `git fetch origin`. Fast-forward clean assigned branches with `git merge --ff-only origin/<your-branch>`; stop for coordination if history diverges.
+  2. Never run `git add .` blindly. Review `git diff` and `git diff --cached --name-only` before every commit; confirm ZERO historical labs (`Lab1/`, `Lab3/`), restricted PDFs, unauthorized instructor code, Gradescope `metadata.yml`, raw private transcripts, or secrets are staged.
+  3. Commit using `[Member <X>][<TASK-ID>] <Description>` (e.g., `[Member B][MB-WP-001] Document Lab 3 FK type-argument findings`).
+  4. Push ONLY to `origin/<your-assigned-branch>`. Never force-push, never overwrite existing branches, and never direct-push unreviewed work to `main`.
+- **Pull Request & Review Process**:
+  1. Open a PR from your feature branch into `main` using [.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md).
+  2. Project Lead (Di Xiao) and any affected module owners review scope, interface compatibility ([INTERFACES.md](project_memory/INTERFACES.md)), privacy/resource hygiene, academic integrity, and actual verification evidence before merging.
+  3. After merge, bring reviewed `origin/main` updates into your feature branch via coordinated merge (never auto-resolve conflicts silently). *(Note: Server-side branch protection is unverified; these workflow rules are enforced by team review.)*
 
-Available provisional branches: `feature/integration`, `feature/kinematics`, `feature/rr-control`, and `feature/verification`. `main` is the reviewed integration baseline. No unreviewed direct pushes, force-pushes, destructive operations, or automatic conflict resolution. Server-side branch protection is **not verified**; these are repository workflow rules.
+---
 
-## Daily development and synchronization
+## 5. Academic Integrity & Robot Safety (Mandatory)
 
-1. Read `AGENTS.md`, global state/handoff, and your own member state/tasks/handoff. Identify the task, dependencies, approved file scope, and current interface revision.
-2. Check `git status --short --branch`, recent history, and `git fetch origin`. Preserve local edits. On a clean assigned branch, use `git merge --ff-only origin/<assigned-branch>`; if it diverges, stop for coordination.
-3. Independently perform authorized student work; agents remain limited by the academic-integrity rules below. Record actual checks and limitations in your member memory.
-4. Review `git diff`, stage explicit permitted paths, then inspect `git diff --cached` and `git diff --cached --name-only`. Check both tracked files and new changes for restricted material and secrets.
-5. Commit with `[Member][Task ID] Description`, for example `[Member B][MB-ONBOARD-001] Record approved onboarding`. Push only your assigned branch and open a pull request to `main`.
-6. Obtain project-lead and affected-owner review. After integration, update from `origin/main` through a coordinated merge on your feature branch; preserve history and stop if conflicts occur.
+- **Academic Integrity ([AGENTS.md](AGENTS.md) Sec. 2)**: Human team members must independently develop all mathematical derivations, algorithms, MATLAB/ROS 2 assignment code, and substantive report answers. AI agents must **never** generate assignment code, direct answers, assignment-specific solution algorithms/pseudocode, automatic source repairs, or fabricated results.
+- **AI Interaction Archival ([AGENTS.md](AGENTS.md) Sec. 9 & `REQ-AI-02`)**: Every member must preserve complete prompts and AI answers locally under `ai_records/<session-id>/` (Git-ignored; session ID format `<MA|MB|MC|MD>-YYYYMMDDTHHMMSS+0800-<8-hex>`) and publish only non-sensitive metadata under `members/member_<x>/sessions/`. Full exported transcripts (redacting Turn 4's revoked token) must be compiled into PDF for the final report submission.
+- **Robot Safety ([AGENTS.md](AGENTS.md) Sec. 8)**: AI agents default to read-only inspection and must **never** publish robot motion commands, launch physical robot controllers, modify controller/safety settings, or execute physical motion. **RViz visualization alone NEVER proves physical collision safety.** All physical UR5(e) operations are strictly student-executed under approved JHU lab procedures with E-stop ready.
 
-## Agent initialization and handoff
+---
 
-Codex, Claude Code, Gemini, Antigravity, and other authorized tools all follow [AGENTS.md](AGENTS.md). Reuse verified findings and inspect only task-relevant files. Before switching agents, stop the outgoing writer, update member memory, archive a timestamped handoff, and record branch/commit, changes, tests, blockers, and next actions.
+## 6. Repository Map & Quick Links
 
-Use collision-resistant IDs: `MA-YYYYMMDDTHHMMSS+0800-<unique-suffix>` (MB/MC/MD for other members). Record the timezone explicitly. Preserve S001–S008 unchanged as historical records. Full private transcripts stay in local `ai_records/`; publish only non-sensitive session metadata in the member's `sessions/` directory. The lead consolidates the global session index.
-
-## Shared interfaces and verification
-
-[INTERFACES.md](project_memory/INTERFACES.md) is an unfilled agreement, not an implementation. Humans must approve robot model, frames, transform directions, twist/Jacobian conventions, joint order, units, interfaces, dependencies, and safety assumptions. Cross-module changes require affected-owner coordination and lead review before adoption.
-
-Record the tested commit, environment, inputs, commands, actual results, acceptance source, and remaining limitations. Use `TODO`, `IN_PROGRESS`, `STUDENT_IMPLEMENTED`, `TEST_PENDING`, `VERIFIED`, or `BLOCKED`; `VERIFIED` requires evidence. Prior lab success does not verify the final project. No CI or physical safety certification is implied by these templates.
-
-## Safety, academic integrity, and resource protection
-
-- Human students independently develop mathematics, algorithms, assignment source code, and substantive report answers. Agents may organize, tutor conceptually, inspect environments, explain errors, and document actual work. No agent-generated assignment solutions, code, pseudocode, automatic source repairs, or fabricated results.
-- Agents must not publish robot motion commands, launch hardware controllers, change controller/safety settings, or execute physical motion. Physical work is student-operated under approved lab procedures. RViz alone does not prove collision safety.
-- Preserve complete AI prompts and answers for the required submission; export the client conversation if the available archive is incomplete. Private transcripts never enter Git.
-- Exclude restricted PDFs, unauthorized instructor source, historical labs, Gradescope metadata, secrets, and generated files. A private repository does not grant distribution permission. `.gitignore` does not remove already tracked content; review before every push.
-
-## Contributions and reviews
-
-Use the [contribution matrix](project_memory/CONTRIBUTION_MATRIX.md) to distinguish planned work, human-authored work, agent assistance, and verified outcomes. Do not infer contribution percentages from commit counts. Every PR identifies member/task, affected interfaces, verification evidence, resource review, and handoff changes using the [PR template](.github/PULL_REQUEST_TEMPLATE.md). Task and bug templates are under [.github/ISSUE_TEMPLATE](.github/ISSUE_TEMPLATE/).
-
-## Navigation
-
-- [Current state](project_memory/STATE.md) · [Latest handoff](project_memory/HANDOFF.md) · [Task register](project_memory/TASKS.md)
-- [Issues](project_memory/ISSUES.md) · [Approved decisions](project_memory/DECISIONS.md) · [Verification](project_memory/VERIFICATION.md)
-- [Resource inventory](project_memory/RESOURCE_INVENTORY.md) · [Gap analysis](project_memory/GAP_ANALYSIS.md) · [Project plan](project_memory/PROJECT_PLAN.md)
-- [Environment status](environment/ENVIRONMENT_STATUS.md) · [AI archive index](ai_records/SESSION_INDEX.md)
+- **Protocols & Templates**: [AGENTS.md](AGENTS.md) · [CLAUDE.md](CLAUDE.md) · [GEMINI.md](GEMINI.md) · [COLLABORATION_PROTOCOL.md](project_memory/COLLABORATION_PROTOCOL.md) · [PR Template](.github/PULL_REQUEST_TEMPLATE.md) · [Issue Templates](.github/ISSUE_TEMPLATE/)
+- **Global Memory**: [STATE.md](project_memory/STATE.md) · [HANDOFF.md](project_memory/HANDOFF.md) · [TASKS.md](project_memory/TASKS.md) · [TEAM_ASSIGNMENTS.md](project_memory/TEAM_ASSIGNMENTS.md) · [TEAM_STATUS.md](project_memory/TEAM_STATUS.md) · [INTERFACES.md](project_memory/INTERFACES.md) · [CONTRIBUTION_MATRIX.md](project_memory/CONTRIBUTION_MATRIX.md)
+- **Specs, Analysis & Evidence**: [REQUIREMENTS.md](project_memory/REQUIREMENTS.md) · [RESOURCE_INVENTORY.md](project_memory/RESOURCE_INVENTORY.md) · [GAP_ANALYSIS.md](project_memory/GAP_ANALYSIS.md) · [PROJECT_PLAN.md](project_memory/PROJECT_PLAN.md) · [ISSUES.md](project_memory/ISSUES.md) · [DECISIONS.md](project_memory/DECISIONS.md) · [VERIFICATION.md](project_memory/VERIFICATION.md) · [ENVIRONMENT_STATUS.md](environment/ENVIRONMENT_STATUS.md) · [SESSION_INDEX.md](ai_records/SESSION_INDEX.md)

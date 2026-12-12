@@ -1,17 +1,13 @@
 # Member A — State
 
-- Updated: 2026-12-11T14:53:38.927394+08:00
-- Identity / role / branch: **TBD — owner approval required**.
-- Memory scope after assignment: `members/member_a/`.
-- Current task: `MA-ONBOARD-001` (`BLOCKED` pending owner assignment).
-- Completed student work: None attributed to this slot.
-- Completed infrastructure: Memory templates prepared by agents; not student technical credit.
-- Remaining work: Confirm identity, lead/branch/scope, isolated workspace and approved initial task.
-- Dependencies: `TEAM_ASSIGNMENTS.md`; human-approved `INTERFACES.md` where applicable.
-- Modified files: This slot's four memory documents updated during owner bootstrap; no assignment source changes.
-- Verification: Global `VER-012` for infrastructure only; no member technical test evidence.
-- Known issues: `ISS-010` onboarding; project blockers `ISS-004`, `ISS-006`, `ISS-009` remain open.
-- Git checkpoint: Inherited S008 baseline `e4366fd`; current bootstrap receipt recorded in global handoff/verification. No member-authored checkpoint yet.
-- Last member session: None. Bootstrap session `OWNER-20261211T145338+0800-9b0cff9c` is owner maintenance, not Member A work.
-
-S008 detailed role/task proposals remain in Git history; they are superseded as assignments until owner approval.
+- Updated: 2026-12-12T10:32:00+08:00
+- Identity / role / branch: **Di Xiao (DX) — Project Lead and System Integration** (`feature/integration`; owner-approved proposed assignment, owner acknowledged, cross-team acknowledgement pending).
+- Work package & prompt: [`members/member_a/WORK_PACKAGE.md`](WORK_PACKAGE.md) · [`prompts/MEMBER_A_AGENT.md`](../../prompts/MEMBER_A_AGENT.md)
+- Memory scope: `members/member_a/` (plus global `project_memory/` consolidation as designated Project Lead).
+- Current tasks: `MA-WP-001` (TA clarifications `TASK-007` & missing IK/test retrieval `ISS-004`), `MA-WP-002` (`INTERFACES.md` team sign-off), `MA-WP-003` (`ur_project.m` architecture prep).
+- Completed student work: Repository setup authorizations and owner-approved team allocation (`DEC-001`–`DEC-007`); no final-project MATLAB implementation yet.
+- Remaining work: Collect teammate acknowledgements & `TEAM#`, obtain `urInvKin.m`/Test Function, freeze `INTERFACES.md`, implement `ur_project.m` & safety checks (`TASK-009`, `TASK-010`), coordinate PR merges, supervised lab demo (`TASK-014`), and standalone ZIP verification (`TASK-015`).
+- Dependencies: Teammate acknowledgements (`ISS-010`), `ISS-004`, `ISS-006`, signed `INTERFACES.md`, Member B (`feature/kinematics`) & Member C (`feature/rr-control`) PRs.
+- Verification: Global `VER-001`–`VER-013` cover infrastructure/environment/resource audits only; no final-project technical test evidence yet.
+- Known issues: `ISS-004` (missing `urInvKin.m`/Test Function), `ISS-005` (transcript exports + Turn 4 redaction), `ISS-006` (`AMB-01`–`AMB-10`), `ISS-009` (Lab 3 & Python hazards), `ISS-010` (member acknowledgements & `INTERFACES.md`).
+- Git checkpoint: Updating from `64bc8ff` under `OWNER-20261212T103200+0800-02811af0`; no `MA-*` member session yet.

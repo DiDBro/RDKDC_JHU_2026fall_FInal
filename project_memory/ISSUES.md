@@ -29,21 +29,19 @@
 
 ---
 
-## ISS-004 — Missing Lab 3, Analytical FK, `urInvKin.m`, Jacobians, Resolved-Rate Control & Keating `[1]`
+## ISS-004 — Missing Official `urInvKin.m`, FK-vs-IK Test Function, Lab 3 Handout & Keating `[1]`
 
-- **Severity**: High (Hard blocker for RR & IK implementation)
-- **Status**: OPEN (Exact gaps verified in S006)
-- **Logged**: 2026-12-11 (S001); updated in S002, S006
-- **Details**: Authorized read-only inspection of `/home/ubuntu/DDBRO/RDKDC/` and `/home/ubuntu/rdkdc_ws/` (`VER-009`, `project_memory/RESOURCE_INVENTORY.md`) confirmed that Lab 1, Lab 2, `ur5_interface.m`, `tf_frame.m`, and `rdkdc` ROS 2 launch stacks **ARE available**, while `course_codes/` is empty and the following critical resources are **NOT present** under `/home/ubuntu/DDBRO/RDKDC/` or `/home/ubuntu/rdkdc_ws/`:
-  - `Lab3_Work` / Lab 3 handout (UR5e link dimensions, referenced PDF Page 4)
-  - Instructor-provided `urInvKin.m` / `ur5InvKin.m` (referenced Pages 3–5)
-  - Instructor-provided FK-vs-IK Test Function (referenced Page 4)
-  - Analytical Forward Kinematics (`ur5FwdKin.m` / `urFwdKin.m`)
-  - Spatial & Body Jacobians (`ur5BodyJacobian.m` / `urSpatialJacobian.m`)
-  - Prior Resolved-Rate Control implementation (`ur5RRcontrol.m`, referenced Page 1)
-  - Ryan Keating (2014) UR5 Inverse Kinematics paper `[1]` (referenced Pages 4, 6)
-  - *Note*: Do NOT assume these files do not exist elsewhere (check Canvas/Gradescope, teammates, `~/Downloads`, or JHU lab workstations).
-- **Next Action**: Student to locate/retrieve these files (keeping unauthorized instructor files Git-ignored) and confirm their paths for Phase 2 (`TASK-008`).
+- **Severity**: High (Hard blocker for IK control `TASK-012` & FK-vs-IK test `TASK-008`)
+- **Status**: PARTIALLY RESOLVED — Resource Presence Only (2026-12-12, `OWNER-20261212T103200+0800-02811af0`)
+- **Logged**: 2026-12-11 (S001); updated in S002, S006, 2026-12-12 (`VER-013`)
+- **Details**:
+  - **Recovered Locally (Git-Ignored under `Lab3/rdkdclab3/Lab3_Code/`, audited in `OWNER-20261212T095305+0800-2b791994`)**: `urFwdKin.m`, `urBodyJacobian.m`, `urRRcontrol.m`, `getXi.m`, `manipulability.m`, `FINV.m`, `SKEW3.m`, `tf_frame.m`, `ur5_interface.m`, and historical `lab3.m`/`lab3_output.txt`/plots. *(Historical log provenance is unlinked to current source revision; must be independently validated by Members B & C. Separate Spatial Jacobian file is not automatically mandatory if Body Jacobian is approved consistently.)*
+  - **STILL MISSING (Not found under `/home/ubuntu/DDBRO/RDKDC/` or `/home/ubuntu/rdkdc_ws/`)**:
+    - Instructor-provided **`urInvKin.m`** / **`ur5InvKin.m`** (Pages 3–5) — **hard blocker** for `TASK-012`; do NOT substitute unofficial IK without instructor approval.
+    - Instructor-provided **FK-vs-IK Test Function** (Page 4) — required for `TASK-008`.
+    - Official **Lab 3 handout PDF** (Page 4, referenced for UR5e link dimensions & Fig. 2).
+    - **Ryan Keating (2014) UR5 Inverse Kinematics paper `[1]`** (Pages 4, 6).
+- **Next Action**: Members A (Di Xiao) & B (Chuhan Zhang) to obtain official `urInvKin.m`, FK-vs-IK Test Function, Lab 3 handout, and Keating `[1]` from Canvas/instructor/TAs immediately on Dec. 12 (keeping restricted/instructor files Git-ignored).
 
 ---
 
@@ -91,17 +89,19 @@
 
 ---
 
-## ISS-009 — Verified Technical Caveats: Naming (`ur5_interface`), Twist Ordering (`[omega; v]`), `tf_frame.m` Divergence & Conda Python
+## ISS-009 — Verified Integration Hazards: UR5e Hardcoding, Unused `type`, Twist Ordering, Duplicate Helpers / Path Shadowing, Units & Conda Python
 
-- **Severity**: Medium (Important integration hazards to avoid in Phase 2–4)
-- **Status**: OPEN (Awareness / verification required during implementation)
-- **Logged**: 2026-12-11 (S006)
-- **Details**: Four concrete technical details observed during `VER-008` / `VER-009`:
-  1. **Class Name**: PDF Page 3 refers to `ur_interface`, whereas the actual installed MATLAB class in `/home/ubuntu/rdkdc_ws/src/rdkdc/ur5e_interface/` is **`ur5_interface`** (`ur5_interface.m`).
-  2. **Twist Ordering**: Lab 1–2 `SKEW6.m` and `EXPCF.m` pack twists as $\xi = [\omega; v]$ (`omega = xi(1:3); v = xi(4:6)`), whereas Murray–Li–Sastry typically uses $[v; \omega]$. Student must enforce one consistent convention across FK, Adjoint, and Jacobians.
-  3. **`tf_frame.m` Divergence**: `Lab2_Work/Lab2_Code/tf_frame.m` differs from `/home/ubuntu/rdkdc_ws/src/rdkdc/ur5e_interface/tf_frame.m` (Lab 2 added direct-TF mode to avoid 1.5 s bridge frame dropping). Choose intentionally if visualizing frames in RViz.
-  4. **Conda Python 3.13 vs. ROS 2 Jazzy Python 3.12**: Default `python3` in `PATH` is `/home/ubuntu/miniconda3/bin/python3` (`3.13.11`), while ROS 2 Jazzy targets `/usr/bin/python3` (`3.12.3`). Deactivate Conda (or pass `-DPython3_EXECUTABLE=/usr/bin/python3` to `colcon`) if ROS 2 Python issues occur.
-- **Next Action**: Account for all four caveats during `TASK-008`–`TASK-013`.
+- **Severity**: High (Direct correctness & integration risks across Members A, B, C, D)
+- **Status**: OPEN (Consolidated with Lab 3 audit findings on 2026-12-12, `VER-013`)
+- **Logged**: 2026-12-11 (S006); expanded 2026-12-12 (`OWNER-20261212T103200+0800-02811af0`)
+- **Details**: Six verified technical hazards documented across `VER-008`, `VER-009`, `VER-010`, and `VER-013`:
+  1. **UR5e-Specific Hardcoded Geometry & Unused `type` Argument**: `Lab3/rdkdclab3/Lab3_Code/{urFwdKin.m,urBodyJacobian.m}` accept `type` (`"ur5"` or `"ur5e"`) but **do not use `type` in executable statements** — both hardcode UR5e link lengths `L = [0.1625 0.425 0.3922 0.1333 0.0997 0.0996]` m even if callers pass `"ur5"` (commented UR5 values are inactive).
+  2. **Inconsistent Twist Ordering (`[v; w]` vs. `[w; v]`)**: `Lab3` `urBodyJacobian.m` and `getXi.m` use **`[v; w]`** (Murray–Li–Sastry convention), whereas `Lab1/` and `Lab2_Work/` `SKEW6.m` and `EXPCF.m` use **`[w; v]`** (`omega = xi(1:3); v = xi(4:6)`).
+  3. **Unit Mismatch in `Lab3` `urRRcontrol.m`**: Returns `finalerr` in **cm** while storing history position error in **m**; historical `lab3_output.txt` also exhibits warning line-number drift relative to current source files.
+  4. **Duplicate MATLAB Function Names & Path-Shadowing Hazard**: Multiple copies of `ur5_interface.m`, `tf_frame.m` (`Lab3`/`rdkdc_ws` vs. `Lab2_Work` direct-TF variant), `SKEW3.m` & `FINV.m` (`Lab3`/`Lab1` vs. `Lab2_Work` bytewise differences), and `EULERXYZ.m` (`Lab1` vs. `Lab2_Work` reversed angle ordering) exist across local folders and will shadow one another if combined on the MATLAB path.
+  5. **Class Naming**: PDF Page 3 refers to `ur_interface`, whereas the actual installed MATLAB class is **`ur5_interface`** (`ur5_interface.m`).
+  6. **Conda Python 3.13 vs. ROS 2 Jazzy Python 3.12**: Default `python3` in `PATH` is `/home/ubuntu/miniconda3/bin/python3` (`3.13.11`), while ROS 2 Jazzy targets `/usr/bin/python3` (`3.12.3`). Deactivate Conda (or pass `-DPython3_EXECUTABLE=/usr/bin/python3` to `colcon`) if ROS 2 Python issues occur.
+- **Next Action**: Resolve items 1–5 explicitly in the Human Approval Checklist of `project_memory/INTERFACES.md` before parallel coding; observe item 6 during RViz runs (`TASK-013`).
 
 ---
 
@@ -134,3 +134,9 @@
 ### ISS-010 publication update — 2026-12-11T15:02:12.236321+08:00
 
 Infrastructure publication is resolved: `a473ff728255470f91f501ca76fcc6582db46311` verified on main and all four feature branches (`VER-012`). Remaining ISSUE status stays OPEN solely for owner onboarding/lead/branch assignments and human interface approvals. No additional push approval is required for this authorized bootstrap; future shared work follows PR review policy.
+
+### ISS-010 team allocation update — 2026-12-12T10:32:00+08:00 (`OWNER-20261212T103200+0800-02811af0`)
+
+- Owner (Di Xiao) formally designated Member A (Di Xiao) as Project Lead (`feature/integration`) and approved proposed assignments for Member B (Chuhan Zhang, `feature/kinematics`), Member C (Zixuan Chen, `feature/rr-control`), and Member D (Ruihan Zhang, `feature/verification`) (`DEC-007`).
+- Status remains **OPEN** solely for: (1) individual acknowledgements by Members B, C, and D, (2) recording official `TEAM#`, and (3) human team sign-off of the 8-item checklist in `project_memory/INTERFACES.md`.
+- Note: Server-side branch protection remains unverified and unconfigured; PR review is enforced by repository protocol.

@@ -1,21 +1,13 @@
 # Member A — Handoff
 
-Prepared: 2026-12-11T14:53:38.927394+08:00 · Owner bootstrap: `OWNER-20261211T145338+0800-9b0cff9c`
+Prepared: 2026-12-12T10:32:00+08:00 · Session: `OWNER-20261212T103200+0800-02811af0`
 
-- Active member session: None; use `MA-YYYYMMDDTHHMMSS+0800-<unique-suffix>` when assigned (actual timezone offset required).
-- Member identity / role / assigned branch: TBD; do not infer from the branch pool.
-- Current work: Onboarding only. No member technical contribution or tests claimed.
-- Completed: Persistent-memory templates. Remaining: approved assignment, isolated workspace and initial task.
-- Dependencies / issues: Owner approval (`ISS-010`); consult global blockers before technical work.
-- Changed files: This member's state, tasks and handoff; bootstrap worklog entry appended.
-- Evidence / Git: S008 baseline `e4366fd`; global `VER-012` and latest global handoff record bootstrap verification/sync. No member checkpoint yet.
-
-## Next agent
-
-1. Ensure the prior writer has stopped. Read `AGENTS.md`, global state/handoff, assignments/status/interfaces, and this member's four memory files.
-2. Confirm owner-assigned identity, role, branch and file scope. Without these, limit activity to read-only recovery and clarification.
-3. Inspect status, history and upstream in an independent clone/worktree. Preserve edits and existing branches.
-4. Start only the approved task. Record actual evidence, changed files and checkpoint; maintain only your scope and propose shared changes for review.
-5. Save full private transcript locally; publish permitted metadata at `members/member_a/sessions/<session-id>.md`. Archive handoff at `archive/member_a/HANDOFF_<session-id>.md` and stop before switching agents.
-
-No assignment code/solutions, automatic source repairs, fabricated results, robot motion or hardware controller launches by agents.
+- **Assigned Member**: **Di Xiao (DX)** — Repository Owner & Designated Project Lead (`feature/integration`).
+- **Work Package**: [`members/member_a/WORK_PACKAGE.md`](WORK_PACKAGE.md) · **Agent Prompt**: [`prompts/MEMBER_A_AGENT.md`](../../prompts/MEMBER_A_AGENT.md)
+- **Active Member Session**: None yet; generate `MA-YYYYMMDDTHHMMSS+0800-<8-hex>` on first Member A session.
+- **Immediate Actions (Can Start Today, Dec. 12)**:
+  1. Refresh local Git HTTPS credentials if remote push was blocked in this session, and verify all 5 branches on `origin`.
+  2. Share `README.md` with Chuhan Zhang, Zixuan Chen, and Ruihan Zhang to collect role acknowledgements (`TEAM_ASSIGNMENTS.md`) and confirm official `TEAM#`.
+  3. Execute `MA-WP-001`: retrieve official `urInvKin.m` + FK-vs-IK Test Function (`ISS-004`) and clarify `AMB-01`, `AMB-04`, `AMB-06`, `AMB-08`, `AMB-10` with instructor/TAs.
+  4. Execute `MA-WP-002`: lead human review and sign-off of `project_memory/INTERFACES.md`.
+- **Reminders**: No agent-generated assignment code/solutions (`AGENTS.md` Sec. 2); no agent robot motion or hardware launches (`AGENTS.md` Sec. 8); use `prompts/INTEGRATION_REVIEW.md` when reviewing teammate PRs into `main`; keep `Lab1/`, `Lab3/`, PDFs, and private transcripts out of Git.

@@ -87,3 +87,23 @@
 - Clarification superseding S008 role assumptions in DEC-005: all human names, roles, lead designation, branch mappings and technical task allocations remain TBD until owner approval. No slot is automatically the lead. Historical records remain intact.
 - One-time bootstrap exception: commit/publish reviewed infrastructure to `main` as explicitly requested, preserving S008 history; preserve existing feature branches and fast-forward only after inspecting their history. Future main changes require PR review; no general direct-push permission.
 - No permission for access-control changes, invitations, detailed technical allocation, assignment code, algorithms or robot motion. Branch protection is not claimed.
+
+---
+
+## DEC-007 — Owner-Approved Team Allocation, Lab 3 Consolidation & Parallel Launch (`TASK-018`)
+
+- **Date / Time**: 2026-12-12T10:32:00+08:00 (CST / Asia/Shanghai)
+- **Session**: `OWNER-20261212T103200+0800-02811af0`
+- **Status**: Approved by Repository Owner & Designated Project Lead (**Di Xiao**); member assignments are **owner-approved proposed assignments pending acknowledgement by individual team members**.
+- **Decision**:
+  - Designated **Di Xiao (Member A)** as Project Lead and System Integration (`feature/integration`).
+  - Assigned proposed parallel roles and branches (pending individual member acknowledgement):
+    - **Member A — Di Xiao (DX)**: Project Lead & System Integration (`feature/integration`; primary owner of `TASK-007`, `TASK-009`, `TASK-010`, `TASK-014`, `TASK-018`).
+    - **Member B — Chuhan Zhang (CZ)**: Kinematics & Inverse Kinematics (`feature/kinematics`; primary owner of `TASK-008`, `TASK-012`).
+    - **Member C — Zixuan Chen (ZC)**: Differential Kinematics & Resolved-Rate Control (`feature/rr-control`; primary owner of `TASK-011`).
+    - **Member D — Ruihan Zhang (RZ)**: Simulation, Verification & Documentation (`feature/verification`; primary owner of `TASK-006`, `TASK-013`, `TASK-015`).
+    - Optional extra credit (`TASK-016`) remains unassigned and strictly deferred post-mandatory.
+  - Authorized consolidation of verified `Lab3/rdkdclab3/` audit findings (`OWNER-20261212T095305+0800-2b791994`) into global project memory while keeping `Lab1/` and `Lab3/` strictly Git-ignored.
+  - Authorized creation of independent member work packages (`members/member_<x>/WORK_PACKAGE.md`), tool-agnostic agent prompts (`prompts/`), updated `INTERFACES.md` (remaining **DRAFT / UNAPPROVED** with Human Approval Checklist), single-entry-point `README.md`, Dec. 12–16 parallel schedule (`PROJECT_PLAN.md`), and safe non-destructive synchronization of `main` and all 4 feature branches to `origin` (preserving local commits cleanly if HTTPS auth has expired).
+  - Official `TEAM#`, demo slot, and all assignment-specific technical decisions remain uninvented (`TBD`) pending TA/human confirmation.
+- **Rationale**: Transitions the team cleanly from provisional infrastructure into structured, parallel, integrity-compliant student execution across Dec. 12–16, 2026.
