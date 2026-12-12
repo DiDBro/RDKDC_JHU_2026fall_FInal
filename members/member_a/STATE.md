@@ -1,5 +1,13 @@
 # Member A — State
 
+## Latest Engineering Execution — 2026-12-13T06:45+08:00 (`MA-20261213T064157+0800-8f3c2d91`)
+
+- **Confirmed Owner Decisions (`DEC-011`)**: **UR5** (NOT UR5e) for simulation & physical demo, **Pen Gripper**, **RR & IK**, **Position Mode** for both, **20% (`0.20`) speed scaling request** (`AMB-01` 3rd case still pending TA; NOT physical hardware safety authorization).
+- **Deliverables**: Created [UR5_PARAMETER_QUALIFICATION.md](../../project_memory/UR5_PARAMETER_QUALIFICATION.md) & [PR_FEATURE_INTEGRATION_TO_MAIN.md](../../project_memory/PR_FEATURE_INTEGRATION_TO_MAIN.md); logged `DEC-011`, `VER-020`, `ISS-013`; updated global `TASKS`/`ISSUES`/`INTERFACES`/`STATE`/`TEAM_STATUS`/`HANDOFF`/`WORKLOG` and `ai_records/SESSION_INDEX.md`; posted coordination notices for Members B, C, and D without touching teammate files/branches.
+- **UR5 Reassessment**: Recovered `ur5InvKin.m` exact-matches UR5 `default_kinematics.yaml` (`PARTIALLY_QUALIFIED`, lifting UR5e mismatch blocker); unmodified Lab 3 `urFwdKin`/`urBodyJacobian` and Member C `kinematicsUR5e` **fail/are incompatible** for UR5; UR5 CB3 rate is `125 Hz`; `rdkdc/config/` has **no `ur5_calibration.yaml`**; `rdkdc` runs **unscaled** `joint_trajectory_controller` (`enforce_command_limits: false`, Jazzy discards empty topic trajectories `#902`); Position-Mode stop/cancel/timeout/completion semantics remain **UNVERIFIED**.
+- **Branch / Sync**: `feature/integration` starting `a23c7ee` (synced to `origin/feature/integration`); pushing this session's permitted management docs to `origin/feature/integration` and preparing PR `feature/integration` → `main` (`origin/main` & B/C/D branches remain `64bc8ff`, zero open PRs). Preserve untracked `member_c_handoff/`.
+- **Archive**: `ai_records/MA-20261213T064157+0800-8f3c2d91/` — **PARTIAL** pending student export of full chat including rendered final reply.
+
 ## Latest report handoff — 2026-12-13 (MA-20261213T035407+0800-5e51ac83)
 
 - Completed requested C review and team progress reports: project_memory/REVIEW_MEMBER_C_2026-12-13.md and PROGRESS_2026-12-13.md. MA-REVIEW-C-001 is VERIFIED for the review deliverable; TASK-011 is TEST_PENDING for technical acceptance.

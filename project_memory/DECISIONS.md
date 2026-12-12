@@ -136,3 +136,20 @@
 
 - Owner intentionally changed visibility Private → Public to simplify onboarding/resource access; not a security incident.
 - Policy: public visibility alone does not block authorized sync. Only explicitly approved, non-sensitive management/collaboration files are published. Restricted course materials, assignment solutions, unauthorized source, personal info, credentials and private AI transcripts stay local/Git-ignored. Content review before every push remains mandatory. Visibility does not override instructor copyright/distribution/academic-integrity rules. Supersedes earlier "private" wording in AGENTS.md Sec. 10, README and COLLABORATION_PROTOCOL.
+
+---
+
+## DEC-011 — Confirmed Owner Control Decisions (UR5, Pen Gripper, RR & IK, Position Mode, 20% Speed Scaling)
+
+- **Date / Time**: 2026-12-13T06:42+08:00 (Asia/Shanghai)
+- **Session**: `MA-20261213T064157+0800-8f3c2d91`
+- **Authority**: Explicit owner confirmation by **Di Xiao (Member A, Project Lead)**
+- **Status**: Approved owner project decisions (engineering scope; **NOT** physical hardware safety authorization and **NOT** full team `INTERFACES.md` sign-off)
+- **Decisions**:
+  1. **Robot Model**: **UR5** (NOT UR5e) for both RViz simulation and physical demonstration. *(Supersedes `DEC-008`'s earlier owner-reported UR5e assumption and resolves `AMB-06` model selection; historical UR5e audit logs `VER-014`–`VER-019` are preserved intact and reassessed against UR5 in `VER-020` / `UR5_PARAMETER_QUALIFICATION.md`.)*
+  2. **End-Effector**: **Pen Gripper** (`pen_tip` controlled frame; resolves `AMB-04` tool choice; physical measurement of $g_{\text{tool0},\text{pen\_tip}}$ remains mandatory per PDF Fig. 4a `SHOULD MEASURE`).
+  3. **Required Control Methods**: **Resolved-Rate (RR)** and **Inverse Kinematics (IK)**. *(Page 6 reference to a third algorithm case, `AMB-01`, remains pending instructor/TA clarification.)*
+  4. **Joint Command Mode**: **Position Mode** for both RR and IK (`ur5_interface.move_joints` → `rdkdc/joint_pos_msg` → `joint_trajectory_controller/joint_trajectory`). *(Resolves open mode choice D4; Position-Mode stop/cancel/timeout/completion behavior remains **UNVERIFIED**.)*
+  5. **Requested Speed Scaling**: **20% (`0.20`)**. *(Must NOT overwrite stricter course `ur5_interface.speed_limit = 0.25 rad/s`, controller, or lab safety limits; distinguish percentage speed scaling from absolute joint/Cartesian velocity caps; speed scaling alone does not guarantee safe motion; see `ISS-013` regarding unscaled `joint_trajectory_controller`.)*
+  6. **Remaining Numerical Parameters**: Qualified from peer-reviewed literature, official Universal Robots UR5 / ROS 2 Jazzy documentation, verified local laboratory evidence, and simulation results (`project_memory/UR5_PARAMETER_QUALIFICATION.md`). Published values and simulation candidates are strictly separated from measured parameters and approved hardware safety limits.
+- **Boundaries**: Does NOT authorize physical robot operation, controller-config modifications, or bypassing Hardware Safety Gate H1 (`AGENTS.md` Sec. 8). All affected teammates (Members B, C, D) are notified via the established coordination process (`TEAM_STATUS.md`, `TASKS.md`, `INTERFACES.md`, `UR5_PARAMETER_QUALIFICATION.md`) without overwriting teammate implementations or branches.

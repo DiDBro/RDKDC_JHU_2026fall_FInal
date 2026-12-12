@@ -116,3 +116,18 @@ Coordinate every interface revision through a Pull Request before implementation
 - **IK hazard (`VER-017`)**: Legacy `ur5InvKin.m` is UR5-only (`FAILED` for UR5e), truncates imaginary outputs via `real()`, and produces NaNs at `theta5=0`.
 - **Driver & Freedrive Boundaries (`VER-019`)**: `ur_control.launch.py` omits `urscript_interface`/`dashboard_client`/`controller_stopper` in mock-hardware simulation (`ur_project.m` needs sim-vs-hw teaching switch). `ur5e_interface.launch.py` passes `controller_config_file` (ignored by Jazzy `ur_control.launch.py`'s `controllers_file`), leaving default JTC `0.2/0.1 rad` tolerances and `enforce_command_limits: false`. `ur5_interface` constructor requires `velocity_control:=true`.
 - **`rdkdc_rr` Contract Alignment (`VER-019`)**: `step.m` handles `cfg.tool` for both FK & body Jacobian and computes `rotationErrorFro` matching `REQ-ERR-01` $d_{SO(3)}$. Member A's adapter must enforce `cfg.maxSpeed <= 0.25`, `io.read()` timeout/freshness, full-segment $z_{\min}$ in `cfg.segmentSafe`, and position-mode `io.stop()` semantics.
+
+## 8. Confirmed Owner Decisions (`DEC-011`) & `VER-020` Updates (Awaiting All-Member Sign-Off — Agreement Remains DRAFT)
+
+> **Governance Reminder**: `DEC-011` records owner decisions from Di Xiao (Project Lead) superseding earlier conflicting assumptions (`DEC-008`). Section 2 checklist boxes and Sections 3–5 agreement tables remain **DRAFT / UNAPPROVED** until all affected human owners (Members A, B, C, D) review and sign off.
+
+- **Confirmed Owner Scope (`DEC-011`)**:
+  - **Robot Model**: **UR5** (NOT UR5e) for RViz simulation and physical demonstration; canonical nominal kinematics from `/opt/ros/jazzy/share/ur_description/config/ur5/default_kinematics.yaml` (`L = [0.089159, 0.425, 0.39225, 0.10915, 0.09465, 0.0823]` m, matching `ur5InvKin.m`; do NOT use PDF Fig. 5a rounded values).
+  - **End-Effector**: **Pen Gripper** (`pen_tip` frame); `g_tool0_pen` must be physically measured (`122.28 mm` is provisional drawing nominal only); Member B IK wrapper inverts `g_tool0_pen` before `ur5InvKin`, Member C RR applies `cfg.tool` to FK and Body Jacobian.
+  - **Control Methods & Command Mode**: **RR and IK**, both in **Position Mode** (`ur5_interface.move_joints` → `rdkdc/joint_pos_msg` → `joint_trajectory_controller/joint_trajectory`); Page 6 third algorithm case (`AMB-01`) remains pending TA clarification.
+  - **Requested Speed Scaling**: **20% (`0.20`)**, subject to strict non-override of `ur5_interface.speed_limit = 0.25 rad/s` and stricter lab limits (`ISS-013`).
+- **Verified UR5 Driver & Parameter Qualification Evidence (`VER-020`, [UR5_PARAMETER_QUALIFICATION.md](UR5_PARAMETER_QUALIFICATION.md))**:
+  - UR5 `controller_manager` rate is **125 Hz** (`ur5_update_rate.yaml`); `ur_macro.xacro:278–286` confirms fixed `rpy="0 0 pi"` `base_link`→`base_link_inertia` explaining `theta1+pi` DH-to-POE alignment.
+  - `rdkdc` UR5 launches run **unscaled** `joint_trajectory_controller` (`enforce_command_limits: false`, `trajectory: 0.2 / goal: 0.1 rad`); Jazzy JTC discards empty topic trajectories (`#902`); Position-Mode stop, cancel, timeout, and completion semantics remain **UNVERIFIED**.
+  - Unmodified Lab 3 `urFwdKin.m`, `urBodyJacobian.m`, and Member C `kinematicsUR5e.m` are **INCOMPATIBLE** with UR5 and require UR5 models before integration.
+- **Required Human Sign-Off Actions**: Members B, C, and D review `DEC-011` and `UR5_PARAMETER_QUALIFICATION.md`, propose exact function signatures / canonical helper path / UR5 tolerances in their PRs, and complete the 8-item Human Approval Checklist (Section 2) before freezing Sections 3–5.

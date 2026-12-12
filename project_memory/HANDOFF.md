@@ -41,3 +41,15 @@ Archived snapshot: `archive/HANDOFF_OWNER-20261212T103200+0800-02811af0.md`.
 
 - Local `main` and all 4 feature branches (`feature/integration`, `feature/kinematics`, `feature/rr-control`, `feature/verification`) are committed and fast-forwarded cleanly at the `TASK-018` launch checkpoint.
 - **Remote push pending**: `git ls-remote origin` failed because the HTTPS in-memory credential cache expired (`terminal prompts disabled`). Refresh credentials locally in your terminal (never in chat) and push all 5 branches (`git push origin main feature/integration feature/kinematics feature/rr-control feature/verification`) after inspecting `git ls-remote origin 'refs/heads/*'`.
+
+---
+
+## 6. Lead Engineering Update — 2026-12-13T06:45+08:00 (`MA-20261213T064157+0800-8f3c2d91`)
+
+- **Confirmed Control Decisions (`DEC-011`)**: **UR5** (NOT UR5e) for simulation and physical demo, **Pen Gripper**, **RR & IK** (`AMB-01` 3rd case still pending TA), **Position Mode** for both RR and IK, and **20% (`0.20`) speed scaling request**. Supersedes earlier UR5e assumptions (`DEC-008`); NOT physical hardware safety authorization.
+- **Parameter & UR5 Qualification (`VER-020`, `project_memory/UR5_PARAMETER_QUALIFICATION.md`)**:
+  - Literature & ROS 2 Jazzy parameter reference table completed across all 11 required categories with strict 4-tier classification (Published Reference, Simulation Candidates, Measured [NONE YET], Approved Hardware Safety [PENDING H1]).
+  - UR5 model reassessment: recovered `ur5InvKin.m` exact-matches ROS 2 `ur_description/config/ur5/default_kinematics.yaml` (`PARTIALLY_QUALIFIED` for UR5, lifting the UR5e mismatch blocker); unmodified Lab 3 `urFwdKin.m`, `urBodyJacobian.m`, and Member C `kinematicsUR5e.m` **fail/are incompatible** for UR5; `ur_macro.xacro:278–286` confirms `theta1+pi` offset; UR5 CB3 update rate is `125 Hz`; `rdkdc/config/` has **no `ur5_calibration.yaml`**.
+  - Speed scaling & Position Mode (`ISS-013`): `rdkdc` UR5 launches run **unscaled** `joint_trajectory_controller` (`enforce_command_limits: false`, ignores speed slider); `ur5_interface.speed_limit = 0.25 rad/s` rejects `20%` of `π` (`0.628 rad/s`); Jazzy JTC discards empty topic trajectories (`#902`); Position-Mode stop/cancel/timeout/completion semantics are **UNVERIFIED**.
+- **Team Coordination & Integration PR**: Notices posted in `TEAM_STATUS.md`, `TASKS.md`, `INTERFACES.md`, and `UR5_PARAMETER_QUALIFICATION.md` for Members B, C, and D without altering teammate files/branches. Integration PR draft prepared at [PR_FEATURE_INTEGRATION_TO_MAIN.md](PR_FEATURE_INTEGRATION_TO_MAIN.md) (`feature/integration` → `main`; do NOT merge without human approval).
+- **Archived Global Handoff Snapshot**: `archive/HANDOFF_MA-20261213T064157+0800-8f3c2d91.md`.
