@@ -44,3 +44,6 @@ C local delivery is received; existing offline/mock tests independently reproduc
 
 ## 2026-12-13T04:30+08:00 — Lab 3 qualification (MA-20261213T042032+0800-c41f6a2e)
 - LAB3_QUALIFICATION_AUDIT.md + VER-015: 4 helpers QUALIFIED (function level), FK/Jacobian/interface PARTIALLY_QUALIFIED, urRRcontrol/tf_frame UNVERIFIED, official IK BLOCKED. No task newly VERIFIED; statuses unchanged (TASK-008/012 BLOCKED, TASK-011 TEST_PENDING, TASK-009/010 TODO).
+
+## 2026-12-13T04:45+08:00 — IK Qualification Audit (MA-20261213T044035+0800-a7e3b912)
+- [IK_QUALIFICATION_AUDIT.md](IK_QUALIFICATION_AUDIT.md) + `VER-017`: recovered 2023 UR5-only `ur5InvKin.m`, `DH.m`, `test_ur5InvKin.m` (`ur5InvKin/` added to `.gitignore`). Frame alignment verified (`1.39e-15`); `ur5InvKin.m` **`FAILED` for UR5e** (6.12 cm error on `gst1`/`gst2`). `UR5_Inverse_Kinematics.pdf` not found locally. `TASK-007`/`008`/`012` remain `BLOCKED`.

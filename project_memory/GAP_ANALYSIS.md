@@ -62,3 +62,8 @@
 - REQ-CTL-02 / REQ-MATH-02: math helpers verified offline (Jacobian FD 1.1e-9, log/exp 7.2e-14); remaining gap is C module integration/runtime evidence.
 - REQ-FRM-01/02: FK SE(3)-valid and UR5e lengths match ur_description; `type` ignored confirmed; official FK-vs-IK still MISSING (ISS-004). REQ-OBJ-06 tool offset not in Lab 3 code.
 - REQ-SAFE-01: singularity detection verified; joint-limit/table/stop checks still MISSING.
+
+## Update — 2026-12-13 IK resource qualification (VER-017)
+
+- `REQ-FRM-01`–`03`: `base_link`→`tool0` frame alignment between Lab 3 `urFwdKin.m` and instructor `ur5InvKin.m`/`DH.m` is now **VERIFIED** (`1.39e-15` with UR5e lengths).
+- `REQ-SW-04`, `REQ-SW-06`, `REQ-CTL-03`: Legacy 2023 UR5-only `ur5InvKin.m` and `test_ur5InvKin.m` recovered, but **UR5e-capable `urInvKin.m`** (or TA approval to update the 6 DH lengths) is still **MISSING** (6.12 cm error on `gst1`/`gst2`). IK selector must also guard against `ur5InvKin.m` silent `real()` truncation on unreachable poses and `/sin(t5)` NaNs.

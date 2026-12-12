@@ -286,3 +286,20 @@
   - Default MATLAB user path: 1 entry (`/home/ubuntu/Documents/MATLAB`, empty) — no pre-existing path shadowing.
   - Toolboxes verified (`ver`): `MATLAB 25.2` (R2025b), `ROS Toolbox 25.2`, `Robotics System Toolbox 25.2`.
   - Duplicate SHA-256 audit across `rdkdc_ws`, `Lab1`, `Lab1_Work`, `Lab2_Work`, `Lab3`: `ur5_interface.m` identical everywhere (`bf5be21c...`); `tf_frame.m` identical in `rdkdc_ws` & `Lab3_Code` (`3e6670ee...`) but differs in `Lab2_Work` (`bfdb7bef...`); `FINV.m` & `SKEW3.m` identical in `Final_project/Lab1` & `Lab3_Code` but differ in `Lab1_Work`/`Lab2_Work`; `ROTX/Y/Z`, `EULERXYZ*`, `EXPC*`, `SKEW6` differ between `Final_project/Lab1` and `Lab1_Work`/`Lab2_Work` (`SKEW6`/`EXPCF` use `[w; v]`). Policy: never use `addpath(genpath(...))` over `RDKDC/`.
+
+## VER-017 — IK Resource Recovery & Offline Compatibility Audit (MA-20261213T044035+0800-a7e3b912)
+
+- **Time / Session**: 2026-12-13T04:41–04:43+08:00, `MA-20261213T044035+0800-a7e3b912` (Antigravity / Gemini 4 Neon; Member A / Di Xiao). Report: [IK_QUALIFICATION_AUDIT.md](IK_QUALIFICATION_AUDIT.md). Base `b17d605`.
+- **Files Inspected (Git-ignored, unmodified, SHA-256)**:
+  - `ur5InvKin/ur5InvKin/ur5InvKin.m`: `77a155ee854b4d97a02a55e08174b741fbf644b8958bfec71d07767e4685eea6`
+  - `ur5InvKin/ur5InvKin/DH.m`: `aa2a7beddd63dafd66061c815b2b34bf108182f112584f533a0cf7e03ec2b017`
+  - `ur5InvKin/ur5InvKin/test_ur5InvKin.m`: `2e7bfa053093feb7e6a589a1370df2e3e6200c9909de487d280e9f01b787dfba`
+  - `UR5_Inverse_Kinematics.pdf` and raw IK `.zip`: **not found** in `/home/ubuntu/DDBRO/RDKDC/` (depth 4).
+- **Offline Execution**: MATLAB `25.2.0.3312555 (R2025b) Update 6`, isolated copy in `ai_records/MA-20261213T044035+0800-a7e3b912/ik_test_copy/` (log `ik_verify.log`, `rng(42)`). Zero ROS/RViz/hardware activity.
+- **Observed Results**:
+  1. Official `test_ur5InvKin.m` (`n_tests=1000`) vs Lab 3 UR5e `urFwdKin.m`: avg joint errors `[0.214, 0.368, 0.236, 0.457, 0.123, 0.322]` rad — **FAIL for UR5e** (UR5 link lengths hardcoded in `ur5InvKin.m`).
+  2. UR5 DH self-consistency (`N=200`): `max_min_joint_err = 1.476e-13 rad`, `max_pose_err = 8.100e-15`, `n_nan = 0` — **PASS for UR5**.
+  3. `DH.m` (UR5e lengths, `theta1+pi`) vs Lab 3 `urFwdKin.m` (`N=200`): `max_pose_diff = 1.387e-15` — **PASS (`base_link`→`tool0` frame convention verified aligned)**.
+  4. Sample poses `gst1`, `gst2` (`REQ-SIM-02`): UR5 FK error `1.03e-15` / `4.22e-16`; Lab 3 UR5e FK position error **`0.0612 m` (6.12 cm)** on both.
+  5. Edge cases: unreachable `[2,0,0]` returns 8 real, NaN-free bogus branches (`min_fk_err = 1.0928 m`, silent `real()` truncation); wrist singularity `theta5=0` returns `16` NaNs + `RCOND = NaN` warnings.
+- **Verdict**: `ur5InvKin.m` `FAILED` for UR5e (`PARTIALLY_QUALIFIED` for UR5); `DH.m` `QUALIFIED`; `test_ur5InvKin.m` `PARTIALLY_QUALIFIED`. `TASK-008`/`TASK-012` remain `BLOCKED`.

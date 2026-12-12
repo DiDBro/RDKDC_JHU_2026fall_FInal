@@ -73,3 +73,8 @@
 ## Lab 3 qualification update — 2026-12-13 (VER-015)
 
 Qualification status per [LAB3_QUALIFICATION_AUDIT.md](LAB3_QUALIFICATION_AUDIT.md): getXi, FINV, SKEW3, manipulability QUALIFIED (function level); urFwdKin, urBodyJacobian, ur5_interface PARTIALLY_QUALIFIED; urRRcontrol, tf_frame UNVERIFIED; official urInvKin/ur5InvKin/FK-vs-IK Test Function re-searched in /home/ubuntu/DDBRO and /home/ubuntu/rdkdc_ws — still missing. Member C's kinematicsUR5e is numerically identical to Lab 3 FK/Jacobian.
+
+## IK resource recovery update — 2026-12-13 (VER-017)
+
+- Recovered locally (Git-ignored `ur5InvKin/ur5InvKin/`): `ur5InvKin.m` (1-arg, UR5 hardcoded, Long Qian / Jakub Piwowarczyk 2023-12-05 — **`FAILED` for UR5e**, `PARTIALLY_QUALIFIED` for UR5), `DH.m` (`QUALIFIED`, requires `ROTX`/`ROTZ`), `test_ur5InvKin.m` (`PARTIALLY_QUALIFIED`, offline). Full audit in [IK_QUALIFICATION_AUDIT.md](IK_QUALIFICATION_AUDIT.md).
+- Still missing locally: 2-arg UR5e-capable `urInvKin(g06, "ur5"|"ur5e")` (per `REQ-SW-04`), `UR5_Inverse_Kinematics.pdf` (Keating `[1]`), and official Lab 3 handout.

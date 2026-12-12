@@ -67,3 +67,6 @@
 
 ## 2026-12-13T04:35+08:00 — Execution diagnostics (MA-20261213T043040+0800-9f1a3c52)
 - Executed read-only diagnostics (`VER-016`): `rdkdc` ROS 2 bridge/launch/calibration/controllers, installed binaries, MATLAB path/toolboxes, duplicate-helper SHA-256 matrix, and C-module compatibility. Updated `VERIFICATION.md`, `TASKS.md` (TASK-009/010 `IN_PROGRESS`), `ISSUES.md`, and Member A handoff/session records. No code generated; no ROS/robot launched; originals untouched.
+
+## 2026-12-13T04:45+08:00 — IK qualification audit (MA-20261213T044035+0800-a7e3b912)
+- Audited `ur5InvKin/ur5InvKin/{ur5InvKin,DH,test_ur5InvKin}.m` and executed offline MATLAB checks (`VER-017`). Created `IK_QUALIFICATION_AUDIT.md`, added `ur5InvKin/` to `.gitignore`, updated `VERIFICATION`, `RESOURCE_INVENTORY`, `GAP_ANALYSIS`, `TASKS`, `ISSUES`, `STATE`, and Member A handoff. Originals untouched; no code generated; no ROS/robot operations.
