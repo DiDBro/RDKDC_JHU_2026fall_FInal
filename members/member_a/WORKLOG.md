@@ -64,3 +64,6 @@
 
 ## 2026-12-13T04:30+08:00 — Lab 3 qualification (MA-20261213T042032+0800-c41f6a2e)
 - Static audit of 10 Lab 3 files; offline diagnostics D1–D10 (VER-015) all pass; created LAB3_QUALIFICATION_AUDIT.md; updated TASKS evidence, VERIFICATION, RESOURCE_INVENTORY, GAP_ANALYSIS, ISSUES, STATE. Originals and C package unmodified.
+
+## 2026-12-13T04:35+08:00 — Execution diagnostics (MA-20261213T043040+0800-9f1a3c52)
+- Executed read-only diagnostics (`VER-016`): `rdkdc` ROS 2 bridge/launch/calibration/controllers, installed binaries, MATLAB path/toolboxes, duplicate-helper SHA-256 matrix, and C-module compatibility. Updated `VERIFICATION.md`, `TASKS.md` (TASK-009/010 `IN_PROGRESS`), `ISSUES.md`, and Member A handoff/session records. No code generated; no ROS/robot launched; originals untouched.

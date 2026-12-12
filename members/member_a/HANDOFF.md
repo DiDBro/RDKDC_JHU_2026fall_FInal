@@ -102,3 +102,9 @@ See `INTERFACES.md` Section 6 and `DEC-008`.
 - Lab 3 qualification done: project_memory/LAB3_QUALIFICATION_AUDIT.md, VER-015 (offline MATLAB diagnostics on isolated copy; no ROS). No task VERIFIED. Official IK still missing.
 - For TASK-010: σ_min detection works but threshold must be approved and is unit-mixed; ur_description joint limits are model limits, not safety limits.
 - Next: send TA IK request; draft I/O adapter + safety requirements; ask D to re-check FK vs tool0 in RViz with tf_frame (hash-bound).
+
+## Latest — 2026-12-13T04:35 (MA-20261213T043040+0800-9f1a3c52)
+- VER-016 completed: read-only audit of `rdkdc` ROS 2 bridge (`ur_mid_control.cpp`, `ur_controllers.yaml`, launch files, `ur5e_calibration.yaml`), installed binaries, MATLAB path/toolboxes, and duplicate-helper SHA-256 matrix.
+- Key engineering findings: (1) `ur_mid_control` pos mode forwards directly to JTC with no deadman/cancel/`enforce_command_limits: false`; vel mode has 1 s deadman + `MAX_ACCEL=0.5`. (2) C's `rdkdc_rr` targets pos mode, so `io.stop()` and safety checks rest on A's adapter. (3) Hardware launch uses `ur5e_calibration.yaml` (~0.3–0.7 mm vs nominal sim FK). (4) MATLAB R2025b + ROS/Robotics toolboxes verified, default path clean, `rdkdc_ws/install` binaries present.
+- Remote B/C/D/main still `64bc8ff` (no new PRs/commits). TASK-009/010 updated to `IN_PROGRESS` (sub-requirements verified; student implementation & human decisions still pending).
+- Next: (1) Di Xiao sends TA request for official IK/test/ambiguities; (2) Di Xiao decides D1–D6 (especially pos vs vel mode & `io.stop()` semantics); (3) Di Xiao opens PR `feature/integration -> main` and drafts student-authored `ur_project.m` state/adapter specs.

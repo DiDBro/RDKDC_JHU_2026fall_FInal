@@ -167,3 +167,8 @@ Checklist (C provides evidence on rr-control branch; A/D review): [ ] fix or rev
 ### ISS-004 / ISS-009 update — 2026-12-13 (VER-015, MA-20261213T042032+0800-c41f6a2e)
 - ISS-004 remains OPEN/BLOCKED: official urInvKin/ur5InvKin, FK-vs-IK Test Function, Lab 3 handout, Keating [1] not found in authorized local paths.
 - ISS-009: `type` ignored now numerically confirmed (FK "ur5" ≡ "ur5e"). urRRcontrol: −1 return conflates singularity/non-convergence; σ_min threshold mixes m and rad columns. Member C model equals Lab 3 model, so it gives no independent model check (RG-02 unchanged).
+
+### ISS-009 update — 2026-12-13 (VER-016, MA-20261213T043040+0800-9f1a3c52)
+- MATLAB default path is clean (1 empty user folder); ROS Toolbox 25.2 & Robotics System Toolbox 25.2 verified. Duplicate helper SHA-256 matrix recorded in VER-016 (`tf_frame.m` in `rdkdc_ws`==`Lab3_Code`!=`Lab2_Work`; `FINV`/`SKEW3` in `Lab1`==`Lab3_Code`!=`Lab1_Work`/`Lab2_Work`). Never `addpath(genpath(...))`.
+- `ur_mid_control` safety asymmetry: position mode (`move_joints`, targeted by C's `rdkdc_rr`) has no deadman switch, no acceleration cap, no cancel service, and `enforce_command_limits: false` in `ur_controllers.yaml`. Velocity mode has a 1 s deadman and `MAX_ACCEL=0.5`.
+- Hardware calibration delta: `ur5e_interface.launch.py` loads `ur5e_calibration.yaml` (~0.3–0.7 mm vs nominal `default_kinematics.yaml` used in sim & Lab 3 FK).
