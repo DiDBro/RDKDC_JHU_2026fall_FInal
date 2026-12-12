@@ -107,3 +107,12 @@
   - Authorized creation of independent member work packages (`members/member_<x>/WORK_PACKAGE.md`), tool-agnostic agent prompts (`prompts/`), updated `INTERFACES.md` (remaining **DRAFT / UNAPPROVED** with Human Approval Checklist), single-entry-point `README.md`, Dec. 12–16 parallel schedule (`PROJECT_PLAN.md`), and safe non-destructive synchronization of `main` and all 4 feature branches to `origin` (preserving local commits cleanly if HTTPS auth has expired).
   - Official `TEAM#`, demo slot, and all assignment-specific technical decisions remain uninvented (`TBD`) pending TA/human confirmation.
 - **Rationale**: Transitions the team cleanly from provisional infrastructure into structured, parallel, integrity-compliant student execution across Dec. 12–16, 2026.
+
+## DEC-008 — Phase 2 Owner Input and Candidate Convention Review
+
+- Session: `MA-20261212T110459+0800-ebecba78` (2026-12-12T11:04:59+08:00; Asia/Shanghai).
+- Source: explicit interactive responses from Di Xiao (Member A / Project Lead).
+- Model: owner answered **UR5e**, then identified **TA confirmation** as the source. Recorded as owner-reported TA confirmation; no TA correspondence inspected and separate simulation/hardware applicability not explicitly stated. End-effector choice remains unanswered.
+- Owner approved submitting **[v; omega] and m/rad/s** as candidates for B/C/D review. This is approval to propose, **not adoption or team sign-off**.
+- INTERFACES remains DRAFT; all existing agreement values/check boxes and human sign-offs remain pending. No safety threshold, tool offset, function signature or Jacobian representation was approved.
+- Next: A confirms model scope/tool selection and obtains affected-human reviews; preserve ISS-004/006/009/010 as unresolved where evidence is missing.

@@ -92,3 +92,18 @@ All four team members (Di Xiao, Chuhan Zhang, Zixuan Chen, Ruihan Zhang) must ex
 | **Member D (Simulation, Verification & Docs)** | Ruihan Zhang | `PENDING` | `TBD` | `TBD` |
 
 Coordinate every interface revision through a Pull Request before implementation; adoption requires approval from the Project Lead (Di Xiao) and all affected human owners.
+
+## 6. Phase 2 Review Queue — MA-20261212T110459+0800-ebecba78
+
+**Status remains DRAFT / UNAPPROVED.** This section classifies evidence and proposals; it does not fill the agreement tables or check any approval boxes.
+
+| Classification | Current record | Required next action / human owner |
+| --- | --- | --- |
+| Verified existing resource conventions (VER-013) | Lab 3 FK/Jacobian use fixed UR5e geometry despite a type argument; FK documents tool0 in base_link; Body Jacobian/getXi use [v; omega]. These observations do not establish final-project correctness. | B/C reuse the audit, document intended applicability and supply revision-bound verification. |
+| Conflicting existing conventions (ISS-009) | Lab 1–2 twist ordering differs; RR finalerr is cm while history position error is m; duplicate helper names include differing implementations. | B/C reconcile contracts; A/B/C review canonical paths; D reviews logging units. No helpers/path changed here. |
+| Human-reported model confirmation | Di Xiao answered UR5e and then “TA confirmed” during this session. This is owner-reported TA confirmation, not independently inspected TA correspondence; separate simulation/hardware scope was not explicit. | A records applicable simulation/demo scope; B/C verify geometry/frame applicability. Tool choice remains unanswered. |
+| Owner-approved candidates, awaiting team approval | Di Xiao explicitly agreed to propose [v; omega] and m/rad/s for B/C/D review. Approval covers submitting the proposal only. | B/C/D review and acknowledge; record row-specific human sign-off before adoption. |
+| Proposals still to be supplied by humans | Exact transformation/frame notation, Jacobian representation, joint shape/order/zero reference, function contracts/failures, canonical helper paths, verification tolerances and safety constraints. | Assigned module owners prepare proposals; A coordinates cross-module review. No agent-assigned values. |
+| Missing instructor clarification/resources | Official IK/test/reference materials; two-vs-three method ambiguity; tool requirement; teaching wording; acceptance authority; team/demo details and transcript packaging. | A sends the prepared questions in members/member_a/HANDOFF.md §3. |
+
+**Interactive approval process:** owner answers are recorded with scope/source in DECISIONS; affected owners propose rows in their own notes/PRs; A and affected humans explicitly approve each row with date/revision; all required sign-offs precede full agreement approval. Silence, resource defaults and prior test logs do not count as approval. Independent preparation and explicitly scoped offline checks may proceed while approval is pending; shared implementation contracts must not be silently adopted.
