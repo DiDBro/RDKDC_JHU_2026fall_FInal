@@ -91,3 +91,9 @@ See `INTERFACES.md` Section 6 and `DEC-008`.
 
 ## Latest — 2026-12-13T04:05 (MA-20261213T040450+0800-b3c91d7a)
 - Push of faff2c8 BLOCKED: repo appears public (ISS-012). Owner must confirm/make private, then fast-forward push feature/integration. Remote B/C/D unchanged at 64bc8ff, no PRs. C checklist in ISSUES.md (ISS-011 addendum). Archive PARTIAL.
+
+## Latest — 2026-12-13T04:20 (MA-20261213T041433+0800-7d2e4a19)
+- 4160a93 confirmed on origin/feature/integration; B/C/D/main still 64bc8ff, no PRs/new commits. PR feature/integration → main is prepared (manual: GitHub compare page); do not merge without human approval.
+- Read-only review of Lab3 ur5_interface.m produced facts for TASK-010 (all unverified on hardware): speed_limit 0.25 is compared directly with joint speed in rad/s (comment says "percentage"); move_joints checks per-waypoint finite-difference speed only; move_joints returns immediately (no completion/cancel API); position mode has no stop call, velocity mode stop = zero command; get_current_joints uses receive() without timeout; no joint-limit/table checks exist in the interface; pendant/ROS switch calls use 1 s timeouts and return a success flag.
+- Open individual decisions (D1–D6) are listed in the session final response; none approved.
+- Next A task (student-authored): write own I/O adapter requirements list (read/move/wait/stop) against the facts above, and own main-program state outline for TASK-009.
