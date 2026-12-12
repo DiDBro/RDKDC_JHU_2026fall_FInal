@@ -125,3 +125,9 @@
 - Record real provenance, human review, actual verification and full private interactions. Do not rewrite historical prompts, logs or authorship. Substantive report answers outside this scope remain student work.
 - This records owner authorization only; instructor permission has not been independently confirmed. Privacy/resource exclusions, human interface approval, branch ownership/PR review and robot safety restrictions remain unchanged.
 - Context: owner confirmed Member C's local handoff includes AI-generated/modified algorithms/source. That factual attribution is retained. Package source was not modified, committed or merged. Independent offline rerun passed; integration readiness and submission eligibility are separate questions.
+
+### DEC-009 source-code scope confirmation — 2026-12-13 (Asia/Shanghai)
+
+- Di Xiao explicitly confirmed that permitted AI assistance includes algorithms and their corresponding MATLAB source code. This resolves and supersedes the pending scope question recorded above; the earlier entry is retained as history.
+- Future algorithm/source generation, modification and debugging are permitted within assigned task/file scope. Record AI provenance, human review and actual verification; no retroactive claim of independent student authorship.
+- Course authorization remains a separate unverified fact. This does not approve C's package, shared interfaces, hardware operation or source distribution. Existing privacy, safety, branch and review requirements remain effective.

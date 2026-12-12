@@ -2,15 +2,15 @@
 
 ## Latest continuation — 2026-12-13 (MA-20261213T034519+0800-8c1512f6)
 
-- Active task: `MA-POLICY-001`, implement owner-authorized future AI algorithm generation/modification (DEC-009). Source-code generation/modification scope is still awaiting the owner's clarification; do not silently expand it.
-- AGENTS Section 2 and active provider/member/review prompts now permit algorithm/design-pseudocode assistance with truthful attribution and human review. Owner authorization is not instructor approval. Prior records and safety/privacy/interface restrictions are preserved.
+- Active task: `MA-POLICY-001`, implement owner-authorized future AI algorithm generation/modification (DEC-009). Owner explicitly confirmed inclusion of algorithms and corresponding MATLAB source code; scope clarification is resolved.
+- AGENTS Section 2 and active provider/member/review prompts now permit algorithm, corresponding MATLAB source-code and design-pseudocode assistance with truthful attribution and human review. Owner authorization is not instructor approval. Prior records and safety/privacy/interface restrictions are preserved.
 - Member C review: local `member_c_handoff/` remains untracked/unmodified; remote rr-control still 64bc8ff. All existing offline tests passed on R2025b Update 6; all result JSON fields except environment matched the delivered R2024b evidence. Original 14-file hash manifest unchanged.
-- User confirmed C algorithms/source had AI generation/modification. Preserve that provenance. Do not declare TASK-011 complete: interface/model alignment, safe runtime callbacks and RViz evidence remain pending; source-code scope has not yet been authorized by this policy revision.
+- User confirmed C algorithms/source had AI generation/modification. Preserve that provenance. Do not declare TASK-011 complete: interface/model alignment, safe runtime callbacks and RViz evidence remain pending; algorithm/source AI assistance is now owner-authorized, without changing historical attribution or approving this package.
 - Static review observation for C to assess: `follow.m:25–27` updates finalJoints after step returns; if model/step throws, the recorded last feedback may remain stale/NaN. No fix supplied or source changed.
 - Evidence: `ai_records/MA-20261213T034108+0800-20958433/` contains source hashes, isolated test copy, rerun log and review notes. No robot/ROS/controller operation occurred.
 - Publication: current-session credential lookup could not authenticate the repository visibility check; no push attempted. Preserve local commit and manually run `git push origin feature/integration` after local login and remote inspection.
 - Branch/checkpoint: feature/integration, starting 70b1756428e785ba07fb6e0d4894cceb4c625b10. Only policy and management records are eligible for this checkpoint; preserve and do not stage member_c_handoff.
-- Next: obtain owner answer about assignment source scope; review/merge shared policy through PR; finish C acceptance against truthful provenance and outstanding technical evidence. Do not repeat the passed offline suite absent new changes.
+- Next: review/merge shared policy through PR; finish C acceptance against truthful provenance and outstanding technical evidence. Do not repeat the passed offline suite absent new changes.
 - Archival PARTIAL: available public chat export is local; student must save/export complete chat including final answer. No historical entry is rewritten.
 
 Prepared: 2026-12-12T11:04:59+08:00 · Session: `MA-20261212T110459+0800-ebecba78` · Agent: OpenAI Codex (exact model not exposed).

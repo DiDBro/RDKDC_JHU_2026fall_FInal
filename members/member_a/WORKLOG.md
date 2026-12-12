@@ -40,3 +40,9 @@
 - Updated Member A state/tasks/handoff and this append-only log; archived current handoff and session metadata. C package and B/C/D member memory not edited or staged; no technical implementation added.
 - No full C acceptance claimed; independent-model/runtime/RViz evidence and interface signatures remain pending. Review noted finalJoints can lag a valid read if step throws.
 - Full archival remains PARTIAL; complete student export including final response required. Git checkpoint and remote outcome recorded in local receipt/final response.
+
+### 2026-12-13 — Explicit source-scope follow-up (MA-POLICY-001)
+
+- Owner confirmed authorization includes algorithms and corresponding MATLAB source code. Updated active protocol, agent prompts, collaboration/readme/task notes and Member A work package/memory; appended DEC-009 confirmation without rewriting its earlier pending-state record.
+- .gitignore comment now includes AI-assisted sources; ignore patterns and distribution approval requirements remain unchanged. No C source edits, package staging, controller operations or new numerical tests.
+- MA-POLICY-001 verified for local documentation consistency; remote publication remains pending authentication. Full transcript archival remains PARTIAL pending client export including final replies.

@@ -11,21 +11,20 @@
 
 ## 2. Academic Integrity and Authorized AI Assistance
 
-This is a graded academic project. Effective December 13, 2026 (Asia/Shanghai), the project owner authorizes AI generation and modification of algorithms, including algorithm-design explanations and pseudocode, for future work and records (DEC-009).
+This is a graded academic project. Effective December 13, 2026 (Asia/Shanghai), the project owner authorizes AI generation and modification of algorithms and their corresponding MATLAB source code, including design explanations and pseudocode, for future work and records (DEC-009 and its source-code confirmation).
 
-This is a repository-owner collaboration decision, not evidence of instructor approval. Record course authorization separately when confirmed. This revision supersedes earlier repository prohibitions on AI algorithm generation/modification prospectively; it does not rewrite previous authorship or claim earlier work was independently student-authored.
+This is a repository-owner collaboration decision, not evidence of instructor approval. Record course authorization separately when confirmed. This revision supersedes earlier repository prohibitions on AI algorithm and corresponding MATLAB source-code generation/modification prospectively; it does not rewrite previous authorship or claim earlier work was independently student-authored.
 
 Agents are authorized to assist with:
 
-- Generating, reviewing and modifying algorithms and corresponding design explanations/pseudocode within the member's authorized task scope.
+- Generating, reviewing and modifying algorithms, their corresponding MATLAB source code, and design explanations/pseudocode within the member's authorized task scope.
 - Project organization, progress tracking, conceptual tutoring and environment diagnostics.
 - Explaining errors, documenting actual work, identifying missing deliverables, archival and handoff.
 
-Source-code scope clarification remains pending: this revision alone does not authorize generation/modification of assignment source code. Until the owner explicitly confirms that scope, the existing source-code restriction remains in effect. Students retain responsibility for substantive report answers and standalone mathematical assignment answers outside the authorized algorithm-design scope.
+The owner explicitly confirmed that authorization includes the algorithms and corresponding MATLAB source code. Code generation, modification and debugging are permitted within assigned task/file ownership; original instructor/lab resources must not be overwritten without authorization. Students retain responsibility for substantive report answers and standalone mathematical assignment answers outside this authorized scope.
 
 Agents must NOT:
 
-- Generate complete or partial assignment source code or automatically repair assignment source code until explicitly authorized by the owner.
 - Supply substantive report answers or standalone assignment answers outside the authorized scope.
 - Fabricate experimental results, verification evidence, approvals or contributions.
 - Describe AI-generated or AI-modified material as independently student-authored, or remove truthful historical attribution.

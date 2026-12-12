@@ -24,7 +24,7 @@ Allowed statuses (per `AGENTS.md` Section 6):
 
 ## Assignment Technical & Deliverable Tasks (Single Primary Owner Per Task — `DEC-007`)
 
-*(Use the current AI-assistance scope in `AGENTS.md` Section 2 / `DEC-009`: AI algorithm generation/modification is owner-authorized; assignment source-code scope remains pending. Preserve accurate authorship, human accountability and actual evidence.)*
+*(Use the current AI-assistance scope in `AGENTS.md` Section 2 / `DEC-009`: AI generation/modification of algorithms and corresponding MATLAB source code is owner-authorized. Preserve accurate authorship, human accountability and actual evidence.)*
 
 | Task ID | Title | Primary Owner | Requirement Ref | Status | Evidence | Next Action |
 | --- | --- | --- | --- | --- | --- | --- |

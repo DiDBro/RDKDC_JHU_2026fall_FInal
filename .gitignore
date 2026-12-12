@@ -146,5 +146,5 @@ submission_metadata.*
 *.gif
 *.svg
 *.m
-# Student-authored assignment .m files require explicit provenance/distribution
+# Assignment .m files (human-authored or AI-assisted) require explicit provenance/distribution
 # review and an owner-approved narrow exception before tracking. No blanket add -f.
