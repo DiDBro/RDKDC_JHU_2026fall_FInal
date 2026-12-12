@@ -31,3 +31,12 @@
 - Reviewed tracked paths (63 management Markdown/.gitignore files), checked credential patterns (none matched), and baseline diff whitespace (passed). Final session checks/checkpoint recorded in local receipt and session metadata.
 - Modified: Member A STATE/TASKS/HANDOFF/WORKLOG, shared INTERFACES/DECISIONS, member session metadata and archived handoff. No other member memory or technical implementation changed.
 - Archive remains PARTIAL pending student full-chat export including final answer/tool records. No code, mathematical solution, fabricated experiment, robot/controller operation or safety-setting change.
+
+## 2026-12-13 — Member C review and owner AI-scope update (MA-20261213T034519+0800-8c1512f6)
+
+- Reviewed local member_c_handoff without modifying it; remote C branch still 64bc8ff. Executed its existing offline suite only in a private isolated copy on MATLAB R2025b Update 6; exit 0, all JSON results except environment exactly match delivered evidence. No ROS/controller/hardware commands.
+- Owner confirmed AI generated/modified C algorithms/source, then requested that future records permit AI algorithm generation/modification. Recorded DEC-009 prospectively; preserved true provenance and history. Source-code scope question remains unanswered.
+- Updated AGENTS, provider/member/review prompts, README, collaboration protocol, PR provenance checklist, global task scope note and interface governance wording. Human approval, report restrictions, safety and distribution rules retained.
+- Updated Member A state/tasks/handoff and this append-only log; archived current handoff and session metadata. C package and B/C/D member memory not edited or staged; no technical implementation added.
+- No full C acceptance claimed; independent-model/runtime/RViz evidence and interface signatures remain pending. Review noted finalJoints can lag a valid read if step throws.
+- Full archival remains PARTIAL; complete student export including final response required. Git checkpoint and remote outcome recorded in local receipt/final response.

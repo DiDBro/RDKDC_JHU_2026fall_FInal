@@ -5,7 +5,7 @@ Read and follow [AGENTS.md](AGENTS.md), the authoritative protocol, before actin
 1. Identify the approved member, branch, task scope and single active writer. Each human uses an independent clone or isolated worktree; agents hand off sequentially.
 2. Read global state, handoff, tasks, team assignments/status, interfaces and [collaboration protocol](project_memory/COLLABORATION_PROTOCOL.md), then the active member's state/tasks/handoff/worklog. Read relevant issues, decisions and evidence; reuse verified findings.
 3. Inspect Git status/history/upstream; preserve existing edits. Maintain only the assigned member scope. The lead owns global state; cross-module/interface changes require coordination and human review.
-4. Preserve academic integrity: no assignment solutions, code, algorithms/pseudocode, automatic source repairs or fabricated results. No robot motion commands, hardware launches or controller/safety changes.
+4. Follow the current AI-assistance scope in AGENTS.md Section 2 / DEC-009: algorithm generation/modification is owner-authorized; assignment source-code scope remains pending. Record AI provenance and human review honestly; no fabricated results or unapproved report answers. No robot motion commands, hardware launches or controller/safety changes.
 5. Use member-specific session IDs, save complete private AI records locally, update member memory and archive the handoff. Mark incomplete transcripts PARTIAL and request client export.
 6. Explicitly stage permitted files, use `[Member][Task ID] Description`, and push the assigned feature branch. Shared changes enter `main` through reviewed PRs. Never force-push, rewrite shared history or automatically resolve conflicts.
 

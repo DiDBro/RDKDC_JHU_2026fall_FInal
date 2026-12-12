@@ -14,10 +14,10 @@ You are assisting **Member A — Di Xiao (Project Lead)** in reviewing Pull Requ
    - **Scope & Ownership**: Confirm the PR modifies only the author's authorized files and does NOT silently overwrite global `project_memory/{STATE,TASKS,HANDOFF,TEAM_STATUS}.md` or another member's `members/member_<y>/` directory.
    - **Interface Contract**: Check whether any convention, unit, frame, twist ordering, function signature, or safety threshold diverges from human-approved `project_memory/INTERFACES.md` (and confirm affected human approvals exist if `INTERFACES.md` changed).
    - **Privacy & Resource Protection**: Confirm ZERO restricted course PDFs, unauthorized instructor source files, historical labs (`Lab1/`, `Lab3/`), Gradescope metadata (`metadata.yml`), private AI transcripts, credentials/tokens, or generated MATLAB/ROS 2 build files are included.
-   - **Academic Integrity & Provenance**: Confirm substantive technical code/derivations/report text are student-authored and attributed accurately, and that session metadata references local AI archives (`REQ-AI-02`).
+   - **Academic Integrity & Provenance**: Check the current authorized AI scope in AGENTS.md Section 2 / DEC-009; verify accurate student/AI/instructor attribution, human review, actual evidence and local archive references (`REQ-AI-02`). Algorithm assistance is allowed by the owner; source-code scope remains pending. Do not equate owner policy with instructor approval or relabel historical authorship.
    - **Verification & Safety**: Confirm claimed `VERIFIED` statuses cite actual observed evidence (commit hash, environment, commands, outputs, limitations), no results are fabricated, and RViz simulation is never represented as physical collision safety.
    - **Commit & Handoff Hygiene**: Check `[Member][Task ID] Description` format and confirm member handoff/worklog were updated cleanly.
-4. Do NOT automatically merge, force-push, rewrite history, or repair assignment source code. Present a concise Lead Review Report listing:
+4. Do NOT automatically merge, force-push or rewrite history. Assignment source repairs require explicit authorization under AGENTS.md Section 2. Present a concise Lead Review Report listing:
    - Blocking findings (must fix before merge).
    - Non-blocking observations.
    - Required global memory updates (to `STATE.md`, `TASKS.md`, `TEAM_STATUS.md`, `CONTRIBUTION_MATRIX.md`, `ai_records/SESSION_INDEX.md`) to perform after human approval and merge.

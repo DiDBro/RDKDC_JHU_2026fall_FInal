@@ -31,7 +31,7 @@ Use globally unique member task IDs such as `MB-ONBOARD-001`, linked to a global
 
 ## Shared interfaces and cross-module work
 
-`INTERFACES.md` remains unfilled until humans decide and approve its contents. Before a cross-module change, identify affected owners, document the proposed contract revision, coordinate dependent work, and obtain lead/affected-human approval through a PR. Do not silently change units, frame conventions, function signatures, dependencies, or safety assumptions. Agents may document student decisions but may not produce assignment solutions or implementation algorithms.
+`INTERFACES.md` remains unfilled until humans decide and approve its contents. Before a cross-module change, identify affected owners, document the proposed contract revision, coordinate dependent work, and obtain lead/affected-human approval through a PR. Do not silently change units, frame conventions, function signatures, dependencies, or safety assumptions. Agents may generate/modify algorithms and design pseudocode under AGENTS.md Section 2 / DEC-009; assignment source-code scope is pending owner clarification. Human approval is still required before adopting shared contracts. Record AI provenance and actual verification; owner authorization is distinct from instructor permission.
 
 Members place progress, issue/decision proposals, and test evidence in their own memory or permitted member session notes. They do not overwrite global state or another member's memory. The lead consolidates approved facts into global state, team status, contribution matrix, and session index. Shared files and interfaces require review even when the lead authors the change; arrange an affected-member or owner review.
 

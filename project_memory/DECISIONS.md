@@ -116,3 +116,12 @@
 - Owner approved submitting **[v; omega] and m/rad/s** as candidates for B/C/D review. This is approval to propose, **not adoption or team sign-off**.
 - INTERFACES remains DRAFT; all existing agreement values/check boxes and human sign-offs remain pending. No safety threshold, tool offset, function signature or Jacobian representation was approved.
 - Next: A confirms model scope/tool selection and obtains affected-human reviews; preserve ISS-004/006/009/010 as unresolved where evidence is missing.
+
+## DEC-009 — Owner authorizes future AI algorithm generation/modification
+
+- Date: 2026-12-13 (Asia/Shanghai); session: `MA-20261213T034519+0800-8c1512f6`; human authority: Di Xiao, Member A / Project Lead.
+- User requested future records allow AI generation and modification of algorithms. This prospectively supersedes the former repository prohibition for algorithms and design pseudocode.
+- Scope clarification asked: whether corresponding MATLAB assignment source generation/modification is also allowed. No answer recorded yet; source-code authorization remains pending and the existing code restriction remains effective.
+- Record real provenance, human review, actual verification and full private interactions. Do not rewrite historical prompts, logs or authorship. Substantive report answers outside this scope remain student work.
+- This records owner authorization only; instructor permission has not been independently confirmed. Privacy/resource exclusions, human interface approval, branch ownership/PR review and robot safety restrictions remain unchanged.
+- Context: owner confirmed Member C's local handoff includes AI-generated/modified algorithms/source. That factual attribution is retained. Package source was not modified, committed or merged. Independent offline rerun passed; integration readiness and submission eligibility are separate questions.

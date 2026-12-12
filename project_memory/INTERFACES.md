@@ -2,7 +2,7 @@
 
 Status: **DRAFT — UNFILLED / UNAPPROVED** · Updated: 2026-12-12T10:32:00+08:00 · Session: `OWNER-20261212T103200+0800-02811af0`
 
-> **Governance Rule (`AGENTS.md` Sec. 2, 3, 7)**: This agreement records **human-approved technical decisions**, never agent-generated solutions. No value in the approval tables below is approved until all affected human team members and the Project Lead (Di Xiao) explicitly review, fill in, and sign off. **Existing observations in Section 1 are verified evidence to consult — NOT adopted interface decisions.**
+> **Governance Rule (`AGENTS.md` Sec. 2, 3, 7)**: This agreement records **human-approved technical decisions**; AI-assisted proposals are permitted under the current AGENTS.md Section 2 / DEC-009 scope but are never automatically approved. No value in the approval tables below is approved until all affected human team members and the Project Lead (Di Xiao) explicitly review, fill in, and sign off. **Existing observations in Section 1 are verified evidence to consult — NOT adopted interface decisions.**
 
 ---
 
