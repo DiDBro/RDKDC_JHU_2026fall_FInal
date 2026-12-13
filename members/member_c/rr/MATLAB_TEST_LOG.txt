@@ -1,0 +1,11 @@
+          jacobianMaxFroError: 6.9963e-10
+    logMaxReconstructionError: 8.2756e-16
+             stepLimitsPassed: 1
+                toolStepError: 8.5020e-12
+         mockWaypointCommands: 102
+      mockFinalPositionErrorM: 8.6974e-06
+    mockFinalRotationErrorFro: 2.1495e-05
+           failurePathsPassed: 1
+                  environment: '24.2.0.3212159 (R2024b) Update 9'
+                        scope: 'Offline numerical and mock tests only; no ROS/RViz/hardware.'
+
