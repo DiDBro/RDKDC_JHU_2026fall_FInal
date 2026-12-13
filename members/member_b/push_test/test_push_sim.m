@@ -83,14 +83,34 @@ io.stop = @() ur.move_joints(reshape(ur.get_current_joints(), 6, 1), 0.5);
 % ---------------- start (1) ----------------
 taught = false;
 if o.teach
-    disp('TEACH (1):');
-    disp('  1. pendant: stop External Control, hold Freedrive, put the pen tip at (1)');
-    disp('     (touching the left face of the cube, pen pointing down)');
-    disp('  2. pendant: play External Control again');
-    input('  3. press Enter here: ', 's');
+    % handout: switch to pendant, freedrive, read joints, switch back
+    try
+        ur.switch_to_pendant_control();
+        input('TEACH (1): hold Freedrive, put the pen tip at (1), then press Enter: ', 's');
+        q1 = io.read();
+        ur.switch_to_ros_control();
+        pause(2);
+    catch err
+        % service not available: do the same by hand on the pendant
+        fprintf('switch service failed (%s)\n', err.message);
+        disp('  1. pendant: stop External Control, hold Freedrive, put the pen tip at (1)');
+        disp('  2. pendant: play External Control again');
+        input('  3. press Enter here: ', 's');
+    end
     q1 = io.read();
     g1 = rdkdc_ik.model(q1) * X;
     taught = true;
+    [~, ~, P1] = rdkdc_ik.model(q1);
+    fprintf('taught q = [%s]\n', sprintf('%.2f ', q1));
+    fprintf('pen axis z = %.2f (want about -1, pen down)  |sin q3| = %.2f  |sin q5| = %.2f\n', ...
+        g1(3, 3), abs(sin(q1(3))), abs(sin(q1(5))));
+    assert(abs(sin(q1(5))) > 0.1, ['wrist singular (q5 near 0 or pi). ' ...
+        'Teach again: turn the wrist so the pen points DOWN.']);
+    assert(abs(sin(q1(3))) > 0.1, 'elbow almost straight. Teach (1) closer to the robot.');
+    assert(min(P1(3, :)) > o.zMin + 0.02, 'a joint is below the table margin. Teach again higher.');
+    if g1(3, 3) > -0.7
+        warning('pen is not pointing down (axis z = %.2f). Better teach again.', g1(3, 3));
+    end
 else
     g1 = o.start;
 end
@@ -246,7 +266,8 @@ for k = 1:n
         if max(abs(x - q)) < best, best = max(abs(x - q)); qk = x; end
     end
     if isempty(qk) || best > 0.3
-        r.status = sprintf('no smooth IK at waypoint %d of %d', k, n);
+        r.status = sprintf(['no safe IK at waypoint %d of %d (needs pen above table, ' ...
+            '|sin q3| and |sin q5| > 0.05, joints above table)'], k, n);
         return
     end
     pk = W(1:3, 4, k);
