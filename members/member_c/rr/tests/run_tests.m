@@ -7,12 +7,12 @@ summary = struct();
 h = 1e-6; worst = 0;
 for sample = 1:30
     q = (rand(6,1)-0.5)*4;
-    [T,J] = rdkdc_rr.kinematicsUR5e(q);
+    [T,J] = rdkdc_rr.kinematicsUR5(q);
     Jnumeric = zeros(6);
     for j = 1:6
         dq = zeros(6,1); dq(j)=h;
-        plus = rdkdc_rr.kinematicsUR5e(q+dq);
-        minus = rdkdc_rr.kinematicsUR5e(q-dq);
+        plus = rdkdc_rr.kinematicsUR5(q+dq);
+        minus = rdkdc_rr.kinematicsUR5(q-dq);
         bodyDerivative = T\((plus-minus)/(2*h));
         Jnumeric(:,j) = [bodyDerivative(1:3,4); bodyDerivative(3,2);...
             bodyDerivative(1,3); bodyDerivative(2,1)];
@@ -36,7 +36,7 @@ assert(worst<1e-7,'SE(3) logarithm reconstruction failed.');
 summary.logMaxReconstructionError = worst;
 
 cfg = fixture(); q = [0.2;-1.2;1.3;-1.4;-1.1;0.3];
-target = rdkdc_rr.kinematicsUR5e(q+[0.03;-0.02;0.02;0.01;0.02;-0.01]);
+target = rdkdc_rr.kinematicsUR5(q+[0.03;-0.02;0.02;0.01;0.02;-0.01]);
 [qNext,d] = rdkdc_rr.step(q,target,cfg);
 assert(strcmp(d.status,'step'));
 assert(all(abs(d.jointSpeed)<=cfg.maxSpeed+1e-12));
@@ -45,14 +45,14 @@ summary.stepLimitsPassed = true;
 
 % Verify tool-offset adjoint using an independent logm finite difference.
 cfg.tool = expm(hat([0.04;0.02;0.12;0.2;-0.1;0.3]));
-Ttool = rdkdc_rr.kinematicsUR5e(q)*cfg.tool;
+Ttool = rdkdc_rr.kinematicsUR5(q)*cfg.tool;
 cfg.damping = 0; cfg.gain = 1; cfg.maxSpeed = ones(6,1)*100;
 cfg.maxStep = 10; cfg.positionTolerance = 1e-12; cfg.angleTolerance = 1e-12;
 tiny = [1;-2;3;-1;2;1]*1e-5;
 target = Ttool*expm(hat(tiny));
 [qNext,d] = rdkdc_rr.step(q,target,cfg);
 assert(strcmp(d.status,'step'));
-deltaPose = logm(Ttool\(rdkdc_rr.kinematicsUR5e(qNext)*cfg.tool));
+deltaPose = logm(Ttool\(rdkdc_rr.kinematicsUR5(qNext)*cfg.tool));
 actual = [deltaPose(1:3,4);deltaPose(3,2);deltaPose(1,3);deltaPose(2,1)];
 summary.toolStepError = norm(actual-cfg.dt*tiny);
 assert(summary.toolStepError<1e-8,'Tool Jacobian frame mismatch.');
@@ -61,7 +61,7 @@ assert(summary.toolStepError<1e-8,'Tool Jacobian frame mismatch.');
 cfg = fixture(); cfg.tool = expm(hat([0.02;0;0.10;0;0;0.1]));
 targets = zeros(4,4,3);
 for i = 1:3
-    targets(:,:,i) = rdkdc_rr.kinematicsUR5e(q+i*[0.02;-0.01;0.01;0.015;0.01;-0.01])*cfg.tool;
+    targets(:,:,i) = rdkdc_rr.kinematicsUR5(q+i*[0.02;-0.01;0.01;0.015;0.01;-0.01])*cfg.tool;
 end
 robot = MockRobot(q);
 result = rdkdc_rr.follow(targets,cfg,robot.callbacks());
@@ -77,12 +77,12 @@ for k = 1:numel(result.history)
 end
 
 % Already at target: no command issued.
-robot = MockRobot(q); target = rdkdc_rr.kinematicsUR5e(q)*cfg.tool;
+robot = MockRobot(q); target = rdkdc_rr.kinematicsUR5(q)*cfg.tool;
 result = rdkdc_rr.follow(target,cfg,robot.callbacks());
 assert(result.success && robot.moves==0);
 
 % Singularity, initial/candidate limit violation, safety rejection: no move.
-cfg = fixture(); target = rdkdc_rr.kinematicsUR5e(q+0.01);
+cfg = fixture(); target = rdkdc_rr.kinematicsUR5(q+0.01);
 robot = MockRobot(zeros(6,1));
 result = rdkdc_rr.follow(target,cfg,robot.callbacks());
 assert(strcmp(result.status,'singularity') && robot.moves==0 && robot.stops==1);
@@ -132,7 +132,7 @@ end
 
 function cfg = fixture()
 % Synthetic test limits/tuning ONLY: not approved physical-robot settings.
-cfg = struct('model',@rdkdc_rr.kinematicsUR5e,'tool',eye(4),...
+cfg = struct('model',@rdkdc_rr.kinematicsUR5,'tool',eye(4),...
     'jointLimits',repmat([-2*pi 2*pi],6,1),'maxSpeed',0.15*ones(6,1),...
     'dt',0.1,'gain',2,'maxStep',0.03,'positionTolerance',1e-5,...
     'angleTolerance',1e-4,'rotationScale',0.2,'damping',1e-4,...

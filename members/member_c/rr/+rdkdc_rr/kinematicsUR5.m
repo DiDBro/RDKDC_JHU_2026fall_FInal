@@ -1,10 +1,10 @@
-function [T, Jb] = kinematicsUR5e(q)
-%KINEMATICSUR5E Lab-3 nominal geometry, tool0 in base_link; SI units.
+function [T, Jb] = kinematicsUR5(q)
+%KINEMATICSUR5 Nominal UR5 geometry, tool0 in base_link; SI units.
 % Joint order matches ur5_interface. Body twist order is [v; omega].
 % This baseline preserves the supplied Lab-3 frame/zero convention; it is
 % NOT a calibration or a claim of alignment with the instructor's IK.
 validateattributes(q, {'double'}, {'real','finite','size',[6 1]});
-L = [0.1625 0.425 0.3922 0.1333 0.0997 0.0996];
+L = [0.089159 0.425 0.39225 0.10915 0.09465 0.0823];
 w = [0 0 1; 0 1 0; 0 1 0; 0 1 0; 0 0 -1; 0 1 0]';
 p = [0 0 0; 0 0 L(1); L(2) 0 L(1); L(2)+L(3) 0 L(1); ...
     L(2)+L(3) L(4) L(1); L(2)+L(3) L(4) L(1)-L(5)]';

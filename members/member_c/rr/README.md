@@ -8,7 +8,7 @@
 
 | 文件 | 内容 |
 | --- | --- |
-| `+rdkdc_rr/kinematicsUR5e.m` | UR5e 名义 FK 与本体 Jacobian；保留 Lab 3 几何/零位约定，供 B 对齐替换 |
+| `+rdkdc_rr/kinematicsUR5.m` | UR5 名义 FK 与本体 Jacobian；保留 Lab 3 几何/零位约定，供 B 对齐替换 |
 | `+rdkdc_rr/logPose.m` | SE(3) 对数，输出 `[v; omega]`，含小角和近 π 处理 |
 | `+rdkdc_rr/validatePose.m` | 刚体变换输入检查 |
 | `+rdkdc_rr/step.m` | 纯数值 RR 单步、阻尼、奇异性检查、速度/角步长限制、关节范围检查 |

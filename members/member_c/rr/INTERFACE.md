@@ -5,11 +5,11 @@
 - `q`：6×1 double，rad；顺序为 shoulder_pan、shoulder_lift、elbow、wrist_1、wrist_2、wrist_3。
 - `T`：4×4 double，工具坐标系相对 base_link 的刚体变换。
 - `J`：6×6 本体 Jacobian，twist 排列 `[v; omega]`。
-- 位置 m、角度 rad、时间 s。基线仅适用于名义 UR5e，不支持把参数字符串换成 UR5 来选择型号。
+- 位置 m、角度 rad、时间 s。基线仅适用于名义 UR5。
 
 ## B：模型与工具变换
 
-`[T0,J0] = cfg.model(q)` 同时返回 tool0 在 base_link 下的 FK 和 tool0 本体 Jacobian。可暂用 `@rdkdc_rr.kinematicsUR5e`，但 B 仍须确认其与官方 IK 的坐标系、零位和几何一致。
+`[T0,J0] = cfg.model(q)` 同时返回 tool0 在 base_link 下的 FK 和 tool0 本体 Jacobian。可暂用 `@rdkdc_rr.kinematicsUR5`，但 B 仍须确认其与官方 IK 的坐标系、零位和几何一致。
 
 `cfg.tool` 是受控点在 tool0 下的变换；裸 tool0 显式设置 `eye(4)`，笔尖则使用实测变换。控制器会同时变换 FK 与 Jacobian，目标路点必须描述这个受控点。
 
