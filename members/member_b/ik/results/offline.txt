@@ -1,0 +1,24 @@
+[Warning: Unable to locate a personal folder for $documents/MATLAB.] 
+The Average Joint Errors are: [0.000, 0.000, 0.000, 0.000, 0.000, 0.000]
+            version: '26.1.0.3346908 (R2026a) Update 5'
+    meanAbsJointRad: [6×1 double]
+              model: [1×1 struct]
+        guardChecks: 22
+          selection: [1×1 struct]
+        calibration: [1×1 struct]
+            samples: [1×1 struct]
+              cycle: [1×1 struct]
+          alternate: [1×1 struct]
+              scope: 'Offline MATLAB feedback fixtures only. No measured tool or real motion.'
+
+                reached: 321
+               commands: 320
+    maxAverageSpeedRadS: 0.0158
+           maxPositionM: 6.8680e-07
+         maxRotationFro: 1.4142e-06
+          minClearanceM: 0.0292
+               minSigma: 0.0954
+            startErrors: [4.9105e-16 2.9504e-15]
+              endErrors: [6.0506e-07 1.4142e-06]
+
+PASS Member B offline checks

@@ -1,0 +1,9 @@
+[Warning: Unable to locate a personal folder for $documents/MATLAB.] 
+             maxFkFro: 1.7368e-15
+       maxJacobianFro: 2.4951e-15
+          rrWaypoints: 3
+           rrCommands: 40
+      rrLastPositionM: 7.9803e-06
+    rrLastRotationFro: 5.7110e-11
+
+Analyzer checked 19 files.

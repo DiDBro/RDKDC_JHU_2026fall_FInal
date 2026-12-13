@@ -1,0 +1,3 @@
+samples 151 max [position m, rotation Fro, FK mismatch m] [6.49473011278142e-07, 1.4139235635639924e-06, 2.9007389244983688e-11]
+cycle 321 max [position m, rotation Fro, FK mismatch m] [6.868163728760489e-07, 1.4139235635639303e-06, 5.055506397402153e-11]
+alternate 321 max [position m, rotation Fro, FK mismatch m] [7.15484143308769e-07, 1.4139235635610354e-06, 4.5192395801775674e-11]
