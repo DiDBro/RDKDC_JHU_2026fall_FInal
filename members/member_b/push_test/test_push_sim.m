@@ -12,7 +12,13 @@ function R = test_push_sim(mode, opt)
 % Prints d_SO3 and d_R3 at (1) and (2), saves push_result_<mode>.mat
 % RViz: add Marker /pen_gripper_marker and MarkerArray /push_scene
 %
-% Before running: ros2 launch rdkdc ur5_simulation.launch.py
+% IK: every waypoint is solved first, then sent as ONE smooth trajectory.
+% RR: Member C rdkdc_rr.follow, closed loop on /joint_states.
+% teach = true: freedrive the pen tip to (1) on the pendant before Enter
+% (no ROS service needed).
+%
+% Sim:   ros2 launch rdkdc ur5_simulation.launch.py
+% Robot: ros2 launch rdkdc ur5_interface.launch.py + External Control running
 
 if nargin < 1 || isempty(mode)
     mode = upper(input('control mode IK or RR [IK]: ', 's'));
@@ -39,6 +45,8 @@ o.travel   = 0.03;                 % push distance (m)
 o.gap      = 0.01;                 % clearance before touching the far side (m)
 o.lift     = 0.18;                 % lift above push height, > cube height (m)
 o.spacing  = 0.005;                % waypoint spacing (m)
+o.vCart    = 0.02;                 % IK Cartesian speed (m/s)
+o.vJoint   = 0.15;                 % max joint speed for IK and big moves (rad/s)
 o.zMin     = 0.0;                  % table height in base_link (m)
 o.showScene = true;                % table, board and cube in RViz (/push_scene)
 if nargin >= 2
@@ -73,13 +81,16 @@ io.wait = @(dt) pause(dt + 0.1);
 io.stop = @() ur.move_joints(reshape(ur.get_current_joints(), 6, 1), 0.5);
 
 % ---------------- start (1) ----------------
+taught = false;
 if o.teach
-    ur.switch_to_pendant_control();
-    input('Freedrive the pen tip to (1), then press Enter: ', 's');
-    q1 = reshape(ur.get_current_joints(), 6, 1);
-    ur.switch_to_ros_control();
-    pause(1);
+    disp('TEACH (1):');
+    disp('  1. pendant: stop External Control, hold Freedrive, put the pen tip at (1)');
+    disp('     (touching the left face of the cube, pen pointing down)');
+    disp('  2. pendant: play External Control again');
+    input('  3. press Enter here: ', 's');
+    q1 = io.read();
     g1 = rdkdc_ik.model(q1) * X;
+    taught = true;
 else
     g1 = o.start;
 end
@@ -111,13 +122,7 @@ lim = repmat([-2*pi 2*pi], 6, 1);
 lim(3, :) = [-pi pi];
 safe = @(qa, qb, dt) tableSafe(qb, X, o.zMin);
 if strcmp(mode, 'IK')
-    cfg = struct('solver', @rdkdc_ik.inverse, 'tool', X, 'jointLimits', lim, ...
-        'maxSpeed', 0.2*ones(6,1), 'dt', 0.3, 'maxStep', 0.05, 'sampleStep', 0.01, ...
-        'positionTolerance', 0.002, 'angleTolerance', 0.01, 'jointTolerance', 0.01, ...
-        'rotationScale', 0.2, 'sigmaStop', 1e-3, 'wristSinMin', 0.05, ...
-        'fkPositionTol', 1e-6, 'fkRotationTol', 1e-6, 'zMin', o.zMin, ...
-        'radii', [.06; .06; .045; .045; .045; .045; .005], 'segmentSafe', safe);
-    runPath = @(targets) rdkdc_ik.follow(targets, cfg, io);
+    runPath = @(W) ikTraj(W, X, ur, io, o);
 else
     cfg = struct('model', @rdkdc_ik.model, 'tool', X, 'jointLimits', lim, ...
         'maxSpeed', 0.2*ones(6,1), 'dt', 0.2, 'gain', 3, 'maxStep', 0.03, ...
@@ -128,12 +133,20 @@ end
 
 % ---------------- go to above (1) ----------------
 qHome = reshape(ur.home, 6, 1);
+if taught
+    disp('lift from (1) and go home');
+    r = ikTraj(segment(g1, shift(g1, up), o.spacing), X, ur, io, o);
+    assert(r.success, 'lift from the taught pose failed: %s', r.status);
+    moveSlow(ur, qHome, o.vJoint);
+end
+disp('go to above (1)');
 qA = bestIK(shift(g1, up), X, io.read(), o.zMin);
-moveSlow(ur, qA);
+moveSlow(ur, qA, o.vJoint);
 
 % ---------------- run the push ----------------
 R = struct('mode', mode, 'g1', g1, 'gEnd', gEnd, 'g2', g2, 'tool', X);
 % A: above(1) -> (1)
+disp('A: down to (1)');
 R.segA = runPath(segment(shift(g1, up), g1, o.spacing));
 R.err1 = poseError(io.read(), X, g1);
 report('(1)', R.segA, R.err1);
@@ -141,6 +154,7 @@ report('(1)', R.segA, R.err1);
 wB = cat(3, segment(g1, gEnd, o.spacing), segment(gEnd, shift(gEnd, up), o.spacing), ...
     segment(shift(gEnd, up), shift(g2, up), o.spacing), segment(shift(g2, up), g2, o.spacing));
 if R.segA.success
+    disp('B: push 3 cm, lift, move over the cube, down to (2)');
     R.segB = runPath(wB);
     R.err2 = poseError(io.read(), X, g2);
     report('(2)', R.segB, R.err2);
@@ -148,13 +162,15 @@ if R.segA.success
 end
 % C: push back, lift
 if isfield(R, 'segB') && R.segB.success
+    disp('C: push back, lift');
     R.segC = runPath(cat(3, segment(g2, gBack, o.spacing), segment(gBack, shift(gBack, up), o.spacing)));
     fprintf('push back: %s\n', R.segC.status);
     if o.showScene && R.segC.success, push_scene(c0, yaw, o.cubeW, o.zMin); end
 end
 
 % ---------------- home ----------------
-moveSlow(ur, qHome);
+disp('go home');
+moveSlow(ur, qHome, o.vJoint);
 save(fullfile(here, ['push_result_' mode '.mat']), 'R');
 fprintf('saved %s\n', fullfile(here, ['push_result_' mode '.mat']));
 end
@@ -200,12 +216,50 @@ end
 assert(~isempty(q), 'no safe IK solution for the approach pose');
 end
 
-function moveSlow(ur, q)
-% large joint move at <= 0.15 rad/s
+function moveSlow(ur, q, v)
+% big joint move at <= v rad/s
 q0 = reshape(ur.get_current_joints(), 6, 1);
-T = max(4, max(abs(q - q0)) / 0.15);
+T = max(4, max(abs(q - q0)) / v);
 ur.move_joints(q, T);
 pause(T + 1);
+end
+
+function r = ikTraj(W, X, ur, io, o)
+% IK control: solve every waypoint, pick the branch closest to the last one,
+% check table and singularity, then send all points as one trajectory
+r = struct('success', false, 'status', '', 'waypointsReached', 0);
+n = size(W, 3);
+q = io.read();
+Q = zeros(6, n); dt = zeros(1, n);
+p = rdkdc_ik.model(q) * X; p = p(1:3, 4);
+for k = 1:n
+    gt = W(:, :, k) / X;
+    S = rdkdc_ik.inverse(gt, 'ur5');
+    best = inf; qk = [];
+    for j = 1:8
+        x = real(S(:, j));
+        x = q + atan2(sin(x - q), cos(x - q));
+        if norm(rdkdc_ik.model(x) - gt, 'fro') > 1e-6 || ~tableSafe(x, X, o.zMin) ...
+                || abs(sin(x(5))) < 0.05 || abs(sin(x(3))) < 0.05
+            continue
+        end
+        if max(abs(x - q)) < best, best = max(abs(x - q)); qk = x; end
+    end
+    if isempty(qk) || best > 0.3
+        r.status = sprintf('no smooth IK at waypoint %d of %d', k, n);
+        return
+    end
+    pk = W(1:3, 4, k);
+    dt(k) = max([0.05, norm(pk - p) / o.vCart, best / o.vJoint]);
+    Q(:, k) = qk; q = qk; p = pk;
+end
+ur.move_joints(Q, dt);
+pause(sum(dt) + 1);
+e = poseError(io.read(), X, W(:, :, n));
+r.success = e.dR3 < 0.005;
+r.status = 'reached';
+if ~r.success, r.status = sprintf('end error %.1f mm', 1000 * e.dR3); end
+r.waypointsReached = n;
 end
 
 function e = poseError(q, X, gd)
