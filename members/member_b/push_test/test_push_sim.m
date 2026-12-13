@@ -1,0 +1,213 @@
+function R = test_push_sim(mode, opt)
+% TEST_PUSH_SIM  push-and-place test in RViz (UR5 sim) with IK or RR control
+%   R = test_push_sim('IK')   uses Member B  rdkdc_ik.follow
+%   R = test_push_sim('RR')   uses Member C  rdkdc_rr.follow
+%   R = test_push_sim(mode, opt) to override any field of opt (see below)
+%
+% Path (pen tip, base_link):
+%   home -> above(1) -> (1) -> push travel to (end) -> lift -> above(2)
+%   -> (2) -> push back -> lift -> home
+% (1) is the sample/taught start, (end) = (1) + travel*d,
+% (2) = (end) + (cube width + gap)*d, d = push direction.
+% Prints d_SO3 and d_R3 at (1) and (2), saves push_result_<mode>.mat
+%
+% Before running: ros2 launch rdkdc ur5_simulation.launch.py
+
+if nargin < 1 || isempty(mode)
+    mode = upper(input('control mode IK or RR [IK]: ', 's'));
+    if isempty(mode), mode = 'IK'; end
+end
+mode = upper(char(mode));
+
+% ---------------- options ----------------
+here = fileparts(mfilename('fullpath'));
+repo = fileparts(fileparts(fileparts(here)));          % repo root
+o.ikRoot   = fullfile(repo, 'members', 'member_b', 'ik');
+o.penRoot  = fullfile(repo, 'members', 'member_b', 'pen_gripper');
+o.rrRoot   = fullfile(fileparts(repo), 'rr_branch', 'members', 'member_c', 'rr');
+o.ifaceDir = fullfile(getenv('HOME'), 'rdkdc_ws', 'src', 'rdkdc', 'ur5e_interface');
+o.teach    = false;                % true: teach (1) with freedrive (real robot)
+o.usePen   = true;                 % false: control tool0 directly
+o.phi      = 0;                    % pen bracket angle about tool0 z (deg)
+o.tip      = [-0.049; 0; 0.12228]; % pen tip in bracket frame (m)
+% sample start (1): pen pointing down, from handout g_st1 position
+o.start    = [0 -1 0 0.25; -1 0 0 0.60; 0 0 -1 0.10; 0 0 0 1];
+o.pushDir  = [1; -1] / sqrt(2);    % push direction in base_link xy
+o.cubeW    = 0.13;                 % cube width (m)
+o.travel   = 0.03;                 % push distance (m)
+o.gap      = 0.01;                 % clearance before touching the far side (m)
+o.lift     = 0.18;                 % lift above push height, > cube height (m)
+o.spacing  = 0.005;                % waypoint spacing (m)
+o.zMin     = 0.0;                  % table height in base_link (m)
+if nargin >= 2
+    f = fieldnames(opt);
+    for k = 1:numel(f), o.(f{k}) = opt.(f{k}); end
+end
+
+% ---------------- paths ----------------
+addpath(o.ifaceDir);
+addpath(o.penRoot);
+old = pwd; cd(o.ikRoot); setup_member_b; cd(old);
+if strcmp(mode, 'RR')
+    assert(exist(fullfile(o.rrRoot, '+rdkdc_rr'), 'dir') == 7, ...
+        'RR code not found at %s (see README in push_test)', o.rrRoot);
+    addpath(o.rrRoot);
+end
+
+% ---------------- tool: tool0 -> pen tip ----------------
+if o.usePen
+    c = cosd(o.phi); s = sind(o.phi);
+    X = [c -s 0 0; s c 0 0; 0 0 1 0; 0 0 0 1] * [eye(3) o.tip; 0 0 0 1];
+else
+    X = eye(4);
+end
+
+% ---------------- robot ----------------
+ur = ur5_interface();
+pause(2);
+io.read = @() reshape(ur.get_current_joints(), 6, 1);
+io.move = @(q, dt) ur.move_joints(q, dt);
+io.wait = @(dt) pause(dt + 0.1);
+io.stop = @() ur.move_joints(reshape(ur.get_current_joints(), 6, 1), 0.5);
+
+% ---------------- start (1) ----------------
+if o.teach
+    ur.switch_to_pendant_control();
+    input('Freedrive the pen tip to (1), then press Enter: ', 's');
+    q1 = reshape(ur.get_current_joints(), 6, 1);
+    ur.switch_to_ros_control();
+    pause(1);
+    g1 = rdkdc_ik.model(q1) * X;
+else
+    g1 = o.start;
+end
+
+% ---------------- key poses ----------------
+d = [o.pushDir(:) / norm(o.pushDir); 0];
+up = [0; 0; o.lift];
+gEnd = shift(g1, o.travel * d);
+g2 = shift(gEnd, (o.cubeW + o.gap) * d);
+gBack = shift(g2, -(o.travel + o.gap) * d);
+fprintf('push dir (base_link) = [%.3f %.3f]\n', d(1), d(2));
+fprintf('(1)   = [%.3f %.3f %.3f]\n', g1(1:3, 4));
+fprintf('(end) = [%.3f %.3f %.3f]\n', gEnd(1:3, 4));
+fprintf('(2)   = [%.3f %.3f %.3f]\n', g2(1:3, 4));
+
+% show frames and pen in RViz, wait for a check
+f1 = tf_frame('base_link', 'push_1', g1);
+fe = tf_frame('base_link', 'push_end', gEnd);
+f2 = tf_frame('base_link', 'push_2', g2);
+if o.usePen, show_pen_gripper(o.phi); end
+input('Check push_1, push_end, push_2 in RViz. Enter to move, Ctrl+C to stop: ', 's');
+
+% ---------------- controller settings ----------------
+lim = repmat([-2*pi 2*pi], 6, 1);
+lim(3, :) = [-pi pi];
+safe = @(qa, qb, dt) tableSafe(qb, X, o.zMin);
+if strcmp(mode, 'IK')
+    cfg = struct('solver', @rdkdc_ik.inverse, 'tool', X, 'jointLimits', lim, ...
+        'maxSpeed', 0.2*ones(6,1), 'dt', 0.3, 'maxStep', 0.05, 'sampleStep', 0.01, ...
+        'positionTolerance', 0.002, 'angleTolerance', 0.01, 'jointTolerance', 0.01, ...
+        'rotationScale', 0.2, 'sigmaStop', 1e-3, 'wristSinMin', 0.05, ...
+        'fkPositionTol', 1e-6, 'fkRotationTol', 1e-6, 'zMin', o.zMin, ...
+        'radii', [.06; .06; .045; .045; .045; .045; .005], 'segmentSafe', safe);
+    runPath = @(targets) rdkdc_ik.follow(targets, cfg, io);
+else
+    cfg = struct('model', @rdkdc_ik.model, 'tool', X, 'jointLimits', lim, ...
+        'maxSpeed', 0.2*ones(6,1), 'dt', 0.2, 'gain', 3, 'maxStep', 0.03, ...
+        'positionTolerance', 0.002, 'angleTolerance', 0.01, 'rotationScale', 0.2, ...
+        'damping', 1e-4, 'sigmaStop', 1e-3, 'maxIterations', 60, 'segmentSafe', safe);
+    runPath = @(targets) rdkdc_rr.follow(targets, cfg, io);
+end
+
+% ---------------- go to above (1) ----------------
+qHome = reshape(ur.home, 6, 1);
+qA = bestIK(shift(g1, up), X, io.read(), o.zMin);
+moveSlow(ur, qA);
+
+% ---------------- run the push ----------------
+R = struct('mode', mode, 'g1', g1, 'gEnd', gEnd, 'g2', g2, 'tool', X);
+% A: above(1) -> (1)
+R.segA = runPath(segment(shift(g1, up), g1, o.spacing));
+R.err1 = poseError(io.read(), X, g1);
+report('(1)', R.segA, R.err1);
+% B: push to (end), lift, cross, descend to (2)
+wB = cat(3, segment(g1, gEnd, o.spacing), segment(gEnd, shift(gEnd, up), o.spacing), ...
+    segment(shift(gEnd, up), shift(g2, up), o.spacing), segment(shift(g2, up), g2, o.spacing));
+if R.segA.success
+    R.segB = runPath(wB);
+    R.err2 = poseError(io.read(), X, g2);
+    report('(2)', R.segB, R.err2);
+end
+% C: push back, lift
+if isfield(R, 'segB') && R.segB.success
+    R.segC = runPath(cat(3, segment(g2, gBack, o.spacing), segment(gBack, shift(gBack, up), o.spacing)));
+    fprintf('push back: %s\n', R.segC.status);
+end
+
+% ---------------- home ----------------
+moveSlow(ur, qHome);
+save(fullfile(here, ['push_result_' mode '.mat']), 'R');
+fprintf('saved %s\n', fullfile(here, ['push_result_' mode '.mat']));
+end
+
+
+function g = shift(g, dp)
+% translate a pose by dp in base_link
+g(1:3, 4) = g(1:3, 4) + dp(:);
+end
+
+function W = segment(ga, gb, h)
+% dense straight-line waypoints from ga to gb (same orientation), excludes ga
+n = max(1, ceil(norm(gb(1:3, 4) - ga(1:3, 4)) / h));
+W = zeros(4, 4, n);
+for k = 1:n
+    W(:, :, k) = gb;
+    W(1:3, 4, k) = ga(1:3, 4) + (k / n) * (gb(1:3, 4) - ga(1:3, 4));
+end
+end
+
+function ok = tableSafe(q, X, zMin)
+% every joint origin and the controlled point stay above the table
+[T, ~, P] = rdkdc_ik.model(q);
+tip = T * X;
+ok = all(P(3, :) > zMin + 0.02) && tip(3, 4) > zMin + 0.003;
+end
+
+function q = bestIK(g, X, qNow, zMin)
+% IK for a pen pose: keep solutions above the table, pick the closest to qNow
+gt = g / X;
+Q = rdkdc_ik.inverse(gt, 'ur5');
+best = inf; q = [];
+for j = 1:8
+    x = real(Q(:, j));
+    x = qNow + atan2(sin(x - qNow), cos(x - qNow));   % nearest equivalent angles
+    [T, ~, P] = rdkdc_ik.model(x);
+    if norm(T - gt, 'fro') > 1e-6 || any(P(3, :) < zMin + 0.05) || abs(sin(x(5))) < 0.05
+        continue
+    end
+    cost = norm(x - qNow);
+    if cost < best, best = cost; q = x; end
+end
+assert(~isempty(q), 'no safe IK solution for the approach pose');
+end
+
+function moveSlow(ur, q)
+% large joint move at <= 0.15 rad/s
+q0 = reshape(ur.get_current_joints(), 6, 1);
+T = max(4, max(abs(q - q0)) / 0.15);
+ur.move_joints(q, T);
+pause(T + 1);
+end
+
+function e = poseError(q, X, gd)
+% handout errors: d_SO3 = ||R - Rd||_F, d_R3 = ||r - rd||
+g = rdkdc_ik.model(q) * X;
+e.dSO3 = sqrt(trace((g(1:3,1:3) - gd(1:3,1:3)) * (g(1:3,1:3) - gd(1:3,1:3))'));
+e.dR3 = norm(g(1:3, 4) - gd(1:3, 4));
+e.g = g;
+end
+
+function report(name, r, e)
+fprintf('%-4s status %-10s  d_SO3 = %.3e   d_R3 = %.3e m\n', name, r.status, e.dSO3, e.dR3);
+end
