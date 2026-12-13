@@ -146,8 +146,10 @@ submission_metadata.*
 *.gif
 *.svg
 *.m
-# Assignment .m files (human-authored or AI-assisted) require explicit provenance/distribution
-# review and an owner-approved narrow exception before tracking. No blanket add -f.
+# Owner-approved narrow exception for Member A integration source (DEC-012, TASK-009/010);
+# all restricted course/lab .m files (Lab1/, Lab3/, ur5InvKin/, references/) remain excluded.
+!ur_project.m
+!members/member_a/integration/**/*.m
 
 # Extracted instructor IK package (restricted course source)
 ur5InvKin/
