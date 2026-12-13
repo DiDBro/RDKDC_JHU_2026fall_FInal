@@ -205,3 +205,37 @@ Checklist (C provides evidence on rr-control branch; A/D review): [ ] fix or rev
   3. **Position-Mode Stop, Cancel, Feedback & Completion Behavior `UNVERIFIED`**: ROS 2 Jazzy `joint_trajectory_controller` discards empty topic trajectories (PR `#902`); `ur_mid_control` has no cancel service, no deadman switch, no accel cap, and BestEffort QoS in Position Mode; `ur5_interface.get_current_joints()` blocks indefinitely without timeout and `move_joints()` is fire-and-forget.
   4. **Missing Physical UR5 & Tool Measurements**: `rdkdc/config/` has **no `ur5_calibration.yaml`** (check lab UR5 workstation before hardware tests); Pen Gripper $g_{\text{tool0},\text{pen\_tip}}$ (`122.28 mm` `SHOULD MEASURE`), workbench $z_{\text{table}}$, whiteboard thickness, and foam cube height are all unmeasured.
 - **Next Action**: Clarify 20% speed-scaling basis; design and RViz-verify bounded `io.read/wait/stop` (`TASK-010`/`TASK-013`); measure lab UR5 workspace, Pen Gripper, and lab controller/calibration config prior to Hardware Safety Gate H1 (`TASK-014`). Do NOT edit controller configs without authorization.
+
+---
+
+## ISS-014 — Member B Local Delivery (`member_b_ik/`) Acceptance Caveats & Integration Defects (`RB-01`–`RB-07`)
+
+- **Severity**: High (P1 integration caveats; package **`CONDITIONALLY_ACCEPTED`** in `VER-021`, [REVIEW_MEMBER_B_2026-12-13.md](REVIEW_MEMBER_B_2026-12-13.md))
+- **Status**: OPEN (Logged 2026-12-13T09:58+08:00, `MA-20261213T095200+0800-5d9a1e47`, `VER-021`)
+- **Owner**: Member B (Chuhan Zhang) with Member A (Di Xiao) & Member D (Ruihan Zhang) integration/RViz verification
+- **Details**:
+  1. **`RB-01` (P1 — Fixed Shoulder `O_1` Coupled to Scalar `zMin`)**: `+rdkdc_ik/model.m:20` includes fixed shoulder origin `O_1` (`z = d1 = 0.089159 m`, invariant to `q`) in `points(:,1)`. Applying scalar `c.zMin` with `radii(1) = 0.060` in `state.m:14` caps usable `zMin` at `0.029159 m`; any operational whiteboard/table exclusion `zMin > 0.029159 m` falsely rejects every robot pose as `'table'`.
+  2. **`RB-02` (P1 — Dense Single-Point `io.move` Stop-Start & Spline Peak Velocity)**: `+rdkdc_ik/follow.m:28` sends 150–320 individual single-point `io.move(x, dt)` commands; `ur5_interface.move_joints` forces zero endpoint velocities (`ur5_interface.m:157`), causing stop-start chatter and $1.5\times v_{\text{avg}}$ cubic-spline peak speeds (`0.375 rad/s` at `maxSpeed = 0.25`). Must benchmark `follow` vs. `plan` + multi-waypoint `move_joints` in live `ur5_simulation.launch.py` RViz (`TASK-013`).
+  3. **`RB-03` (P1 — `ur5_interface.home` Singularity)**: `ur5_interface.home = [0 -pi/2 0 -pi/2 0 0]'` sits at elbow (`q3=0`) & wrist (`q5=0`) singularities and is rejected by `state.m:19`; `ur_project.m` MUST use a non-singular team `"home"` (`REQ-OBJ-05`) or transition via joint-space move before invoking IK/RR.
+  4. **`RB-04` (P2 — Synthetic Mock Tolerances)**: `fixture.m` uses `positionTolerance = 1e-5 m` (10× tighter than UR5 `±0.1 mm` repeatability); `follow.m:37–39` aborts on first waypoint exceeding tolerance.
+  5. **`RB-05` (P2 — Unreproduced `check_team_integration.m` & Unmeasured Pen Gripper)**: `check_team_integration.m` requires missing sibling `../member_b_handoff/lab`; physical Pen Gripper $g_{\text{tool0},\text{pen\_tip}}$ remains unmeasured.
+  6. **`RB-06` (P2 — Process / Provenance / Branch)**: Local untracked drop only; `origin/feature/kinematics` remains `64bc8ff`; `members/member_b/*` unupdated; **student vs. AI provenance (`DEC-009`/`REQ-AI-02`) undeclared** and AI transcript unarchived.
+  7. **`RB-07` (P3 — Minor Diagnostics)**: `select.m:33–39` checks `s.status` before `fk_residual`; no direct test of real `ur5InvKin` on a `θ5=0` target; `follow.m` calls `io.stop()` on pre-motion preflight failure (requires idempotent `io.stop()` in Member A's adapter); `deps/{ROTX,ROTZ}.m` add a 3rd bytewise copy.
+- **Cross-Blocker Reassessment (`VER-021`)**:
+  - `ISS-009` substantially mitigated (`+rdkdc_ik/model.m` resolves UR5 FK/Body-Jacobian for both B and C), remains OPEN for `INTERFACES.md` canonical path sign-off & Member C switching off `kinematicsUR5e.m`.
+  - `ISS-004`, `ISS-010`, `ISS-011`, `ISS-013`, `ISS-005`, `ISS-006` all remain **OPEN** (offline IK acceptance does NOT close TA confirmations, team sign-off, Member C's `finalJoints`, or Position-Mode/physical hardware safety gates).
+
+---
+
+## ISS-015 — Remote Divergence on All 5 `origin` Branches (`remove .gitignore` & `remove REQ-AI-02`); Push Halted
+
+- **Severity**: P0 (Repository protection, academic integrity & branch-ownership governance blocker)
+- **Status**: OPEN (Logged 2026-12-13T13:08+08:00, `MA-20261213T095200+0800-5d9a1e47`)
+- **Owner**: Di Xiao (Repository Owner / Project Lead) with Chuhan Zhang (Member B)
+- **Observed Facts (Read-Only Git Inspection)**:
+  - Between `09:52` and `13:07+08:00`, all 5 remote branches on `origin` moved ahead of prior checkpoints (`feature/integration` `b325b8a` → `e19e3b244c3646b68ca8cdb544628eba5124677c`; `main` `64bc8ff` → `511581c4604737bc099847f07faaaef48677c25a`; `feature/kinematics` → `bddf03bf1a2c6872541bab9cf99c1662417f969f`; `feature/rr-control` → `5831ed1f9089bd7dc150a65e6ded852fe883ec71`; `feature/verification` → `b6ee072b7d99487e72abc615b18bafadee99d966`; zero open PRs).
+  - On `origin/feature/integration`, two external commits authored by `chuhandanielzhang` were pushed directly to Member A's assigned branch:
+    1. `012bce8b2ad90e5d20c5b2a47a2bcee9457345d6` (`2026-12-12 22:54:01 -0500`): **`remove .gitignore`** (deletes all 153 lines of `.gitignore` protecting restricted course PDFs, `Lab1/`, `Lab3/`, `ur5InvKin/`, private `ai_records/*`, credentials/tokens, and `.m` files on a public repository).
+    2. `e19e3b244c3646b68ca8cdb544628eba5124677c` (`2026-12-12 23:04:08 -0500`): **`remove REQ-AI-02`** (deletes mandatory course requirement `REQ-AI-02` extracted from `FinalProject_RDKDC_2026F.pdf` Page 1).
+- **Action Taken (`AGENTS.md` Sec. 10)**: Halted remote push to `origin/feature/integration` (no automatic merge of `012bce8`/`e19e3b2`, no reset, no force-push). Preserved local `.gitignore` and `REQ-AI-02` intact and saved local checkpoint commit on `feature/integration`.
+- **Next Action**: Owner (Di Xiao) reviews `012bce8` & `e19e3b2` across all 5 remote branches with Member B and explicitly decides the safe reconciliation path (e.g., reverting the deletion of `.gitignore` and `REQ-AI-02` on `origin` before synchronizing `feature/integration` and opening the PR to `main`).

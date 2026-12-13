@@ -78,3 +78,10 @@ Qualification status per [LAB3_QUALIFICATION_AUDIT.md](LAB3_QUALIFICATION_AUDIT.
 
 - Recovered locally (Git-ignored `ur5InvKin/ur5InvKin/`): `ur5InvKin.m` (1-arg, UR5 hardcoded, Long Qian / Jakub Piwowarczyk 2023-12-05 — **`FAILED` for UR5e**, `PARTIALLY_QUALIFIED` for UR5), `DH.m` (`QUALIFIED`, requires `ROTX`/`ROTZ`), `test_ur5InvKin.m` (`PARTIALLY_QUALIFIED`, offline). Full audit in [IK_QUALIFICATION_AUDIT.md](IK_QUALIFICATION_AUDIT.md).
 - Still missing locally: 2-arg UR5e-capable `urInvKin(g06, "ur5"|"ur5e")` (per `REQ-SW-04`), `UR5_Inverse_Kinematics.pdf` (Keating `[1]`), and official Lab 3 handout.
+
+## Member B Local Delivery Update — 2026-12-13 (`VER-021`, `DEC-011` UR5 Target)
+
+- **Received locally (untracked, kept out of public Git)**: `member_b_ik/` (39 files; combined manifest SHA-256 `2fbb72042f33bd732295aded5df8a026229f9de8c3cd3c696958ca49cb8d5a83`; full inventory & review in [REVIEW_MEMBER_B_2026-12-13.md](REVIEW_MEMBER_B_2026-12-13.md)).
+- **Core modules (`+rdkdc_ik/`, **`CONDITIONALLY_ACCEPTED`**)**: `model.m` (UR5 nominal FK + `[v; ω]` Body Jacobian + DH origins — reusable by A/B/C), `inverse.m` (2-arg UR5 wrapper over bundled 2023 `ur5InvKin.m`), `select.m`, `plan.m`, `follow.m`, `state.m`, `tool0.m`, `pivot.m`, `checkConfig.m`, `pose.m`, `jointOrder.m`, plus `ur5FwdKin.m`, `setup_member_b.m`, `README.md`, `INTERFACE.md`, `METHOD.md`, offline tests (`run_member_b_tests.m`, `tests/*.m`), and isolated UR5 URDF TF replay (`tests/replay_tf.{py,sh}`).
+- **Bundled dependencies (`member_b_ik/deps/`)**: `ur5InvKin.m`, `DH.m`, `test_ur5InvKin.m` are byte-identical to Git-ignored `ur5InvKin/ur5InvKin/*`; `ROTX.m`/`ROTZ.m` are 4-line mathematically equivalent copies (3rd bytewise variant). **Do NOT commit `member_b_ik/` to public Git.**
+- **Still missing locally**: `UR5_Inverse_Kinematics.pdf` (Keating `[1]`), official Lab 3 handout, official Fall 2026 TA confirmation of 2023 `ur5InvKin.m` (`ISS-004`), sibling `member_b_handoff/lab` referenced by `check_team_integration.m`, physical Pen Gripper/workbench measurements, and student-authored `ur_project.m` + Position-Mode `io` adapter.

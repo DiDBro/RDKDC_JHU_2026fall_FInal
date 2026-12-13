@@ -1,5 +1,13 @@
 # Member A — State
 
+## Latest Member B Acceptance Review — 2026-12-13T09:58+08:00 (`MA-20261213T095200+0800-5d9a1e47`, `VER-021`)
+
+- **Member B Acceptance (`CONDITIONALLY_ACCEPTED`)**: Discovered and audited local untracked `member_b_ik/` (39 files, manifest SHA-256 `2fbb7204...`, preserved unchanged) in [REVIEW_MEMBER_B_2026-12-13.md](../../project_memory/REVIEW_MEMBER_B_2026-12-13.md). Independently reproduced on MATLAB R2025b Update 6 (`test_ur5InvKin` 1,000 samples `≤1.92e-14 rad`; Body Jacobian FD `4.08e-10`; 22/22 guards; 3 mock paths; `pivot` `5.99e-17 m`) and headless ROS 2 Jazzy UR5 URDF TF replay (793 states, FK mismatch `≤5.06e-11 m`).
+- **Integration Status**: `+rdkdc_ik/model.m` is directly drop-in compatible with Member C `+rdkdc_rr` (`cfg.model = @rdkdc_ik.model`), and both share the identical Position-Mode 4-callback `io` contract and `cfg.tool`. `TASK-008` & `TASK-012` upgraded `BLOCKED` → **`TEST_PENDING`** (not `VERIFIED`).
+- **Logged Defects (`ISS-014` / `RB-01`–`RB-07`)**: `RB-01` fixed shoulder `O_1` (`0.089159 m`) caps scalar `zMin ≤ 0.029159 m`; `RB-02` dense single-point `io.move` stop-start & $1.5\times$ spline peak speed; `RB-03` singular `ur5_interface.home` (`q3=0,q5=0`); `RB-04` synthetic `1e-5 m` tol; `RB-05` unmeasured Pen Gripper & unreproduced `check_team_integration`; `RB-06` missing branch PR/memory/AI provenance.
+- **Branch / Sync (`ISS-015` — Push Halted)**: `feature/integration` starting `b325b8a`; committed review/PM updates **locally** while preserving `.gitignore` and `REQ-AI-02`. Remote push to `origin/feature/integration` **HALTED** because remote diverged to `e19e3b2` (`012bce8 remove .gitignore`, `e19e3b2 remove REQ-AI-02` pushed directly by `chuhandanielzhang`; all 5 remote branches modified; zero PRs). Owner reconciliation required before pushing (`AGENTS.md` Sec. 10). Preserve untracked `member_b_ik/` and `member_c_handoff/` excluded from Git.
+- **Archive**: `ai_records/MA-20261213T095200+0800-5d9a1e47/` — **PARTIAL** pending student export of full chat including rendered final reply.
+
 ## Latest Engineering Execution — 2026-12-13T06:45+08:00 (`MA-20261213T064157+0800-8f3c2d91`)
 
 - **Confirmed Owner Decisions (`DEC-011`)**: **UR5** (NOT UR5e) for simulation & physical demo, **Pen Gripper**, **RR & IK**, **Position Mode** for both, **20% (`0.20`) speed scaling request** (`AMB-01` 3rd case still pending TA; NOT physical hardware safety authorization).

@@ -4,7 +4,7 @@
 - **Compare URL**: https://github.com/DiDBro/RDKDC_JHU_2026fall_FInal/compare/main...feature/integration
 - **Target Branch**: `main` (currently `64bc8ff` on `origin/main`)
 - **Source Branch**: `feature/integration` (verify exact pushed HEAD SHA in final session report / `git rev-parse origin/feature/integration`)
-- **Proposed PR Title**: `[Member A][TASK-007/009/010] Sync TASK-018 launch baseline, DEC-009–011 control decisions, VER-014–020 audits, and UR5 parameter qualification`
+- **Proposed PR Title**: `[Member A][TASK-007/008/009/010/012] Sync TASK-018 launch baseline, DEC-009–011 control decisions, VER-014–021 audits, UR5 parameter qualification & Member B review`
 
 ---
 
@@ -16,8 +16,8 @@
 - **Problem and resulting change**:
   - Brings `main` up to date from `64bc8ff` with the `TASK-018` parallel team launch package (`4551c9a`: team allocation, work packages, tool-agnostic prompts, Lab 3 consolidation, `INTERFACES.md` checklist, README, parallel schedule) so Members B, C, and D can pull reviewed prompts/work packages into their branches.
   - Records owner policy decisions `DEC-008` (historical UR5e report), `DEC-009` (owner-authorized future AI algorithm & MATLAB source assistance with truthful provenance), `DEC-010` (intentional public visibility with strict content filtering), and **`DEC-011` (confirmed UR5 robot model, Pen Gripper, RR & IK control, Position Mode, 20% speed scaling request, literature-based parameter qualification)**.
-  - Publishes strictly non-sensitive engineering audit and qualification reports (`REVIEW_MEMBER_C_2026-12-13.md`, `PROGRESS_2026-12-13.md`, `LAB3_QUALIFICATION_AUDIT.md`, `IK_QUALIFICATION_AUDIT.md`, `UR5_PARAMETER_QUALIFICATION.md`) and verification evidence `VER-013`–`VER-020`.
-  - Adds `ur5InvKin/` to `.gitignore`; keeps all restricted course materials, assignment source code, `Lab1/`, `Lab3/`, `ur5InvKin/`, untracked `member_c_handoff/`, private AI transcripts, and credentials out of Git.
+  - Publishes strictly non-sensitive engineering audit and qualification reports (`REVIEW_MEMBER_C_2026-12-13.md`, `REVIEW_MEMBER_B_2026-12-13.md`, `PROGRESS_2026-12-13.md`, `LAB3_QUALIFICATION_AUDIT.md`, `IK_QUALIFICATION_AUDIT.md`, `UR5_PARAMETER_QUALIFICATION.md`) and verification evidence `VER-013`–`VER-021`.
+  - Adds `ur5InvKin/` to `.gitignore`; keeps all restricted course materials, assignment source code, `Lab1/`, `Lab3/`, `ur5InvKin/`, untracked `member_b_ik/` and `member_c_handoff/`, private AI transcripts, and credentials out of Git.
 - **Human-authored work versus agent assistance**:
   - All owner decisions (`DEC-007`–`DEC-011`) are explicitly human-authorized by Di Xiao (Project Lead).
   - Project-management documentation, read-only audits, literature/driver qualification, and offline diagnostic reports were prepared with AI assistance (Antigravity / Gemini, Claude, OpenAI Codex; session provenance logged in `ai_records/SESSION_INDEX.md` and `members/member_a/sessions/`). Zero assignment MATLAB implementation code was generated or committed in this PR.
@@ -44,6 +44,7 @@
   - `VER-018`: Helper diffs & `frame_publisher.cpp` 1500 ms rebroadcast audit.
   - `VER-019`: `ur_control.launch.py`, freedrive mock-hw divergence, controller config mismatch, `rdkdc_rr` contract audit.
   - `VER-020`: UR5 ROS 2 Jazzy (`ur5_update_rate.yaml` 125 Hz, `default_kinematics.yaml`, `joint_limits.yaml`, `physical_parameters.yaml`, `ur_macro.xacro` `theta1+pi`, `ur.ros2_control.xacro`, `GPIOController`/`SetSpeedSliderFraction`, `ScaledJointTrajectoryController` vs. unscaled `joint_trajectory_controller`), literature parameter qualification, and Position-Mode reassessment.
+  - `VER-021`: Independent acceptance review of local untracked `member_b_ik/` (39 files, manifest SHA-256 `2fbb7204...`, unchanged) — **`CONDITIONALLY_ACCEPTED`**: MATLAB R2025b `run_member_b_tests()` (`test_ur5InvKin` `≤1.92e-14 rad`, Body Jacobian FD `4.08e-10`, 22/22 guard checks, 3 mock paths, `pivot` `5.99e-17 m`) & headless ROS 2 Jazzy UR5 URDF TF replay (793 states, FK mismatch `≤5.06e-11 m`); `TASK-008`/`012` → `TEST_PENDING`; `ISS-014` (`RB-01`–`07`) logged.
 - **Acceptance source and remaining limitations**: No Final Project technical task (`TASK-007`–`TASK-015`) is marked `VERIFIED`; RViz UR5 runs, Position-Mode stop behavior, physical Pen Gripper/workbench measurements, and hardware testing remain unverified.
 - **Not run / not applicable**: Zero ROS 2 controller launches, zero RViz motion runs, zero physical robot operations (`AGENTS.md` Sec. 8).
 

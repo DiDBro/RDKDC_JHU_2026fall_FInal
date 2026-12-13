@@ -53,3 +53,13 @@ Archived snapshot: `archive/HANDOFF_OWNER-20261212T103200+0800-02811af0.md`.
   - Speed scaling & Position Mode (`ISS-013`): `rdkdc` UR5 launches run **unscaled** `joint_trajectory_controller` (`enforce_command_limits: false`, ignores speed slider); `ur5_interface.speed_limit = 0.25 rad/s` rejects `20%` of `π` (`0.628 rad/s`); Jazzy JTC discards empty topic trajectories (`#902`); Position-Mode stop/cancel/timeout/completion semantics are **UNVERIFIED**.
 - **Team Coordination & Integration PR**: Notices posted in `TEAM_STATUS.md`, `TASKS.md`, `INTERFACES.md`, and `UR5_PARAMETER_QUALIFICATION.md` for Members B, C, and D without altering teammate files/branches. Integration PR draft prepared at [PR_FEATURE_INTEGRATION_TO_MAIN.md](PR_FEATURE_INTEGRATION_TO_MAIN.md) (`feature/integration` → `main`; do NOT merge without human approval).
 - **Archived Global Handoff Snapshot**: `archive/HANDOFF_MA-20261213T064157+0800-8f3c2d91.md`.
+
+---
+
+## 7. Lead Engineering Update — 2026-12-13T09:58+08:00 (`MA-20261213T095200+0800-5d9a1e47`, `VER-021`)
+
+- **Member B Acceptance (`CONDITIONALLY_ACCEPTED`)**: Reviewed local untracked `member_b_ik/` (39 files, manifest SHA-256 `2fbb7204...`, preserved unchanged) in [REVIEW_MEMBER_B_2026-12-13.md](REVIEW_MEMBER_B_2026-12-13.md). Independently reproduced `run_member_b_tests()` on MATLAB R2025b Update 6 (`test_ur5InvKin` `≤1.92e-14 rad`; Body Jacobian FD `4.08e-10`; 22/22 guard checks; 3 mock paths; synthetic `pivot` `5.99e-17 m`) and headless ROS 2 Jazzy UR5 URDF TF replay (793 states, FK mismatch `≤5.06e-11 m`).
+- **Integration Readiness**: `+rdkdc_ik/model.m` provides ONE verified UR5 nominal FK + `[v; ω]` Body Jacobian reusable by Member A, B, and C (`cfg.model = @rdkdc_ik.model`); Member B and Member C share the identical Position-Mode 4-callback `io` contract and `cfg.tool`. `TASK-008` and `TASK-012` moved `BLOCKED` → **`TEST_PENDING`** (not `VERIFIED`).
+- **Key Open Integration Caveats (`ISS-014` + `ISS-013`)**: `RB-01` fixed shoulder `O_1` (`0.089159 m`) coupled to scalar `zMin`; `RB-02` dense single-point `io.move` stop-start & $1.5\times$ spline peak velocity; `RB-03` singular `ur5_interface.home` (`q3=0,q5=0`); `RB-04` synthetic `1e-5 m` tolerances; `RB-05` unmeasured Pen Gripper & `ISS-004` TA confirmation; `RB-06` missing B provenance/PR; plus `ISS-013` unscaled JTC vs. 20% scaling and **UNVERIFIED** Position-Mode stop/timeout behavior.
+- **Integration PR**: Still zero open PRs on GitHub; updated [PR_FEATURE_INTEGRATION_TO_MAIN.md](PR_FEATURE_INTEGRATION_TO_MAIN.md) (`feature/integration` → `main`; human review/creation required).
+- **Archived Global Handoff Snapshot**: `archive/HANDOFF_MA-20261213T095200+0800-5d9a1e47.md`.
