@@ -172,3 +172,19 @@ See `INTERFACES.md` Section 6 and `DEC-008`.
   2. Build student-authored Position-Mode `ur_project.m` (`TASK-009d`, non-singular `"home"` per `RB-03`) and unified bounded `io` adapter (`read` w/ `rdkdc_ik.jointOrder` + timeout/freshness, `move`, `wait`, idempotent `stop`) + full-segment UR5+pen `segmentSafe` (`TASK-010d`), then hand off live `ur5_simulation.launch.py` RViz tests (both IK & RR w/ `@rdkdc_ik.model`) to Member D (`TASK-013`).
   3. Send narrowed TA message (`AMB-01`/`08`/`10` + 2023 `ur5InvKin.m` confirmation), confirm 20% speed-scaling basis, physically measure workbench/cube/Pen Gripper (`rdkdc_ik.pivot`), and inspect lab UR5 calibration/controller config before Gate H1.
 - **Archive**: `ai_records/MA-20261213T095200+0800-5d9a1e47/` — `PARTIAL` pending full chat export including rendered final reply.
+
+## Latest — 2026-12-13T22:52 (`MA-20261213T224411+0800-7a3e91c4`, `VER-022`)
+- **Completed Standalone UR5 Full-System Integration (`/home/ubuntu/DDBRO/RDKDC/RDKDC_JHU_2026fall_FInal-feature-kinematics`)**:
+  - Synced local `feature/integration` (`096ae86`, preserving `.gitignore` & `REQ-AI-02`), imported Member C UR5 RR (`origin/feature/rr-control` `1b67a7a`), implemented Member A root `ur_project.m` + `members/member_a/integration/+rdkdc_int/{setupPaths,defaultConfig,segmentSafe,buildPushPlan,computePoseError,createMockIo,createRosIo}.m` + `run_integration_tests.m` + `README.md` (AI-assisted under `DEC-009`, human owner Di Xiao).
+  - Fixed **`RB-01`** in standalone `members/member_b/ik/+rdkdc_ik/state.m` (+ `tests/checkFailures.m` & `test_push_sim.m`) and **`ISS-011`** in standalone `members/member_c/rr/+rdkdc_rr/follow.m` (+ `tests/run_tests.m`). Wired `test_push_sim.m` to discover in-repo `members/member_c/rr`.
+- **Independent Verification (`VER-022`, exit 0)**:
+  - MATLAB R2025b Update 6 `run_integration_tests()`: UR5 `@rdkdc_ik.model` vs. `@rdkdc_rr.kinematicsUR5` matched (`1.418e-15` FK / `2.784e-15` Jb over 200 samples); Member B `23/23` guards (including `RB-01` `zMin=0.05` pass); Member C UR5 + `ISS-011` `finalJoints` check passed; `segmentSafe` & `createMockIo` unit tests passed; offline `ur_project('IK')` (`d_R3 ≤ 6.50e-7 m`, `d_SO3 = 1.414e-6`), `ur_project('RR')` (`d_R3 ≤ 9.874e-4 m`, `d_SO3 ≤ 1.995e-6`), `zMin=0.04 m`, and bare `tool0` all passed.
+  - Post-`RB-01` headless ROS 2 Jazzy UR5 URDF TF replay (`replay_tf.sh --headless`, system Python 3.12, `ROS_DOMAIN_ID=88`, `robot_state_publisher` only): 793 states, FK mismatch `≤ 5.056e-11 m`.
+- **Status & Governance**:
+  - `TASK-009`/`010` and `MA-WP-003`/`004` upgraded → **`TEST_PENDING`** (NOT `VERIFIED`: live `ur5_simulation.launch.py` RViz, `createRosIo` stop/timeout, physical measurements, `INTERFACES.md` sign-off & Gate H1 remain open).
+  - **`ISS-015` (P0)**: Remote `origin/feature/kinematics` (`3640100`) pushed restricted course `deps/{ur5InvKin,DH,test_ur5InvKin}.m` to the public repo; remote push on `feature/integration` remains halted pending owner reconciliation of `.gitignore`, `REQ-AI-02`, and public course files.
+- **Immediate Next Actions for Di Xiao (Member A)**:
+  1. Launch `ur5_simulation.launch.py` (with Conda deactivated so ROS 2 uses Python 3.12) and run `ur_project('IK')` & `ur_project('RR')` inside `/home/ubuntu/DDBRO/RDKDC/RDKDC_JHU_2026fall_FInal-feature-kinematics` to verify live RViz Position-Mode tracking, smoothness (`RB-02`), and `createRosIo` stop/timeout behavior (`TASK-013`).
+  2. Reconcile `ISS-015` on `origin` (restore `.gitignore` & `REQ-AI-02`, remove restricted course `deps/` from public Git) and collect team sign-off on `INTERFACES.md`.
+  3. Measure physical Pen Gripper (`rdkdc_ik.pivot`), workbench `zMin`, cube, and lab `ur5_calibration.yaml` before Hardware Safety Gate H1 (`TASK-014`).
+- **Archive**: `ai_records/MA-20261213T224411+0800-7a3e91c4/` — `PARTIAL` pending full chat export including rendered final reply.

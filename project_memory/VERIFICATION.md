@@ -390,3 +390,34 @@
 - **Not Re-Executed**: `check_team_integration.m` requires missing sibling `../member_b_handoff/lab/urFwdKin.m` (local `Lab3/` is unmodified UR5e-only); delivered `results/team_check.txt` remains self-reported only.
 - **Static Review Defects Logged (`ISS-014` / `RB-01`–`RB-07`)**: `RB-01` fixed shoulder `O_1` (`z=0.089159 m`) coupled to scalar `zMin` caps usable `zMin ≤ 0.029159 m`; `RB-02` dense single-point `io.move` stop-start & $1.5\times$ spline peak velocity vs. `ur5_interface.move_joints`; `RB-03` `ur5_interface.home` (`q3=0,q5=0`) rejected as singular; `RB-04` synthetic `1e-5 m` tol < UR5 `±0.1 mm` repeatability; `RB-05` unmeasured Pen Gripper & `ISS-004` TA confirmation; `RB-06` missing branch PR/memory/AI provenance.
 - **Verdict**: **`CONDITIONALLY_ACCEPTED`**. `TASK-008` and `TASK-012` upgraded from `BLOCKED` → **`TEST_PENDING`** (not `VERIFIED` pending live `ur5_simulation.launch.py` RViz, physical measurements, `RB-01`–`RB-06`, and `INTERFACES.md` sign-off).
+
+---
+
+## VER-022 — Standalone UR5 Full-System Integration (`ur_project.m` + `+rdkdc_int` + `RB-01` & `ISS-011` Fixes): Independent Offline MATLAB R2025b Verification (`MA-20261213T224411+0800-7a3e91c4`)
+
+- **Time / Session**: 2026-12-13T22:44–22:55+08:00, `MA-20261213T224411+0800-7a3e91c4` (Antigravity / Gemini; Member A — Di Xiao, Project Lead). Base commit on `Final_project` `feature/integration`: `096ae86`.
+- **Target Integration Workspace (External Standalone Copy — Not Committed to Public Git)**: `/home/ubuntu/DDBRO/RDKDC/RDKDC_JHU_2026fall_FInal-feature-kinematics` (verified 96/96 files byte-identical to `origin/feature/kinematics` `3640100` prior to integration).
+- **Authorized Provenance (`DEC-009`)**: Owner (Di Xiao) explicitly authorized full integration inside the standalone workspace and updating Member A's `feature/integration` memory/archive in `Final_project`:
+  - Synced `feature/integration` (`096ae86`) docs, `.gitignore`, `REQ-AI-02`, `prompts/*`, `WORK_PACKAGE.md`, and reviews into the standalone workspace.
+  - Imported Member C UR5 RR (`origin/feature/rr-control` `1b67a7a`) into `members/member_c/rr/`.
+  - **AI-assisted MATLAB modifications & implementation (`DEC-009`, human owner Di Xiao)**:
+    - Created root `ur_project.m` (`REQ-SW-01`/`REQ-CTL-01`) and `members/member_a/integration/+rdkdc_int/{setupPaths,defaultConfig,segmentSafe,buildPushPlan,computePoseError,createMockIo,createRosIo}.m`, `run_integration_tests.m`, `README.md`.
+    - Fixed **`RB-01` (`ISS-014`)** in `members/member_b/ik/+rdkdc_ik/state.m` (decoupled fixed shoulder `O_1` from moving-link/tool table clearance `zMin`) + updated `tests/checkFailures.m` (`23` guard checks) and `members/member_b/push_test/test_push_sim.m` (in-repo `members/member_c/rr` discovery & moving-link segment `tableSafe`).
+    - Fixed **`ISS-011` (`RC-01`)** in `members/member_c/rr/+rdkdc_rr/follow.m` (assign `result.finalJoints = q` before `rdkdc_rr.step()`) + added exception-path assertion in `tests/run_tests.m`.
+- **Test 1 — Full Offline Integration Regression (`run_integration_tests()`, exit `0`)**:
+  - **Command**: `matlab -nodisplay -nosplash -sd /home/ubuntu/DDBRO/RDKDC/RDKDC_JHU_2026fall_FInal-feature-kinematics/members/member_a/integration -batch "restoredefaultpath; s = run_integration_tests();"`
+  - **Environment**: MATLAB `25.2.0.3312555 (R2025b) Update 6`; strictly offline (zero ROS/RViz/hardware). Artifact saved at `RDKDC_JHU_2026fall_FInal-feature-kinematics/results/integration_test_summary.json` and mirrored locally in `ai_records/MA-20261213T224411+0800-7a3e91c4/`.
+  - **Observed Outputs**:
+    1. **UR5 Model Consistency (`@rdkdc_ik.model` vs. `@rdkdc_rr.kinematicsUR5`, 200 random `q`)**: `maxFkFro = 1.418e-15`, `maxJbFro = 2.784e-15`.
+    2. **Member B Offline Suite (`run_member_b_tests()`)**: `test_ur5InvKin` (1,000 samples) `≤ 1.923e-14 rad`; Body Jacobian FD `4.083e-10`; **`23/23` guard checks passed** (including `RB-01` `zMin = 0.05 m` accepted & `zMin = 0.20 m` rejected); true moving-link/tip `minClearanceM` (`samples = 0.1750 m`, `cycle = 0.0927 m`, `alternate = 0.1100 m`).
+    3. **Member C UR5 Offline Suite (`run_tests()`)**: `jacobianMaxFroError = 7.357e-10`, `logMaxReconstructionError = 8.276e-16`, `toolStepError = 8.593e-12`, `mockWaypointCommands = 102`, `mockFinalPositionErrorM = 8.360e-6 m`, `mockFinalRotationErrorFro = 2.150e-5`, **`ISS-011` `finalJoints` exception check PASSED**; refreshed UR5 `test_results.json`.
+    4. **Member A `segmentSafe` & `createMockIo` Unit Tests**: passed (`zMin=0.05` safe, `speed > 0.25` rejected, `elbow > π` rejected, `q5` singular crossing rejected, high table `zMin=0.40` rejected, boot recovery from singular `ur5_interface.home` to non-singular `qHome` passed; idempotent idle `io.stop()`, active hold `io.stop()`, read timeout, wait timeout all passed).
+    5. **End-to-End Offline `ur_project` Runs (default `DEC-011` UR5, 20% = `0.05 rad/s`, `dt = 0.30 s`, `spacing = 0.003 m`, non-singular `qHome`, `mockDriftRad = 1e-6`)**:
+       - `ur_project('IK')` (Pen Gripper): `success = true`, `moves = 317`, `maxAvgSpeed = 0.1200 rad/s ≤ 0.25`; Start `(1)` `d_R3 = 6.500e-7 m`, `d_SO3 = 1.414e-6`; Target `(2)` `d_R3 = 6.060e-7 m`, `d_SO3 = 1.414e-6`.
+       - `ur_project('RR')` (Pen Gripper, `@rdkdc_ik.model`): `success = true`, `moves = 317`, `maxAvgSpeed = 0.1200 rad/s ≤ 0.25`; Start `(1)` `d_R3 = 9.870e-4 m`, `d_SO3 = 1.992e-6`; Target `(2)` `d_R3 = 9.874e-4 m`, `d_SO3 = 1.995e-6`.
+       - `ur_project('IK')` with operational `zMin = 0.04 m` (> former `RB-01` `0.0292 m` ceiling): `success = true`.
+       - `ur_project('IK')` with bare `tool0` (`usePen = false`, `gst1`): `success = true`.
+- **Test 2 — Post-`RB-01` Headless ROS 2 Jazzy UR5 URDF TF Replay (`tests/replay_tf.sh --headless`, exit `0`)**:
+  - **Command**: `PATH="/usr/bin:/bin:/usr/local/bin:$PATH" bash /home/ubuntu/DDBRO/RDKDC/RDKDC_JHU_2026fall_FInal-feature-kinematics/members/member_b/ik/tests/replay_tf.sh --headless` (system Python 3.12, isolated `ROS_DOMAIN_ID=88`, `LOCALHOST`, `robot_state_publisher` only — no driver/controller/motion).
+  - **Observed Outputs (793 states)**: `samples` (151) FK mismatch `2.9007e-11 m`; `cycle` (321) FK mismatch `5.0555e-11 m`; `alternate` (321) FK mismatch `4.5192e-11 m` (exact match to pre-fix Jazzy UR5 URDF check).
+- **Limitations (Cannot Mark `TASK-009`/`010`/`011`/`012` `VERIFIED`)**: Offline mock feedback & kinematic URDF TF only. Live `ur5_simulation.launch.py` RViz execution (`TASK-013`), live Position-Mode `createRosIo` stop/timeout/completion verification (`ISS-013`), physical Pen Gripper/workbench/cube measurements, lab `ur5_calibration.yaml` check, `INTERFACES.md` team sign-off, and Hardware Safety Gate H1 (`TASK-014`) remain open.

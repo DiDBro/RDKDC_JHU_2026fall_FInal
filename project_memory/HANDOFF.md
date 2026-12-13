@@ -63,3 +63,14 @@ Archived snapshot: `archive/HANDOFF_OWNER-20261212T103200+0800-02811af0.md`.
 - **Key Open Integration Caveats (`ISS-014` + `ISS-013`)**: `RB-01` fixed shoulder `O_1` (`0.089159 m`) coupled to scalar `zMin`; `RB-02` dense single-point `io.move` stop-start & $1.5\times$ spline peak velocity; `RB-03` singular `ur5_interface.home` (`q3=0,q5=0`); `RB-04` synthetic `1e-5 m` tolerances; `RB-05` unmeasured Pen Gripper & `ISS-004` TA confirmation; `RB-06` missing B provenance/PR; plus `ISS-013` unscaled JTC vs. 20% scaling and **UNVERIFIED** Position-Mode stop/timeout behavior.
 - **Integration PR**: Still zero open PRs on GitHub; updated [PR_FEATURE_INTEGRATION_TO_MAIN.md](PR_FEATURE_INTEGRATION_TO_MAIN.md) (`feature/integration` → `main`; human review/creation required).
 - **Archived Global Handoff Snapshot**: `archive/HANDOFF_MA-20261213T095200+0800-5d9a1e47.md`.
+
+---
+
+## 8. Lead Engineering Update — 2026-12-13T22:52+08:00 (`MA-20261213T224411+0800-7a3e91c4`, `VER-022`)
+
+- **Full Standalone UR5 Integration Built & Offline-Verified (`/home/ubuntu/DDBRO/RDKDC/RDKDC_JHU_2026fall_FInal-feature-kinematics`)**:
+  - Synced local `feature/integration` (`096ae86`, retaining `.gitignore` & `REQ-AI-02`), imported Member C UR5 RR (`origin/feature/rr-control` `1b67a7a`), implemented Member A `ur_project.m` + `members/member_a/integration/+rdkdc_int/{setupPaths,defaultConfig,segmentSafe,buildPushPlan,computePoseError,createMockIo,createRosIo}.m` + `run_integration_tests.m` (AI-assisted under `DEC-009`, human owner Di Xiao), fixed `RB-01` in `+rdkdc_ik/state.m` and `ISS-011` in `+rdkdc_rr/follow.m`, and updated `test_push_sim.m` to find in-repo RR.
+  - Independently passed `run_integration_tests()` on MATLAB R2025b Update 6 (`VER-022`, exit 0): UR5 B-vs-C model consistency (`1.418e-15` FK / `2.784e-15` Jb), Member B `23/23` guard checks (`RB-01` verified), Member C UR5 + `ISS-011` verified, `segmentSafe` + `createMockIo` verified, end-to-end offline `ur_project('IK')` (`d_R3 ≤ 6.50e-7 m`) & `ur_project('RR')` (`d_R3 ≤ 9.874e-4 m`) + `zMin=0.04 m` + bare `tool0` all passed.
+  - **`TASK-009` & `TASK-010` upgraded `IN_PROGRESS` → `TEST_PENDING`** (not `VERIFIED` — live `ur5_simulation.launch.py` RViz, `createRosIo` stop/timeout, physical measurements, and Gate H1 remain required).
+- **Critical Governance Warning (`ISS-015` — P0)**: `origin/feature/kinematics` (`3640100`) pushed restricted course `ur5InvKin.m`/`DH.m`/`test_ur5InvKin.m` to the public repo; remote push on `feature/integration` remains halted pending owner reconciliation of `.gitignore`, `REQ-AI-02`, and public course files.
+- **Archived Global Handoff Snapshot**: `archive/HANDOFF_MA-20261213T224411+0800-7a3e91c4.md`.
