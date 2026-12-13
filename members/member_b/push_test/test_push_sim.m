@@ -10,6 +10,7 @@ function R = test_push_sim(mode, opt)
 % (1) is the sample/taught start, (end) = (1) + travel*d,
 % (2) = (end) + (cube width + gap)*d, d = push direction.
 % Prints d_SO3 and d_R3 at (1) and (2), saves push_result_<mode>.mat
+% RViz: add Marker /pen_gripper_marker and MarkerArray /push_scene
 %
 % Before running: ros2 launch rdkdc ur5_simulation.launch.py
 
@@ -39,6 +40,7 @@ o.gap      = 0.01;                 % clearance before touching the far side (m)
 o.lift     = 0.18;                 % lift above push height, > cube height (m)
 o.spacing  = 0.005;                % waypoint spacing (m)
 o.zMin     = 0.0;                  % table height in base_link (m)
+o.showScene = true;                % table, board and cube in RViz (/push_scene)
 if nargin >= 2
     f = fieldnames(opt);
     for k = 1:numel(f), o.(f{k}) = opt.(f{k}); end
@@ -98,6 +100,10 @@ f1 = tf_frame('base_link', 'push_1', g1);
 fe = tf_frame('base_link', 'push_end', gEnd);
 f2 = tf_frame('base_link', 'push_2', g2);
 if o.usePen, show_pen_gripper(o.phi); end
+yaw = atan2(d(2), d(1));
+c0 = g1(1:3, 4) + (o.cubeW / 2) * d;          % cube center, left face at (1)
+c0(3) = o.zMin + 0.005 + o.cubeW / 2;          % sits on the white board
+if o.showScene, push_scene(c0, yaw, o.cubeW, o.zMin); end
 input('Check push_1, push_end, push_2 in RViz. Enter to move, Ctrl+C to stop: ', 's');
 
 % ---------------- controller settings ----------------
@@ -138,11 +144,13 @@ if R.segA.success
     R.segB = runPath(wB);
     R.err2 = poseError(io.read(), X, g2);
     report('(2)', R.segB, R.err2);
+    if o.showScene, push_scene(c0 + o.travel * d, yaw, o.cubeW, o.zMin); end
 end
 % C: push back, lift
 if isfield(R, 'segB') && R.segB.success
     R.segC = runPath(cat(3, segment(g2, gBack, o.spacing), segment(gBack, shift(gBack, up), o.spacing)));
     fprintf('push back: %s\n', R.segC.status);
+    if o.showScene && R.segC.success, push_scene(c0, yaw, o.cubeW, o.zMin); end
 end
 
 % ---------------- home ----------------
