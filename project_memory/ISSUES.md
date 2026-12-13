@@ -29,21 +29,19 @@
 
 ---
 
-## ISS-004 — Missing Lab 3, Analytical FK, `urInvKin.m`, Jacobians, Resolved-Rate Control & Keating `[1]`
+## ISS-004 — Missing Official `urInvKin.m`, FK-vs-IK Test Function, Lab 3 Handout & Keating `[1]`
 
-- **Severity**: High (Hard blocker for RR & IK implementation)
-- **Status**: OPEN (Exact gaps verified in S006)
-- **Logged**: 2026-12-11 (S001); updated in S002, S006
-- **Details**: Authorized read-only inspection of `/home/ubuntu/DDBRO/RDKDC/` and `/home/ubuntu/rdkdc_ws/` (`VER-009`, `project_memory/RESOURCE_INVENTORY.md`) confirmed that Lab 1, Lab 2, `ur5_interface.m`, `tf_frame.m`, and `rdkdc` ROS 2 launch stacks **ARE available**, while `course_codes/` is empty and the following critical resources are **NOT present** under `/home/ubuntu/DDBRO/RDKDC/` or `/home/ubuntu/rdkdc_ws/`:
-  - `Lab3_Work` / Lab 3 handout (UR5e link dimensions, referenced PDF Page 4)
-  - Instructor-provided `urInvKin.m` / `ur5InvKin.m` (referenced Pages 3–5)
-  - Instructor-provided FK-vs-IK Test Function (referenced Page 4)
-  - Analytical Forward Kinematics (`ur5FwdKin.m` / `urFwdKin.m`)
-  - Spatial & Body Jacobians (`ur5BodyJacobian.m` / `urSpatialJacobian.m`)
-  - Prior Resolved-Rate Control implementation (`ur5RRcontrol.m`, referenced Page 1)
-  - Ryan Keating (2014) UR5 Inverse Kinematics paper `[1]` (referenced Pages 4, 6)
-  - *Note*: Do NOT assume these files do not exist elsewhere (check Canvas/Gradescope, teammates, `~/Downloads`, or JHU lab workstations).
-- **Next Action**: Student to locate/retrieve these files (keeping unauthorized instructor files Git-ignored) and confirm their paths for Phase 2 (`TASK-008`).
+- **Severity**: High (Hard blocker for IK control `TASK-012` & FK-vs-IK test `TASK-008`)
+- **Status**: PARTIALLY RESOLVED — Resource Presence Only (2026-12-12, `OWNER-20261212T103200+0800-02811af0`)
+- **Logged**: 2026-12-11 (S001); updated in S002, S006, 2026-12-12 (`VER-013`)
+- **Details**:
+  - **Recovered Locally (Git-Ignored under `Lab3/rdkdclab3/Lab3_Code/`, audited in `OWNER-20261212T095305+0800-2b791994`)**: `urFwdKin.m`, `urBodyJacobian.m`, `urRRcontrol.m`, `getXi.m`, `manipulability.m`, `FINV.m`, `SKEW3.m`, `tf_frame.m`, `ur5_interface.m`, and historical `lab3.m`/`lab3_output.txt`/plots. *(Historical log provenance is unlinked to current source revision; must be independently validated by Members B & C. Separate Spatial Jacobian file is not automatically mandatory if Body Jacobian is approved consistently.)*
+  - **STILL MISSING (Not found under `/home/ubuntu/DDBRO/RDKDC/` or `/home/ubuntu/rdkdc_ws/`)**:
+    - Instructor-provided **`urInvKin.m`** / **`ur5InvKin.m`** (Pages 3–5) — **hard blocker** for `TASK-012`; do NOT substitute unofficial IK without instructor approval.
+    - Instructor-provided **FK-vs-IK Test Function** (Page 4) — required for `TASK-008`.
+    - Official **Lab 3 handout PDF** (Page 4, referenced for UR5e link dimensions & Fig. 2).
+    - **Ryan Keating (2014) UR5 Inverse Kinematics paper `[1]`** (Pages 4, 6).
+- **Next Action**: Members A (Di Xiao) & B (Chuhan Zhang) to obtain official `urInvKin.m`, FK-vs-IK Test Function, Lab 3 handout, and Keating `[1]` from Canvas/instructor/TAs immediately on Dec. 12 (keeping restricted/instructor files Git-ignored).
 
 ---
 
@@ -91,17 +89,19 @@
 
 ---
 
-## ISS-009 — Verified Technical Caveats: Naming (`ur5_interface`), Twist Ordering (`[omega; v]`), `tf_frame.m` Divergence & Conda Python
+## ISS-009 — Verified Integration Hazards: UR5e Hardcoding, Unused `type`, Twist Ordering, Duplicate Helpers / Path Shadowing, Units & Conda Python
 
-- **Severity**: Medium (Important integration hazards to avoid in Phase 2–4)
-- **Status**: OPEN (Awareness / verification required during implementation)
-- **Logged**: 2026-12-11 (S006)
-- **Details**: Four concrete technical details observed during `VER-008` / `VER-009`:
-  1. **Class Name**: PDF Page 3 refers to `ur_interface`, whereas the actual installed MATLAB class in `/home/ubuntu/rdkdc_ws/src/rdkdc/ur5e_interface/` is **`ur5_interface`** (`ur5_interface.m`).
-  2. **Twist Ordering**: Lab 1–2 `SKEW6.m` and `EXPCF.m` pack twists as $\xi = [\omega; v]$ (`omega = xi(1:3); v = xi(4:6)`), whereas Murray–Li–Sastry typically uses $[v; \omega]$. Student must enforce one consistent convention across FK, Adjoint, and Jacobians.
-  3. **`tf_frame.m` Divergence**: `Lab2_Work/Lab2_Code/tf_frame.m` differs from `/home/ubuntu/rdkdc_ws/src/rdkdc/ur5e_interface/tf_frame.m` (Lab 2 added direct-TF mode to avoid 1.5 s bridge frame dropping). Choose intentionally if visualizing frames in RViz.
-  4. **Conda Python 3.13 vs. ROS 2 Jazzy Python 3.12**: Default `python3` in `PATH` is `/home/ubuntu/miniconda3/bin/python3` (`3.13.11`), while ROS 2 Jazzy targets `/usr/bin/python3` (`3.12.3`). Deactivate Conda (or pass `-DPython3_EXECUTABLE=/usr/bin/python3` to `colcon`) if ROS 2 Python issues occur.
-- **Next Action**: Account for all four caveats during `TASK-008`–`TASK-013`.
+- **Severity**: High (Direct correctness & integration risks across Members A, B, C, D)
+- **Status**: OPEN (Consolidated with Lab 3 audit findings on 2026-12-12, `VER-013`)
+- **Logged**: 2026-12-11 (S006); expanded 2026-12-12 (`OWNER-20261212T103200+0800-02811af0`)
+- **Details**: Six verified technical hazards documented across `VER-008`, `VER-009`, `VER-010`, and `VER-013`:
+  1. **UR5e-Specific Hardcoded Geometry & Unused `type` Argument**: `Lab3/rdkdclab3/Lab3_Code/{urFwdKin.m,urBodyJacobian.m}` accept `type` (`"ur5"` or `"ur5e"`) but **do not use `type` in executable statements** — both hardcode UR5e link lengths `L = [0.1625 0.425 0.3922 0.1333 0.0997 0.0996]` m even if callers pass `"ur5"` (commented UR5 values are inactive).
+  2. **Inconsistent Twist Ordering (`[v; w]` vs. `[w; v]`)**: `Lab3` `urBodyJacobian.m` and `getXi.m` use **`[v; w]`** (Murray–Li–Sastry convention), whereas `Lab1/` and `Lab2_Work/` `SKEW6.m` and `EXPCF.m` use **`[w; v]`** (`omega = xi(1:3); v = xi(4:6)`).
+  3. **Unit Mismatch in `Lab3` `urRRcontrol.m`**: Returns `finalerr` in **cm** while storing history position error in **m**; historical `lab3_output.txt` also exhibits warning line-number drift relative to current source files.
+  4. **Duplicate MATLAB Function Names & Path-Shadowing Hazard**: Multiple copies of `ur5_interface.m`, `tf_frame.m` (`Lab3`/`rdkdc_ws` vs. `Lab2_Work` direct-TF variant), `SKEW3.m` & `FINV.m` (`Lab3`/`Lab1` vs. `Lab2_Work` bytewise differences), and `EULERXYZ.m` (`Lab1` vs. `Lab2_Work` reversed angle ordering) exist across local folders and will shadow one another if combined on the MATLAB path.
+  5. **Class Naming**: PDF Page 3 refers to `ur_interface`, whereas the actual installed MATLAB class is **`ur5_interface`** (`ur5_interface.m`).
+  6. **Conda Python 3.13 vs. ROS 2 Jazzy Python 3.12**: Default `python3` in `PATH` is `/home/ubuntu/miniconda3/bin/python3` (`3.13.11`), while ROS 2 Jazzy targets `/usr/bin/python3` (`3.12.3`). Deactivate Conda (or pass `-DPython3_EXECUTABLE=/usr/bin/python3` to `colcon`) if ROS 2 Python issues occur.
+- **Next Action**: Resolve items 1–5 explicitly in the Human Approval Checklist of `project_memory/INTERFACES.md` before parallel coding; observe item 6 during RViz runs (`TASK-013`).
 
 ---
 
@@ -134,3 +134,74 @@
 ### ISS-010 publication update — 2026-12-11T15:02:12.236321+08:00
 
 Infrastructure publication is resolved: `a473ff728255470f91f501ca76fcc6582db46311` verified on main and all four feature branches (`VER-012`). Remaining ISSUE status stays OPEN solely for owner onboarding/lead/branch assignments and human interface approvals. No additional push approval is required for this authorized bootstrap; future shared work follows PR review policy.
+
+### ISS-010 team allocation update — 2026-12-12T10:32:00+08:00 (`OWNER-20261212T103200+0800-02811af0`)
+
+- Owner (Di Xiao) formally designated Member A (Di Xiao) as Project Lead (`feature/integration`) and approved proposed assignments for Member B (Chuhan Zhang, `feature/kinematics`), Member C (Zixuan Chen, `feature/rr-control`), and Member D (Ruihan Zhang, `feature/verification`) (`DEC-007`).
+- Status remains **OPEN** solely for: (1) individual acknowledgements by Members B, C, and D, (2) recording official `TEAM#`, and (3) human team sign-off of the 8-item checklist in `project_memory/INTERFACES.md`.
+- Note: Server-side branch protection remains unverified and unconfigured; PR review is enforced by repository protocol.
+
+## ISS-011 — C finalJoints may not preserve latest feedback on step/model exception
+
+- Status: OPEN. Priority P2; owner Member C; integration reviewers A/D. Report date 2026-12-13.
+- Static evidence: member_c_handoff/+rdkdc_rr/follow.m lines 25–27 reads q, invokes step, then stores finalJoints. If step/model throws, catch/abort returns without that assignment. INTERFACE.md line 52 promises last-read feedback.
+- Impact: stale/NaN diagnostic feedback on this exception path; no claim of incorrect motion command. Existing tests do not check this field under model exceptions.
+- Next: C resolves behavior/contract and supplies targeted evidence on its branch; A/D review. No automatic repair or new reproduction test performed in this review. Reference RC-01 in REVIEW_MEMBER_C_2026-12-13.md and VER-014.
+
+## ISS-012 — Remote repository appears PUBLIC; push halted — 2026-12-13 (MA-20261213T040450+0800-b3c91d7a)
+
+- Status: OPEN, P0 (privacy/distribution). Owner: Di Xiao (repo settings; the agent cannot and did not change access controls).
+- Evidence: unauthenticated `GET api.github.com/repos/DiDBro/RDKDC_JHU_2026fall_FInal/pulls?state=all` returned HTTP 200 with `[]` (a private repo returns 404 anonymously). This contradicts the earlier "private visibility verified" note; only the unauthenticated response was observed, not the settings page. Visibility should be confirmed by the owner.
+- Action: push of local faff2c8 (3 commits ahead of 70b1756) NOT performed. Remote refs checked via ls-remote: B/C/D branches and main all still 64bc8ff; no PRs exist.
+- Exposure review (owner): already-published commits (up to 70b1756) contain management Markdown only; owner decides whether to make the repo private. Unpushed diff contains Markdown only, no .m/PDF/ai_records/member_c_handoff, no credential-pattern hits except doc text about a "revoked token" redaction rule.
+- Next: owner sets repo private (or explicitly authorizes publishing management docs publicly), then `git push origin feature/integration` (fast-forward).
+
+## ISS-011 addendum — C acceptance checklist (issue text for Member C)
+
+Issue: `follow.m:25–27` assigns `result.finalJoints` only after step success; on read-OK/step-throws, field is stale/NaN vs. INTERFACE.md:52 ("last-read feedback").
+Checklist (C provides evidence on rr-control branch; A/D review): [ ] fix or revised contract for finalJoints; [ ] targeted test asserting the field on model/step exception; [ ] results bound to commit hash + MATLAB version; [ ] twist [v; omega], m/rad/s confirmed against approved INTERFACES rows; [ ] robot model (UR5e) consistency vs. B's official FK/IK evidence; [ ] error/status/failure codes mapped to D's log schema; [ ] I/O, feedback freshness, timeout, stop and safety-callback contract agreed with A (limits human-approved); [ ] gst1/gst2 + multi-pose RViz run recorded by D; [ ] own memory updated, PR opened, provenance recorded.
+
+### ISS-012 — CLOSED 2026-12-13T04:10+08:00
+- Resolution: visibility was an intentional owner decision (DEC-010); policy updated in AGENTS.md, README.md, COLLABORATION_PROTOCOL.md. Not a blocker; reopen only for an actual content-security finding.
+
+### ISS-004 / ISS-009 update — 2026-12-13 (VER-015, MA-20261213T042032+0800-c41f6a2e)
+- ISS-004 remains OPEN/BLOCKED: official urInvKin/ur5InvKin, FK-vs-IK Test Function, Lab 3 handout, Keating [1] not found in authorized local paths.
+- ISS-009: `type` ignored now numerically confirmed (FK "ur5" ≡ "ur5e"). urRRcontrol: −1 return conflates singularity/non-convergence; σ_min threshold mixes m and rad columns. Member C model equals Lab 3 model, so it gives no independent model check (RG-02 unchanged).
+
+### ISS-009 update — 2026-12-13 (VER-016, MA-20261213T043040+0800-9f1a3c52)
+- MATLAB default path is clean (1 empty user folder); ROS Toolbox 25.2 & Robotics System Toolbox 25.2 verified. Duplicate helper SHA-256 matrix recorded in VER-016 (`tf_frame.m` in `rdkdc_ws`==`Lab3_Code`!=`Lab2_Work`; `FINV`/`SKEW3` in `Lab1`==`Lab3_Code`!=`Lab1_Work`/`Lab2_Work`). Never `addpath(genpath(...))`.
+- `ur_mid_control` safety asymmetry: position mode (`move_joints`, targeted by C's `rdkdc_rr`) has no deadman switch, no acceleration cap, no cancel service, and `enforce_command_limits: false` in `ur_controllers.yaml`. Velocity mode has a 1 s deadman and `MAX_ACCEL=0.5`.
+- Hardware calibration delta: `ur5e_interface.launch.py` loads `ur5e_calibration.yaml` (~0.3–0.7 mm vs nominal `default_kinematics.yaml` used in sim & Lab 3 FK).
+
+### ISS-004 / ISS-009 update — 2026-12-13 (VER-017, MA-20261213T044035+0800-a7e3b912)
+- `ISS-004` partially resolved, remains **OPEN/BLOCKED**: `ur5InvKin.m` (2023 UR5-only), `DH.m`, and `test_ur5InvKin.m` recovered locally (Git-ignored `ur5InvKin/`); **still missing**: UR5e-capable `urInvKin(g06, "ur5e")` (or TA authorization to update the 6 DH parameters) and `UR5_Inverse_Kinematics.pdf` (not found in `/home/ubuntu/DDBRO/RDKDC/`).
+- `ISS-009`: `base_link`→`tool0` frame convention between Lab 3 `urFwdKin.m` and `ur5InvKin.m`/`DH.m` is verified identical (`1.39e-15`). New IK hazards logged: `ur5InvKin.m` hardcodes UR5 (6.12 cm error on UR5e `gst1`/`gst2`), calls `theta=real(theta)` silently on unreachable poses (1.09 m bogus solutions), and produces NaNs on `theta5=0`.
+
+### ISS-004 / ISS-009 update — 2026-12-13T04:50+08:00 (`VER-018`, `MA-20261213T044726+0800-e52d8b41`)
+- **`ISS-004` (Legacy UR5 IK Blocker)**: `ur5InvKin/ur5InvKin/ur5InvKin.m` is a **legacy UR5-only implementation** (`FAILED` for UR5e; do not modify without TA clarification). Keating PDF (`UR5_Inverse_Kinematics.pdf`) is available to the owner, not yet located in `/home/ubuntu/DDBRO/RDKDC/`. Concise 3-part TA request prepared in `members/member_a/HANDOFF.md`.
+- **`ISS-009` (Clarifications)**: (1) DH-to-POE alignment (`1.39e-15`) holds **with `theta1 + pi` adjustment**, not unadjusted. (2) `ROTX`/`ROTZ`/`SKEW3` in `Final_project/Lab1` vs `Lab1_Work` are mathematically identical; `FINV` differs only in input validation; `rdkdc_ws/tf_frame.m` == `Lab3_Code/tf_frame.m` != `Lab2_Work/tf_frame.m`. (3) `frame_publisher` rebroadcasts `/tf` every 1500 ms (Member D wait timing).
+
+### ISS-009 update — 2026-12-13T06:20+08:00 (`VER-019`, `MA-20261213T061520+0800-4c9b7e10`)
+- **Sim vs. Hardware Freedrive Divergence**: `ur_control.launch.py` disables `urscript_interface`, `dashboard_client_node`, `robot_state_helper_node`, and `controller_stopper_node` when `use_mock_hardware:=true`. `ur.enable_freedrive()` is a no-op in RViz simulation; `ur_project.m` needs distinct simulation pose input vs. hardware freedrive teaching (`REQ-SW-03`).
+- **`ur5e_interface.launch.py` Controller Arg Mismatch**: Passes `controller_config_file` instead of Jazzy `ur_control.launch.py`'s `controllers_file`; effective config falls back to default `ur_controllers.yaml` (`enforce_command_limits: false`, tighter JTC `trajectory: 0.2 / goal: 0.1 rad` vs. `rdkdc`'s `0.5 / 0.3 rad` freedrive-relaxed tolerances). Do NOT edit controller configs without authorization; verify on lab machine prior to hardware runs (`TASK-014`).
+- **`frame_publisher.cpp` Update Latency & Re-Stamping**: Updating an existing `tf_frame` name waits up to 1500 ms to rebroadcast and re-stamps cached poses with `now()`. Never treat `tf_frame` timestamps as proof of fresh robot feedback (`TASK-013`).
+
+### `ISS-004` / `ISS-006` / `ISS-009` / `ISS-011` update — 2026-12-13T06:45+08:00 (`DEC-011`, `VER-020`, `MA-20261213T064157+0800-8f3c2d91`)
+- **`ISS-004` (UR5 IK Blocker Narrowed)**: With **UR5** confirmed (`DEC-011`), recovered 2023 `ur5InvKin.m` exact-matches ROS 2 `ur_description/config/ur5/default_kinematics.yaml` (`VER-017`/`VER-020`), lifting the UR5e DH-mismatch blocker. Remains **OPEN** solely to confirm with instructor/TA that recovered `ur5InvKin.m` is the authorized Fall 2026 UR5 IK resource and to place `UR5_Inverse_Kinematics.pdf` in local `references/` if needed.
+- **`ISS-006` (Ambiguities Narrowed)**: Owner decisions (`DEC-011`) resolve `AMB-06` (**UR5**) and `AMB-04` tool choice (**Pen Gripper**, physical measurement still required). Remains **OPEN** for `AMB-01` (3rd algorithm case on Page 6), `AMB-08` (`TEAM#`/demo slot), `AMB-10` (AI PDF bundling), and `AMB-07`/`AMB-09` physical measurements.
+- **`ISS-009` (UR5 Model Mismatch Reversed)**: Unmodified Lab 3 `urFwdKin.m`, `urBodyJacobian.m`, and Member C `+rdkdc_rr/kinematicsUR5e.m` hardcode **UR5e** lengths and therefore **FAIL / are INCOMPATIBLE** for the confirmed **UR5** target (`6.12 cm` error on `gst1`/`gst2`); all FK/Jacobian/RR modules must adopt UR5 `default_kinematics.yaml` lengths `[0.089159, 0.425, 0.39225, 0.10915, 0.09465, 0.0823]` m (not PDF Fig. 5a rounded values).
+- **`ISS-011` (Member C Acceptance Checklist Update)**: Update UR5e checklist item to confirmed **UR5** model (`kinematicsUR5` matching `ur5InvKin.m` & `default_kinematics.yaml`), Pen Gripper `cfg.tool`, Position Mode, and realistic UR5 tolerances (mock `1e-5 m` is 10× tighter than UR5 `±0.1 mm` repeatability).
+
+---
+
+## ISS-013 — Speed Scaling (20%) vs. Unscaled `joint_trajectory_controller`, Unverified Position-Mode Stop/Timeouts & Missing UR5 Lab Measurements
+
+- **Severity**: High (Direct control/safety integration blocker for `TASK-009`, `TASK-010`, `TASK-013`, `TASK-014`)
+- **Status**: OPEN (Logged 2026-12-13T06:45+08:00, `MA-20261213T064157+0800-8f3c2d91`, `DEC-011`, `VER-020`)
+- **Owner**: Member A (Di Xiao) with Members B/C/D verification support
+- **Details**:
+  1. **Unscaled Position Controller vs. 20% Speed Scaling Request**: `rdkdc` `ur5_simulation.launch.py`, `ur5_interface.launch.py`, and `ur_mid_control.cpp` activate/target the **unscaled** `joint_trajectory_controller` (`joint_trajectory_controller/joint_trajectory`), which ignores `speed_scaling/speed_scaling_factor` (unlike `scaled_joint_trajectory_controller`). Setting the UR5 teach pendant / `set_speed_slider` to `0.20` while `joint_trajectory_controller` is active risks wall-clock vs. scaled-motion tracking faults (`trajectory: 0.2 rad`, `goal: 0.1 rad`).
+  2. **20% Scaling vs. `ur5_interface.speed_limit` (`0.25 rad/s`)**: 20% of UR5 rated `π rad/s` = `0.6283 rad/s`, which exceeds and is rejected by `ur5_interface.move_joints()` (`0.25 rad/s` hard ceiling); 20% of `0.25 rad/s` = `0.05 rad/s`. Owner/lab must confirm the exact speed-scaling basis without overriding stricter course/lab limits.
+  3. **Position-Mode Stop, Cancel, Feedback & Completion Behavior `UNVERIFIED`**: ROS 2 Jazzy `joint_trajectory_controller` discards empty topic trajectories (PR `#902`); `ur_mid_control` has no cancel service, no deadman switch, no accel cap, and BestEffort QoS in Position Mode; `ur5_interface.get_current_joints()` blocks indefinitely without timeout and `move_joints()` is fire-and-forget.
+  4. **Missing Physical UR5 & Tool Measurements**: `rdkdc/config/` has **no `ur5_calibration.yaml`** (check lab UR5 workstation before hardware tests); Pen Gripper $g_{\text{tool0},\text{pen\_tip}}$ (`122.28 mm` `SHOULD MEASURE`), workbench $z_{\text{table}}$, whiteboard thickness, and foam cube height are all unmeasured.
+- **Next Action**: Clarify 20% speed-scaling basis; design and RViz-verify bounded `io.read/wait/stop` (`TASK-010`/`TASK-013`); measure lab UR5 workspace, Pen Gripper, and lab controller/calibration config prior to Hardware Safety Gate H1 (`TASK-014`). Do NOT edit controller configs without authorization.

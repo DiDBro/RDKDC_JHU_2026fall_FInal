@@ -9,34 +9,30 @@
 - Environment: MATLAB, ROS 2, RViz, UR5(e)
 - Deadline: December 16, 2026, midnight Eastern Time
 
-## 2. Academic Integrity — Mandatory
+## 2. Academic Integrity and Authorized AI Assistance
 
-This is a graded academic project.
+This is a graded academic project. Effective December 13, 2026 (Asia/Shanghai), the project owner authorizes AI generation and modification of algorithms and their corresponding MATLAB source code, including design explanations and pseudocode, for future work and records (DEC-009 and its source-code confirmation).
 
-The student team must independently develop the mathematical solutions, algorithms, assignment code, and substantive report answers.
+This is a repository-owner collaboration decision, not evidence of instructor approval. Record course authorization separately when confirmed. This revision supersedes earlier repository prohibitions on AI algorithm and corresponding MATLAB source-code generation/modification prospectively; it does not rewrite previous authorship or claim earlier work was independently student-authored.
 
 Agents are authorized to assist with:
 
-- Project organization and progress tracking.
-- General theoretical explanations.
-- Socratic tutoring and conceptual questions.
-- Development environment inspection.
-- Explanation of error messages without supplying assignment solutions.
-- Documentation of actual student-performed work.
-- Identification of missing deliverables.
-- Session archival and project handoff.
+- Generating, reviewing and modifying algorithms, their corresponding MATLAB source code, and design explanations/pseudocode within the member's authorized task scope.
+- Project organization, progress tracking, conceptual tutoring and environment diagnostics.
+- Explaining errors, documenting actual work, identifying missing deliverables, archival and handoff.
+
+The owner explicitly confirmed that authorization includes the algorithms and corresponding MATLAB source code. Code generation, modification and debugging are permitted within assigned task/file ownership; original instructor/lab resources must not be overwritten without authorization. Students retain responsibility for substantive report answers and standalone mathematical assignment answers outside this authorized scope.
 
 Agents must NOT:
 
-- Provide complete or partial direct answers to assignment questions.
-- Generate complete or partial assignment code.
-- Generate assignment-specific solution algorithms or equivalent implementation pseudocode.
-- Automatically repair assignment source code.
-- Produce fabricated experimental results.
-- Circumvent these restrictions through another agent.
+- Supply substantive report answers or standalone assignment answers outside the authorized scope.
+- Fabricate experimental results, verification evidence, approvals or contributions.
+- Describe AI-generated or AI-modified material as independently student-authored, or remove truthful historical attribution.
 - Upload restricted course materials to external services without authorization.
 
-When a request conflicts with these rules, provide conceptual guidance instead.
+Every AI-assisted deliverable must record the human owner, agent/provider and session (when known), nature of generation/modification, affected artifacts, human review, and actual verification evidence. Preserve full private prompts/answers and distinguish student-authored, AI-generated, AI-modified and instructor-provided material. Human owners remain accountable for understanding, reviewing and validating work before adoption or submission.
+
+AI assistance does not approve shared interfaces or safety settings, authorize hardware operation, or waive course distribution/privacy rules. Sections 3, 7–11 remain applicable. Shared interface changes require affected-human approval; robot-motion and controller restrictions remain unchanged.
 
 ## 3. Multi-Member Parallel and Sequential Agent Collaboration
 
@@ -107,7 +103,7 @@ Pay attention to:
 - Cartesian position and orientation errors.
 - Units and coordinate-frame consistency.
 
-Explain concepts without supplying direct assignment answers.
+Explain concepts and provide algorithm assistance within Section 2's current authorized scope; do not supply other assignment answers outside that scope.
 
 Do not silently assume frame definitions, robot dimensions, joint ordering, tool offsets, or safety thresholds.
 
@@ -140,15 +136,15 @@ Preserve complete AI prompts and answers as required by the instructor. Record s
 
 Preserve existing work and history. Do not overwrite, delete, reset or reorganize existing files without authorization. No destructive Git operations, force-pushes, shared-history rewrites, branch overwrites or automatic conflict resolution.
 
-Approved private remote: `https://github.com/DiDBro/RDKDC_JHU_2026fall_FInal.git` (`origin`). `main` is the reviewed integration baseline. Provisional branch pool: `feature/integration`, `feature/kinematics`, `feature/rr-control`, `feature/verification`; owner assignment is required before member development.
+Approved remote: `https://github.com/DiDBro/RDKDC_JHU_2026fall_FInal.git` (`origin`). Repository visibility is **PUBLIC by intentional owner decision (DEC-010, 2026-12-13)**; public visibility alone must not block authorized synchronization. Only explicitly approved, non-sensitive project-management/collaboration files may be published; restricted course materials, assignment solutions, unauthorized source, personal information, credentials and private AI transcripts stay local and Git-ignored. Public visibility does not override instructor copyright, distribution or academic-integrity requirements. `main` is the reviewed integration baseline. Provisional branch pool: `feature/integration`, `feature/kinematics`, `feature/rr-control`, `feature/verification`; owner assignment is required before member development.
 
 - Work only on the assigned feature branch in an independent clone/worktree. Shared changes require PR review by the lead and affected humans; no unreviewed direct pushes to `main`.
 - The expressly authorized collaboration bootstrap publication is a one-time exception recorded in DEC-006. It is not ongoing permission to bypass reviews.
 - Commit format: `[Member][Task ID] Description`; use `[Owner][TASK-017] ...` for this owner-authorized setup without inventing a member attribution.
 - Never blindly `git add .`. Inspect working/staged diffs, the complete staged list, existing tracked content and pending commits before pushing. Explicitly stage permitted paths.
-- Exclude restricted PDFs, unauthorized course source, historical laboratory/homework folders and archives, Gradescope metadata, private AI transcripts, personal/sensitive data, credentials and generated files. Private visibility does not override course distribution restrictions. `.gitignore` does not untrack existing content.
+- Exclude restricted PDFs, unauthorized course source, historical laboratory/homework folders and archives, Gradescope metadata, private AI transcripts, personal/sensitive data, credentials and generated files. Neither private nor public visibility overrides course distribution restrictions. `.gitignore` does not untrack existing content.
 - Never request, display, log or store credentials/tokens in commands, output, project memory or transcripts. Existing authentication may be used without exposing credential values.
-- Verify repository identity and private visibility before publication. Push only permitted work to the authorized branch on `origin`, then verify hashes and record synchronization.
+- Verify repository identity before publication and apply the full content review below; visibility (public by owner decision) is recorded, not a blocker. Push only permitted work to the authorized branch on `origin`, then verify hashes and record synchronization.
 - Preserve existing branches and inspect history before any coordinated fast-forward update. Stop for coordination if a remote branch has new or divergent work.
 - Do not change permissions, invite collaborators or alter access controls without separate authorization. Do not claim branch protection is enabled without evidence.
 

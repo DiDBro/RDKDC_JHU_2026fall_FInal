@@ -31,7 +31,7 @@ Use globally unique member task IDs such as `MB-ONBOARD-001`, linked to a global
 
 ## Shared interfaces and cross-module work
 
-`INTERFACES.md` remains unfilled until humans decide and approve its contents. Before a cross-module change, identify affected owners, document the proposed contract revision, coordinate dependent work, and obtain lead/affected-human approval through a PR. Do not silently change units, frame conventions, function signatures, dependencies, or safety assumptions. Agents may document student decisions but may not produce assignment solutions or implementation algorithms.
+`INTERFACES.md` remains unfilled until humans decide and approve its contents. Before a cross-module change, identify affected owners, document the proposed contract revision, coordinate dependent work, and obtain lead/affected-human approval through a PR. Do not silently change units, frame conventions, function signatures, dependencies, or safety assumptions. Agents may generate/modify algorithms, corresponding MATLAB source code and design pseudocode under AGENTS.md Section 2 / DEC-009 within assigned task/file scope. Human approval is still required before adopting shared contracts. Record AI provenance and actual verification; owner authorization is distinct from instructor permission.
 
 Members place progress, issue/decision proposals, and test evidence in their own memory or permitted member session notes. They do not overwrite global state or another member's memory. The lead consolidates approved facts into global state, team status, contribution matrix, and session index. Shared files and interfaces require review even when the lead authors the change; arrange an affected-member or owner review.
 
@@ -41,14 +41,14 @@ Members place progress, issue/decision proposals, and test evidence in their own
 - Fetch and inspect before synchronizing. Use fast-forward-only updates from your own upstream on a clean working tree. Bring reviewed `origin/main` changes into your branch through a coordinated merge; inspect conflicts and stop for human coordination instead of automatically selecting either side.
 - Inspect working and staged diffs, the entire staged file list, and existing tracked content. Explicitly stage permitted paths. `.gitignore` is preventive only; it does not remove tracked sensitive content.
 - Commit format: `[Member][Task ID] Description`. Example: `[Member B][MB-ONBOARD-001] Record workspace handoff`. Owner maintenance uses `[Owner][TASK-017] ...` without attributing work to an unassigned member.
-- Push only the explicitly assigned branch to the approved private `origin`; never force-push, rewrite shared history, delete/reset others' work, or overwrite existing remote branches.
+- Push only the explicitly assigned branch to the approved `origin` (public by owner decision DEC-010; publish only reviewed non-sensitive management/collaboration files); never force-push, rewrite shared history, delete/reset others' work, or overwrite existing remote branches.
 - Open a PR to `main` with scope, provenance, interface impact, actual verification, remaining risks, and updated member handoff. Use the PR template. The lead and affected owners review before integration. No unreviewed direct pushes, automatic merges, or automatic conflict resolution.
 - The current owner-authorized infrastructure bootstrap is the sole documented direct-to-main exception (DEC-006). It does not authorize future bypasses.
 - No server-side branch protection has been verified or configured. Workflow documents do not establish GitHub enforcement. Permission changes, invitations and access controls require separate owner authorization.
 
 ## Resource and verification rules
 
-Keep instructor PDFs, unauthorized course source, historical lab/homework folders and bundles, Gradescope metadata, private transcripts, credentials, and generated files out of Git. Use local ignored folders for restricted resources. Never upload them to external services. Private repository visibility does not override distribution restrictions. If tracked content is questionable, preserve history and request an owner decision; do not silently delete or rewrite it.
+Keep instructor PDFs, unauthorized course source, historical lab/homework folders and bundles, Gradescope metadata, private transcripts, credentials, and generated files out of Git. Use local ignored folders for restricted resources. Never upload them to external services. Repository visibility (private or public) does not override distribution restrictions. If tracked content is questionable, preserve history and request an owner decision; do not silently delete or rewrite it.
 
 Record each check's task, exact tested commit, environment, commands/actions, input provenance, observed output, acceptance source, and limitations. `VERIFIED` requires supporting evidence. Distinguish static inspection, simulation, and physical observation. No fabricated results; RViz alone never proves physical collision safety. All physical operation is student-only under approved lab procedures. Agents do not launch hardware controllers, publish motion, or modify safety settings.
 

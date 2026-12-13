@@ -1,21 +1,12 @@
 # Member C — Handoff
 
-Prepared: 2026-12-11T14:53:38.927394+08:00 · Owner bootstrap: `OWNER-20261211T145338+0800-9b0cff9c`
+Prepared: 2026-12-12T10:32:00+08:00 · Session: `OWNER-20261212T103200+0800-02811af0`
 
-- Active member session: None; use `MC-YYYYMMDDTHHMMSS+0800-<unique-suffix>` when assigned (actual timezone offset required).
-- Member identity / role / assigned branch: TBD; do not infer from the branch pool.
-- Current work: Onboarding only. No member technical contribution or tests claimed.
-- Completed: Persistent-memory templates. Remaining: approved assignment, isolated workspace and initial task.
-- Dependencies / issues: Owner approval (`ISS-010`); consult global blockers before technical work.
-- Changed files: This member's state, tasks and handoff; bootstrap worklog entry appended.
-- Evidence / Git: S008 baseline `e4366fd`; global `VER-012` and latest global handoff record bootstrap verification/sync. No member checkpoint yet.
-
-## Next agent
-
-1. Ensure the prior writer has stopped. Read `AGENTS.md`, global state/handoff, assignments/status/interfaces, and this member's four memory files.
-2. Confirm owner-assigned identity, role, branch and file scope. Without these, limit activity to read-only recovery and clarification.
-3. Inspect status, history and upstream in an independent clone/worktree. Preserve edits and existing branches.
-4. Start only the approved task. Record actual evidence, changed files and checkpoint; maintain only your scope and propose shared changes for review.
-5. Save full private transcript locally; publish permitted metadata at `members/member_c/sessions/<session-id>.md`. Archive handoff at `archive/member_c/HANDOFF_<session-id>.md` and stop before switching agents.
-
-No assignment code/solutions, automatic source repairs, fabricated results, robot motion or hardware controller launches by agents.
+- **Assigned Member**: **Zixuan Chen (ZC)** — Differential Kinematics and Resolved-Rate Control (`feature/rr-control`, owner-approved proposal pending Member C acknowledgement).
+- **Work Package**: [`members/member_c/WORK_PACKAGE.md`](WORK_PACKAGE.md) · **Agent Prompt**: [`prompts/MEMBER_C_AGENT.md`](../../prompts/MEMBER_C_AGENT.md)
+- **Active Member Session**: None yet; generate `MC-YYYYMMDDTHHMMSS+0800-<8-hex>` on first Member C session.
+- **Immediate Actions (Can Start Today, Dec. 12)**:
+  1. Clone repository (or create isolated worktree) and switch to `feature/rr-control`; paste [`prompts/MEMBER_C_AGENT.md`](../../prompts/MEMBER_C_AGENT.md) into your chosen AI agent.
+  2. Acknowledge your assignment (`MC-ONBOARD-001`).
+  3. Start `MC-WP-001` & `MC-WP-002`: audit local `Lab3/rdkdclab3/Lab3_Code/{urBodyJacobian.m,getXi.m,manipulability.m,urRRcontrol.m}` (note `[v; w]` vs. Lab 1–2 `[w; v]`, unused `type`, and `finalerr` cm vs. m!), perform offline finite-difference Jacobian checks (no robot commands), and help freeze `INTERFACES.md`.
+- **Boundaries**: Update ONLY `members/member_c/*` and RR-control files on `feature/rr-control`; never overwrite global `STATE.md`/`TASKS.md`/`HANDOFF.md`; never commit `Lab1/`, `Lab3/`, PDFs, or private AI transcripts; no agent-generated assignment code or robot motion.

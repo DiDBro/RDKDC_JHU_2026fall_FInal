@@ -1,25 +1,38 @@
 # Contribution Matrix
 
-Updated: 2026-12-11T14:53:38.927394+08:00 · Session: `OWNER-20261211T145338+0800-9b0cff9c`
+Updated: 2026-12-12T10:32:00+08:00 · Session: `OWNER-20261212T103200+0800-02811af0` · Requirement Ref: `REQ-SUB-03` (PDF report must clearly state team members and workload distribution)
 
-Human names, technical responsibilities, and workload shares are unassigned. Earlier role proposals do not establish authorship. Record evidence and human confirmation; do not derive contribution percentages from commit counts.
+Owner-approved proposed assignments are recorded below (`DEC-007`, pending individual acknowledgement by Members B, C, and D). Record actual student-authored work only from verified commits, PRs, test logs, and human confirmation; **never derive contribution percentages from commit counts or credit agent infrastructure as student technical implementation.**
 
-| Member | Approved task / scope | Planned work | Actual human-authored work | Agent assistance (provider/session) | Commit / PR | Verification evidence | Human confirmation / workload share |
+| Member | Primary Tasks & Approved Scope | Planned Student Deliverables | Actual Human-Authored Technical Work | Agent Assistance (Provider / Session) | Commit / PR | Verification Evidence | Human Confirmation / Workload Share |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Member A (name TBD) | TBD | TBD | Not recorded | Not recorded | — | — | Pending |
-| Member B (name TBD) | TBD | TBD | Not recorded | Not recorded | — | — | Pending |
-| Member C (name TBD) | TBD | TBD | Not recorded | Not recorded | — | — | Pending |
-| Member D (name TBD) | TBD | TBD | Not recorded | Not recorded | — | — | Pending |
+| **Member A — Di Xiao (DX)** *(Project Lead)* | `TASK-007`, `TASK-009`, `TASK-010`, `TASK-014`, `TASK-018` (`feature/integration`) | TA ambiguity resolution, `INTERFACES.md` coordination, `ur_project.m`, freedrive teach-`(1)`/compute-`(2)`, safety checks, PR reviews, supervised demo & ZIP check | Not yet implemented (owner setup & governance authorizations `DEC-001`–`DEC-007` only) | Owner maintenance: `S001–S008` (Antigravity/Gemini), `OWNER-20261211T145338+0800-9b0cff9c` & `OWNER-20261212T095305+0800-2b791994` (Codex), `OWNER-20261212T103200+0800-02811af0` (Antigravity/Gemini) | Infrastructure only (`c98c178`..`64bc8ff`, `TASK-018`) | `VER-001`–`VER-013` (infrastructure/audits only) | Owner-approved; workload share `TBD` |
+| **Member B — Chuhan Zhang (CZ)** | `TASK-008`, `TASK-012` (`feature/kinematics`) | Aligned FK (`base_link`→`tool0`), optional `tool0`↔`pen_tip` transform, official FK-vs-IK test validation, `urInvKin.m` integration & IK "best" selector + report rationale | Not yet recorded | None attributed yet | — | — | Pending Member B acknowledgement; share `TBD` |
+| **Member C — Zixuan Chen (ZC)** | `TASK-011` (`feature/rr-control`) | Numerically verified Body/Spatial Jacobian, twist/unit alignment, RR push-and-place controller & singularity handling + report write-up | Not yet recorded | None attributed yet | — | — | Pending Member C acknowledgement; share `TBD` |
+| **Member D — Ruihan Zhang (RZ)** | `TASK-006`, `TASK-013`, `TASK-015` (`feature/verification`) | Multi-pose RViz simulation tests (`gst1`, `gst2`, workbench poses), observed $d_{SO(3)}$ & $d_{\mathbb{R}^3}$ logs in `results/`, final PDF report, team redacted AI transcript PDF | Not yet recorded | None attributed yet | — | — | Pending Member D acknowledgement; share `TBD` |
 
-## Infrastructure provenance
+*(Supporting cross-member contributions are detailed in each member's `WORK_PACKAGE.md`. Optional extra credit `TASK-016` is deferred until all mandatory deliverables are verified.)*
 
-- S001–S008: historical agent-assisted project setup; retain original attribution and verification records. Do not assign those contributions to an unconfirmed member slot.
-- `OWNER-20261211T145338+0800-9b0cff9c`: OpenAI Codex completed collaboration documentation and governance corrections under project-owner instructions. This is infrastructure assistance, not student technical work.
+## Infrastructure Provenance
 
-## Transcript collection (lead consolidates; private records remain local)
+- `S001`–`S008`: Historical agent-assisted Phase 0/1 setup and initial multi-member proposal (Antigravity/Gemini); retained in Git history and `ai_records/SESSION_INDEX.md`.
+- `OWNER-20261211T145338+0800-9b0cff9c`: OpenAI Codex completed provisional collaboration bootstrap (`TASK-017`, `VER-012`); infrastructure assistance, not student technical work.
+- `OWNER-20261212T095305+0800-2b791994`: OpenAI Codex performed read-only audit of local `Lab3/rdkdclab3/`; local archive only.
+- `OWNER-20261212T103200+0800-02811af0`: Antigravity (Gemini) consolidated Lab 3 findings, recorded owner-approved team allocation (`DEC-007`), created work packages/prompts, updated `INTERFACES.md`, `README.md`, and Dec. 12–16 parallel schedule (`TASK-018`); infrastructure assistance, not student technical work.
 
-| Member / history | Archive state | Required next action |
+## Transcript Collection Status (`REQ-AI-02`, Lead & Member D Coordinate; Private Records Stay Local)
+
+| Member / History | Archive State | Required Next Action |
 | --- | --- | --- |
-| Legacy S001–S008 | See `ai_records/SESSION_INDEX.md`; completeness pending | Verify client exports and required redaction before submission |
-| Current owner session | Partial until full client export verified | Save/export this chat locally |
-| Member A / B / C / D | No member sessions attributed yet | Use member session IDs and publish only non-sensitive session metadata |
+| Legacy `S001`–`S008` | `PARTIAL` (`S004` redacted for revoked GitHub PAT) | Export complete client conversations & redact Turn 4 revoked token before PDF submission (`ISS-005`) |
+| `OWNER-*` maintenance sessions | `PARTIAL` (local folders under `ai_records/OWNER-*/`) | Verify complete client exports for all 3 `OWNER-*` sessions |
+| **Member A (Di Xiao)** | No `MA-*` technical sessions yet | Use `MA-YYYYMMDDTHHMMSS+0800-<8-hex>`, save under local `ai_records/`, publish metadata in `members/member_a/sessions/` |
+| **Member B (Chuhan Zhang)** | No `MB-*` sessions yet | Use `MB-YYYYMMDDTHHMMSS+0800-<8-hex>`, save under local `ai_records/`, publish metadata in `members/member_b/sessions/` |
+| **Member C (Zixuan Chen)** | No `MC-*` sessions yet | Use `MC-YYYYMMDDTHHMMSS+0800-<8-hex>`, save under local `ai_records/`, publish metadata in `members/member_c/sessions/` |
+| **Member D (Ruihan Zhang)** | No `MD-*` sessions yet | Use `MD-YYYYMMDDTHHMMSS+0800-<8-hex>`, save under local `ai_records/`, coordinate final team PDF compilation (`TASK-006`) |
+
+## Audit & Redistribution Update — 2026-12-13 (`MA-20261213T044726+0800-e52d8b41`)
+
+- **Member A (Di Xiao)**: Agent-assisted read-only audits & offline diagnostics `VER-014`–`VER-018` (`MA-20261213T034108`..`MA-20261213T044726`, Codex / Claude / Gemini). Audit/qualification evidence only — not counted as student-authored assignment implementation. Proposed takeover of `TASK-008a–e` FK sub-requirements pending Member B coordination.
+- **Member B (Chuhan Zhang)**: Retains UR5e IK, IK control/selector, final FK-vs-IK verification, and `TASK-012` (original `TASK-008` ownership history preserved).
+- **Member C (Zixuan Chen)**: Local untracked `member_c_handoff/` offline-verified (`VER-014`, AI-assisted provenance confirmed per `DEC-009`; `ISS-011` and PR pending).

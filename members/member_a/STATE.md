@@ -1,17 +1,48 @@
 # Member A — State
 
-- Updated: 2026-12-11T14:53:38.927394+08:00
-- Identity / role / branch: **TBD — owner approval required**.
-- Memory scope after assignment: `members/member_a/`.
-- Current task: `MA-ONBOARD-001` (`BLOCKED` pending owner assignment).
-- Completed student work: None attributed to this slot.
-- Completed infrastructure: Memory templates prepared by agents; not student technical credit.
-- Remaining work: Confirm identity, lead/branch/scope, isolated workspace and approved initial task.
-- Dependencies: `TEAM_ASSIGNMENTS.md`; human-approved `INTERFACES.md` where applicable.
-- Modified files: This slot's four memory documents updated during owner bootstrap; no assignment source changes.
-- Verification: Global `VER-012` for infrastructure only; no member technical test evidence.
-- Known issues: `ISS-010` onboarding; project blockers `ISS-004`, `ISS-006`, `ISS-009` remain open.
-- Git checkpoint: Inherited S008 baseline `e4366fd`; current bootstrap receipt recorded in global handoff/verification. No member-authored checkpoint yet.
-- Last member session: None. Bootstrap session `OWNER-20261211T145338+0800-9b0cff9c` is owner maintenance, not Member A work.
+## Latest Engineering Execution — 2026-12-13T06:45+08:00 (`MA-20261213T064157+0800-8f3c2d91`)
 
-S008 detailed role/task proposals remain in Git history; they are superseded as assignments until owner approval.
+- **Confirmed Owner Decisions (`DEC-011`)**: **UR5** (NOT UR5e) for simulation & physical demo, **Pen Gripper**, **RR & IK**, **Position Mode** for both, **20% (`0.20`) speed scaling request** (`AMB-01` 3rd case still pending TA; NOT physical hardware safety authorization).
+- **Deliverables**: Created [UR5_PARAMETER_QUALIFICATION.md](../../project_memory/UR5_PARAMETER_QUALIFICATION.md) & [PR_FEATURE_INTEGRATION_TO_MAIN.md](../../project_memory/PR_FEATURE_INTEGRATION_TO_MAIN.md); logged `DEC-011`, `VER-020`, `ISS-013`; updated global `TASKS`/`ISSUES`/`INTERFACES`/`STATE`/`TEAM_STATUS`/`HANDOFF`/`WORKLOG` and `ai_records/SESSION_INDEX.md`; posted coordination notices for Members B, C, and D without touching teammate files/branches.
+- **UR5 Reassessment**: Recovered `ur5InvKin.m` exact-matches UR5 `default_kinematics.yaml` (`PARTIALLY_QUALIFIED`, lifting UR5e mismatch blocker); unmodified Lab 3 `urFwdKin`/`urBodyJacobian` and Member C `kinematicsUR5e` **fail/are incompatible** for UR5; UR5 CB3 rate is `125 Hz`; `rdkdc/config/` has **no `ur5_calibration.yaml`**; `rdkdc` runs **unscaled** `joint_trajectory_controller` (`enforce_command_limits: false`, Jazzy discards empty topic trajectories `#902`); Position-Mode stop/cancel/timeout/completion semantics remain **UNVERIFIED**.
+- **Branch / Sync**: `feature/integration` starting `a23c7ee` (synced to `origin/feature/integration`); pushing this session's permitted management docs to `origin/feature/integration` and preparing PR `feature/integration` → `main` (`origin/main` & B/C/D branches remain `64bc8ff`, zero open PRs). Preserve untracked `member_c_handoff/`.
+- **Archive**: `ai_records/MA-20261213T064157+0800-8f3c2d91/` — **PARTIAL** pending student export of full chat including rendered final reply.
+
+## Latest report handoff — 2026-12-13 (MA-20261213T035407+0800-5e51ac83)
+
+- Completed requested C review and team progress reports: project_memory/REVIEW_MEMBER_C_2026-12-13.md and PROGRESS_2026-12-13.md. MA-REVIEW-C-001 is VERIFIED for the review deliverable; TASK-011 is TEST_PENDING for technical acceptance.
+- Reused actual R2025b regression evidence; rechecked original 14-file source hashes unchanged. No repeat MATLAB tests, source edits, ROS/controller operations or C package staging.
+- RC-01/ISS-011: stale finalJoints on a model/step exception; source/line and impact documented. Interface/model/runtime/RViz gates remain open. AI algorithm/source assistance is authorized under DEC-009; no source-scope question remains pending.
+- B/D have no newly received deliverable evidence; do not interpret stale memory as proof of inactivity. C must update its own memory and version/PR.
+- Changed scope: two reports, lead global task/team/state/issues/verification records, four Member A memory files, session metadata and archived handoff. No other member memory or assignment code changed.
+- Git: report starts at 4eb936e on feature/integration, already two local commits ahead of cached origin/feature/integration. Authentication was unavailable in preceding attempt; no repeated troubleshooting. Final checkpoint remains local until authorized remote synchronization. Preserve untracked member_c_handoff.
+- Next: give C RC-01 and version/evidence requirements; collect B resource/model status and D test/report plan; A coordinates approved interfaces and I/O/safety preparation. No merge or physical operation authorized by these reports.
+- Archive PARTIAL: private test/review evidence retained locally; save/export full conversation including final response. Historical sections below are superseded where noted.
+
+
+## Latest continuation — 2026-12-13 (MA-20261213T034519+0800-8c1512f6)
+
+- Active task: `MA-POLICY-001`, implement owner-authorized future AI algorithm generation/modification (DEC-009). Owner explicitly confirmed inclusion of algorithms and corresponding MATLAB source code; scope clarification is resolved.
+- AGENTS Section 2 and active provider/member/review prompts now permit algorithm, corresponding MATLAB source-code and design-pseudocode assistance with truthful attribution and human review. Owner authorization is not instructor approval. Prior records and safety/privacy/interface restrictions are preserved.
+- Member C review: local `member_c_handoff/` remains untracked/unmodified; remote rr-control still 64bc8ff. All existing offline tests passed on R2025b Update 6; all result JSON fields except environment matched the delivered R2024b evidence. Original 14-file hash manifest unchanged.
+- User confirmed C algorithms/source had AI generation/modification. Preserve that provenance. Do not declare TASK-011 complete: interface/model alignment, safe runtime callbacks and RViz evidence remain pending; algorithm/source AI assistance is now owner-authorized, without changing historical attribution or approving this package.
+- Static review observation for C to assess: `follow.m:25–27` updates finalJoints after step returns; if model/step throws, the recorded last feedback may remain stale/NaN. No fix supplied or source changed.
+- Evidence: `ai_records/MA-20261213T034108+0800-20958433/` contains source hashes, isolated test copy, rerun log and review notes. No robot/ROS/controller operation occurred.
+- Publication: current-session credential lookup could not authenticate the repository visibility check; no push attempted. Preserve local commit and manually run `git push origin feature/integration` after local login and remote inspection.
+- Branch/checkpoint: feature/integration, starting 70b1756428e785ba07fb6e0d4894cceb4c625b10. Only policy and management records are eligible for this checkpoint; preserve and do not stage member_c_handoff.
+- Next: review/merge shared policy through PR; finish C acceptance against truthful provenance and outstanding technical evidence. Do not repeat the passed offline suite absent new changes.
+- Archival PARTIAL: available public chat export is local; student must save/export complete chat including final answer. No historical entry is rewritten.
+
+- Updated: 2026-12-12T11:04:59+08:00 · Session: `MA-20261212T110459+0800-ebecba78`.
+- Identity: **Di Xiao (DX), Project Lead and System Integration**, explicitly owner-confirmed. Active branch: `feature/integration`.
+- Phase 2: **ACTIVE — coordination and independent preparation**; integrated implementation and physical testing are not ready.
+- Completed management work: safe branch transition; onboarding brief, TA question list, dependency gates, integration acceptance checklist and interactive interface review. See [HANDOFF.md](HANDOFF.md).
+- Human input (`DEC-008`): owner reports TA-confirmed **UR5e**; separate simulation/hardware applicability not explicitly stated. Owner approves **[v; omega] and m/rad/s as candidates for team review only**. End-effector choice unanswered. Shared agreement remains DRAFT.
+- Student implementation: no new assignment code, mathematical solution or experiment produced here.
+- Active: `MA-WP-001` official resources/TA answers; `MA-WP-002` interface review; `MA-WP-003` integration requirements prepared, student architecture still pending.
+- Blockers: `ISS-004` official IK/test; `ISS-006` tool/frame/safety ambiguities; `ISS-009` convention/path hazards; `ISS-010` B/C/D acknowledgements/sign-off; `ISS-005` complete transcript exports.
+- Git: starting `4551c9acea757148a748bda7f62ea4e564ef8c82`. Live remotes initially all at `64bc8ff`, contrary to reported completed synchronization; no divergence. This session published and verified approved `4551c9a` on **origin/feature/integration only**. main and B/C/D refs preserved. Final session commit/hash verification is recorded in the ignored session receipt and final response.
+- Repository identity/private visibility verified through authenticated GitHub API; branch protection unverified.
+- Changed scope: Member A four memory files, shared INTERFACES/DECISIONS proposal records, member session metadata and archived handoff. Other member memory untouched.
+- Evidence: Git/management checks only; existing VER-008–VER-013 reused. Historical Lab 3 output is not current-project test evidence.
+- Archive: `ai_records/MA-20261212T110459+0800-ebecba78/`, **PARTIAL**. Student must export the complete conversation including final reply/tool records and verify redaction.

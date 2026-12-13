@@ -1,21 +1,12 @@
 # Member B — Handoff
 
-Prepared: 2026-12-11T14:53:38.927394+08:00 · Owner bootstrap: `OWNER-20261211T145338+0800-9b0cff9c`
+Prepared: 2026-12-12T10:32:00+08:00 · Session: `OWNER-20261212T103200+0800-02811af0`
 
-- Active member session: None; use `MB-YYYYMMDDTHHMMSS+0800-<unique-suffix>` when assigned (actual timezone offset required).
-- Member identity / role / assigned branch: TBD; do not infer from the branch pool.
-- Current work: Onboarding only. No member technical contribution or tests claimed.
-- Completed: Persistent-memory templates. Remaining: approved assignment, isolated workspace and initial task.
-- Dependencies / issues: Owner approval (`ISS-010`); consult global blockers before technical work.
-- Changed files: This member's state, tasks and handoff; bootstrap worklog entry appended.
-- Evidence / Git: S008 baseline `e4366fd`; global `VER-012` and latest global handoff record bootstrap verification/sync. No member checkpoint yet.
-
-## Next agent
-
-1. Ensure the prior writer has stopped. Read `AGENTS.md`, global state/handoff, assignments/status/interfaces, and this member's four memory files.
-2. Confirm owner-assigned identity, role, branch and file scope. Without these, limit activity to read-only recovery and clarification.
-3. Inspect status, history and upstream in an independent clone/worktree. Preserve edits and existing branches.
-4. Start only the approved task. Record actual evidence, changed files and checkpoint; maintain only your scope and propose shared changes for review.
-5. Save full private transcript locally; publish permitted metadata at `members/member_b/sessions/<session-id>.md`. Archive handoff at `archive/member_b/HANDOFF_<session-id>.md` and stop before switching agents.
-
-No assignment code/solutions, automatic source repairs, fabricated results, robot motion or hardware controller launches by agents.
+- **Assigned Member**: **Chuhan Zhang (CZ)** — Kinematics and Inverse Kinematics (`feature/kinematics`, owner-approved proposal pending Member B acknowledgement).
+- **Work Package**: [`members/member_b/WORK_PACKAGE.md`](WORK_PACKAGE.md) · **Agent Prompt**: [`prompts/MEMBER_B_AGENT.md`](../../prompts/MEMBER_B_AGENT.md)
+- **Active Member Session**: None yet; generate `MB-YYYYMMDDTHHMMSS+0800-<8-hex>` on first Member B session.
+- **Immediate Actions (Can Start Today, Dec. 12)**:
+  1. Clone repository (or create isolated worktree) and switch to `feature/kinematics`; paste [`prompts/MEMBER_B_AGENT.md`](../../prompts/MEMBER_B_AGENT.md) into your chosen AI agent.
+  2. Acknowledge your assignment (`MB-ONBOARD-001`) and check whether you have official `urInvKin.m`, instructor FK-vs-IK Test Function, Lab 3 handout, or Keating `[1]` locally (`ISS-004`).
+  3. Start `MB-WP-001` & `MB-WP-002`: review `Lab3` `urFwdKin.m` (`type` unused / UR5e hardcoded / path-shadowing warnings in `ISS-009`), help freeze `INTERFACES.md`, and outline IK branch-selection criteria.
+- **Boundaries**: Update ONLY `members/member_b/*` and kinematics files on `feature/kinematics`; never overwrite global `STATE.md`/`TASKS.md`/`HANDOFF.md`; never commit `Lab1/`, `Lab3/`, PDFs, unauthorized instructor code, or private AI transcripts; no agent-generated assignment code or robot motion.

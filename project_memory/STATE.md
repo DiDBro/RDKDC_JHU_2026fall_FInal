@@ -1,37 +1,53 @@
 # Project State
 
-- Updated: 2026-12-11T14:53:38.927394+08:00 (Asia/Shanghai, UTC+08:00).
-- Session: `OWNER-20261211T145338+0800-9b0cff9c` (OpenAI Codex; owner-authorized infrastructure maintenance, no member slot assigned).
-- Project: JHU EN.530.646 RDKDC, Fall 2026, UR5(e) robotic manipulation / push-and-place.
-- Deadline: December 16, 2026, midnight Eastern Time; exact demo slot remains unconfirmed.
-- Current phase: Phase 1 findings preserved. Collaboration infrastructure validated and published; TASK-017 VERIFIED. Technical Phase 2 remains gated by resources and human decisions.
+## Latest evidence update — 2026-12-13
 
-## Verified baseline and provenance
+C local delivery is received; existing offline/mock tests independently reproduced on MATLAB R2025b Update 6 (VER-014). TASK-011 is TEST_PENDING, not fully verified. See [review](REVIEW_MEMBER_C_2026-12-13.md) and [progress](PROGRESS_2026-12-13.md). AI algorithm/corresponding MATLAB source assistance is owner-authorized (DEC-009); true provenance remains required. Latest local policy baseline is 4eb936e; remote publication remains pending authentication. Earlier dated state below is historical where superseded by this update.
 
-- S001–S008 history, records and old handoffs are preserved. User checkpoint `44da1228b73cc9177f291d521b91cc8f8655c8a0` is retained in history.
-- Startup local `main` and four feature branches: `e4366fd80eb26ae44e3c319f8755965f7741abd2` (Antigravity S008 infrastructure); clean working tree. Remote initially had only `main` at `953941210819affc27eb3c2c54b9fc32fa93a462`.
-- Repository identity and **private** visibility verified through authenticated GitHub repository metadata. Connector access returned 404; existing local authentication succeeded without credential disclosure. No access controls or permissions changed. Branch protection is unverified.
-- Previously verified environment (`VER-008`): Ubuntu 24.04.5 LTS, MATLAB R2025b Update 6 with ROS/Robotics toolboxes on disk, ROS 2 Jazzy, RViz, colcon and the built course workspace. Live hardware was not verified. See `environment/ENVIRONMENT_STATUS.md`; no repeated environment inspection this session.
-- Previously inventoried resources (`VER-009`, `VER-010`): interfaces, Lab 1–2 transformation helpers, RViz configurations and prior mock-UR5e evidence. These observations do not validate final-project code. See `RESOURCE_INVENTORY.md` for exact paths and caveats.
-- Course PDFs/source and historical labs remain local and excluded from Git. Student technical work, instructor materials, agent infrastructure and experimental evidence retain their distinct provenance. No final-project experimental results are claimed.
+- Updated: 2026-12-12T10:32:00+08:00 (CST / Asia/Shanghai, UTC+08:00).
+- Session: `OWNER-20261212T103200+0800-02811af0` (Antigravity / Gemini; owner-authorized maintenance for **Di Xiao**, repository owner and designated project lead).
+- Project: JHU EN.530.646 RDKDC, Fall 2026, UR5(e) Push-and-Place.
+- Deadline: Wednesday, December 16, 2026, midnight Eastern Time; exact live demo slot and official `TEAM#` remain unconfirmed (`AMB-08`).
+- Current phase: **Parallel Team Development Launched (`TASK-018`)** — Owner-approved proposed team allocation recorded (`DEC-007`), Lab 3 audit consolidated (`VER-013`), 4 independent work packages + 7 agent prompts + `INTERFACES.md` approval checklist + single-entry-point `README.md` + Dec. 12–16 parallel schedule created. Technical Phase 2/3 implementation now ready for parallel student execution once blockers clear.
 
-## Collaboration status
+## Verified Baseline and Provenance
 
-- Four member slots are provisional. Identities, lead, technical roles, branch mappings and file scopes remain unapproved (`ISS-010`). S008 role proposals are historical, not assignments.
-- Global state is maintained by the owner/designated lead; member progress belongs to its corresponding member. One writer per isolated working tree, coordinated shared interfaces, reviewed integration into `main`.
-- Member templates now contain current/completed/remaining work, dependencies, modified files, evidence, issues, checkpoints and next-agent instructions.
-- `INTERFACES.md` is unfilled. Agent-generated infrastructure is not credited as student technical implementation.
-- This bootstrap publication is explicitly authorized by the owner (`DEC-006`); future `main` changes require review. Checkpoint `a473ff728255470f91f501ca76fcc6582db46311` was verified identical on local/remote main and all four feature branches; see VER-012. This metadata-only receipt follows that verified checkpoint.
+- Preserved all S001–S008 history/records, `OWNER-20261211T145338+0800-9b0cff9c` bootstrap (`a473ff7` / `64bc8ff`, `VER-012`), and `OWNER-20261212T095305+0800-2b791994` local Lab 3 read-only audit (`AUDIT.md`).
+- Environment (`VER-008`, `environment/ENVIRONMENT_STATUS.md`): Ubuntu 24.04.5 LTS, MATLAB R2025b Update 6 (`toolbox/ros`, `toolbox/robotics`), ROS 2 Jazzy, `rviz2`, `colcon`, UR ROS 2 packages, built `/home/ubuntu/rdkdc_ws`. Live hardware remains unverified.
+- Consolidated Resources (`VER-009`, `VER-010`, `VER-013`, `RESOURCE_INVENTORY.md`): `ur5_interface.m`, `tf_frame.m`, Lab 1–2 $SO(3)$/$SE(3)$ helpers, RViz launch stacks, and newly consolidated local `Lab3/rdkdclab3/Lab3_Code/` (`urFwdKin.m`, `urBodyJacobian.m`, `urRRcontrol.m`, `getXi.m`, `manipulability.m`, historical logs/plots). Original lab files and course PDF remain local and Git-ignored.
+- At the dated December 12 baseline, no final-project technical implementation or experimental result had been recorded. The December 13 update above supersedes this for C's local AI-assisted offline module only.
 
-## Tasks and unresolved issues
+## Team Allocation & Collaboration Status (`DEC-007`)
 
-- Previously verified: `TASK-001`–`TASK-005`. `TASK-006` archival remains `IN_PROGRESS`.
-- `TASK-017`: VERIFIED — infrastructure checks passed and five remote branch hashes matched (VER-012). Member onboarding/interface approvals remain pending.
-- `ISS-004`: missing Lab 3/IK/FK/Jacobian/RR/reference resources remain unresolved. The interrupted Phase 1.5 search did not recover them or close the issue.
-- `ISS-006`: specification ambiguities and hardware/demo decisions remain open.
-- `ISS-009`: class naming, twist ordering, differing helper copies and Python environment hazards remain open.
-- `ISS-005`: complete transcript exports/redaction still required; this session's archive is partial until client export verification.
+- **Member A — Di Xiao (DX)**: Project Lead & System Integration (`feature/integration`) — *Owner-approved*.
+- **Member B — Chuhan Zhang (CZ)**: Kinematics & Inverse Kinematics (`feature/kinematics`) — *Owner-approved proposal, pending Member B acknowledgement*.
+- **Member C — Zixuan Chen (ZC)**: Differential Kinematics & Resolved-Rate Control (`feature/rr-control`) — *Owner-approved proposal, pending Member C acknowledgement*.
+- **Member D — Ruihan Zhang (RZ)**: Simulation, Verification & Documentation (`feature/verification`) — *Owner-approved proposal, pending Member D acknowledgement*.
+- Each global task (`TASK-006`–`TASK-015`) now has exactly one primary owner; optional extra credit (`TASK-016`) is unassigned and strictly deferred.
+- `project_memory/INTERFACES.md` remains **DRAFT — UNFILLED / UNAPPROVED**, updated with verified observations and an 8-item Human Approval Checklist.
+- All 4 work packages (`members/member_<x>/WORK_PACKAGE.md`) and 7 tool-agnostic agent prompts (`prompts/*.md`) are ready and linked from `README.md`.
 
-## Next actions
+## Tasks and Critical Open Blockers
 
-Infrastructure work is complete; stop here. Owner next approves provisional roster/lead/branches and initial tasks. The team subsequently resolves resource and specification blockers and agrees interfaces before dependent technical work. No detailed technical allocation, assignment code, source repair, controller launch or motion occurred in this session.
+- Verified complete: `TASK-001`–`TASK-005`, `TASK-017` (and `TASK-018` pending final check/sync in `VER-013`).
+- **`ISS-004` (PARTIALLY RESOLVED — Hard Technical Blocker)**: `Lab3` FK/Body-Jacobian/RR recovered locally, but official **`urInvKin.m`** (or `ur5InvKin.m`), instructor **FK-vs-IK Test Function**, official **Lab 3 handout**, and **Keating `[1]`** are still MISSING.
+- **`ISS-006` (`TASK-007`)**: TA clarifications pending (`AMB-01` 2 vs. 3 algorithm cases, `AMB-04` bare `tool0` vs. `pen_tip`, `AMB-06` `ur5` vs. `ur5e`, `AMB-08` `TEAM#`/demo slot, `AMB-10` AI PDF bundling).
+- **`ISS-009`**: Verified integration hazards (UR5e hardcoded link lengths & unused `type` in `Lab3`, `[v; w]` vs. `[w; v]` twist ordering, cm-vs-m mismatch in `urRRcontrol.m`, duplicate MATLAB helper names / path shadowing, Conda Python 3.13 vs. ROS 2 Python 3.12).
+- **`ISS-010`**: Pending individual acknowledgements from Members B, C, D and human sign-off on `INTERFACES.md`.
+- **`ISS-005` (`TASK-006`)**: Complete client-UI AI transcript exports across all 4 members + Turn 4 (`S004`) revoked-token redaction still required.
+
+## Immediate Next Actions
+
+1. Refresh local Git HTTPS credentials if remote push in this session is blocked, then push `main` and fast-forward all 4 feature branches on `origin`.
+2. Members B, C, and D clone/worktree their assigned branches, acknowledge roles, and launch Day-1 concurrent tasks (`MB-WP-001/002`, `MC-WP-001/002`, `MD-WP-001/002/003`).
+3. Member A (Di Xiao) contacts instructor/TAs (`AMB-01`/`04`/`06`/`08`/`10`), obtains official `urInvKin.m` + FK-vs-IK Test Function (`ISS-004`), and convenes human team sign-off of `INTERFACES.md` before parallel coding freezes.
+
+## 2026-12-13T04:30+08:00 — Lab 3 qualification (MA-20261213T042032+0800-c41f6a2e)
+- LAB3_QUALIFICATION_AUDIT.md + VER-015: 4 helpers QUALIFIED (function level), FK/Jacobian/interface PARTIALLY_QUALIFIED, urRRcontrol/tf_frame UNVERIFIED, official IK BLOCKED. No task newly VERIFIED; statuses unchanged (TASK-008/012 BLOCKED, TASK-011 TEST_PENDING, TASK-009/010 TODO).
+
+## 2026-12-13T04:45+08:00 — IK Qualification Audit (MA-20261213T044035+0800-a7e3b912)
+- [IK_QUALIFICATION_AUDIT.md](IK_QUALIFICATION_AUDIT.md) + `VER-017`: recovered 2023 UR5-only `ur5InvKin.m`, `DH.m`, `test_ur5InvKin.m` (`ur5InvKin/` added to `.gitignore`). Frame alignment verified (`1.39e-15`); `ur5InvKin.m` **`FAILED` for UR5e** (6.12 cm error on `gst1`/`gst2`). `UR5_Inverse_Kinematics.pdf` not found locally. `TASK-007`/`008`/`012` remain `BLOCKED`.
+
+## 2026-12-13T06:45+08:00 — Confirmed UR5 Control Decisions & Parameter Qualification (MA-20261213T064157+0800-8f3c2d91)
+- **`DEC-011` (Owner Decisions, Superseding Earlier UR5e Assumptions)**: Confirmed **UR5** (not UR5e) for sim & physical demo, **Pen Gripper**, **RR & IK**, **Position Mode** for both RR & IK, and **20% (`0.20`) speed scaling request** (`AMB-01` 3rd case still pending TA; NOT physical hardware safety authorization).
+- **[UR5_PARAMETER_QUALIFICATION.md](UR5_PARAMETER_QUALIFICATION.md) + `VER-020`**: Literature & ROS 2 Jazzy qualification across all 11 parameter domains (Mathiassen 2016, Chiriatti 2021, Chiaverini 1994, UR5 CB3 Manual v3.13, Jazzy `ur_robot_driver`/`joint_trajectory_controller`). Reassessed UR5 model compatibility: `ur5InvKin.m` now **matches** UR5 `default_kinematics.yaml` (`PARTIALLY_QUALIFIED`, lifting UR5e mismatch blocker); unmodified Lab 3 `urFwdKin`/`urBodyJacobian` and Member C `kinematicsUR5e` **fail/are incompatible** for UR5. Logged `ISS-013` (unscaled `joint_trajectory_controller` vs. 20% scaling, `ur5_interface.speed_limit = 0.25 rad/s` ceiling, **UNVERIFIED** Position-Mode stop/timeout/completion, missing `ur5_calibration.yaml`, unmeasured Pen Gripper & workbench). Prepared `PR_FEATURE_INTEGRATION_TO_MAIN.md`. No technical task newly `VERIFIED`.

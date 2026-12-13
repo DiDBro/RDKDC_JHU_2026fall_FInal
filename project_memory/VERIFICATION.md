@@ -231,3 +231,143 @@
 - `git ls-remote origin 'refs/heads/*'` then returned exactly the same full checkpoint hash for main and all four feature branches. Each local ref matched; working tree was clean.
 - TASK-017 is VERIFIED for infrastructure and synchronization. This metadata-only follow-up receipt records the observed checkpoint; the receipt's own final push/hash audit is retained locally in `ai_records/OWNER-20261211T145338+0800-9b0cff9c/final_sync.json` and reported in chat.
 - Technical readiness remains gated by ISS-004/006/009 and human interface approval; no technical tests or robot operation occurred.
+
+---
+
+## VER-013 — Lab 3 Audit Consolidation, Work Packages, Prompts, Links & Git Auth Check (`TASK-018`)
+
+- **Time / Session**: 2026-12-12T10:32:00+08:00–10:40:00+08:00, `OWNER-20261212T103200+0800-02811af0` (Antigravity / Gemini; owner-authorized maintenance for Di Xiao).
+- **Lab 3 Consolidation (Reused Read-Only Audit)**:
+  - Consolidated verified findings from local `ai_records/OWNER-20261212T095305+0800-2b791994/AUDIT.md` into `RESOURCE_INVENTORY.md`, `GAP_ANALYSIS.md`, `ISSUES.md` (`ISS-004` partially resolved; `ISS-009` expanded with UR5e hardcoding, unused `type`, `[v; w]` vs. `[w; v]` twist ordering, cm-vs-m unit mismatch, and duplicate MATLAB helper path-shadowing warnings), `INTERFACES.md`, and `PROJECT_PLAN.md`.
+  - Original `Lab3/rdkdclab3/` files left completely untouched and Git-ignored (`!! Lab3/`).
+- **Local Validation Checks**:
+  - Created 4 member work packages (`members/member_{a,b,c,d}/WORK_PACKAGE.md`) and 7 tool-agnostic agent prompts (`prompts/{MEMBER_A_AGENT,MEMBER_B_AGENT,MEMBER_C_AGENT,MEMBER_D_AGENT,RESUME_SESSION,CHECKPOINT_HANDOFF,INTEGRATION_REVIEW}.md`), updated all 16 member memory files, `README.md`, and global `project_memory/*`.
+  - Link check across 44 Markdown files: **`CHECKED_FILES=44 CHECKED_LINKS=100 BROKEN=0`**.
+  - Whitespace/conflict check: `git diff --check` → **`GIT_DIFF_CHECK_OK`**.
+  - Secret screening regex across tracked/proposed workspace files → **`NO_SECRETS_FOUND`**.
+  - Ignore check (`git status -sb --ignored`): verified `FinalProject_RDKDC_2026F.pdf`, `Lab1/`, `Lab3/`, and all `ai_records/` session directories remain strictly ignored (`!!`).
+- **Git Authentication & Branch Synchronization Check**:
+  - `GIT_TERMINAL_PROMPT=0 git ls-remote origin 'refs/heads/*'` exited `128` (`fatal: could not read Username for 'https://github.com/DiDBro/RDKDC_JHU_2026fall_FInal.git': terminal prompts disabled`), confirming the previous HTTPS in-memory credential cache has expired.
+  - Per Section 9 instructions: no credentials requested/exposed; approved changes committed cleanly to local `main` and safely fast-forwarded (`git merge --ff-only main`) onto all four local feature branches (`feature/integration`, `feature/kinematics`, `feature/rr-control`, `feature/verification`, all previously clean at `64bc8ff`). Remote push to `origin` remains pending owner local HTTPS re-authentication.
+- **Boundary**: Documentation/infrastructure validation only; zero assignment code generated, zero MATLAB/ROS 2 motion scripts executed, zero physical hardware tests performed.
+
+## VER-014 — Member C local delivery: independent offline regression rerun
+
+- Review run: 2026-12-13, MA-20261213T034108+0800-20958433; consolidated in MA-20261213T035407+0800-5e51ac83. Repository base at test: 70b1756; report base: 4eb936e. The delivery is untracked, so no source commit is invented.
+- Scope: 14 files in member_c_handoff, bound by private package_manifest.json; manifest SHA-256 e25af02e2d3a6f7d3c2cc7f3477cfb73ea98f0d47ea81b0d545235c54a5c19e7. Original file hashes remained identical after testing and at report generation.
+- Executed existing run_tests in ai_records/MA-20261213T034108+0800-20958433/offline_copy, using /home/ubuntu/DDBRO/RDKDC/MAT/bin/matlab with -sd pointing there, -logfile pointing to the session matlab_rerun.log and -batch "addpath(pwd); addpath(fullfile(pwd,'tests')); summary=run_tests;". No new test/assignment code generated.
+- Environment: MATLAB 25.2.0.3312555 (R2025b) Update 6; seed 42 from supplied test. Exit 0. Existing assertions passed, all JSON fields except environment equal delivered R2024b results: Jacobian max error 6.996283134829204e-10; log reconstruction 8.275631022611515e-16; tool step error 8.502018642194672e-12; mock commands 102; final mock position 8.697447202086074e-6 m; rotation Frobenius distance 2.149523904140467e-5.
+- Acceptance source: delivered regression assertions, not instructor-approved final tolerances. Offline numerical/mock behavior only; no ROS, RViz, physical motion or hardware safety claim. Self-consistency does not establish independent model/IK correctness.
+- Static RC-01: follow.m reads feedback before step, but saves finalJoints after step; exception can leave stale/NaN last-feedback logging. Not dynamically reproduced in a new test; source untouched.
+- Verdict: existing offline suite VERIFIED for this snapshot; TASK-011 overall TEST_PENDING. See REVIEW_MEMBER_C_2026-12-13.md for adoption/runtime gates. User-confirmed AI authorship and new owner permission recorded separately in DEC-009; no false student-authorship attribution.
+
+## VER-015 — Lab 3 qualification: offline numerical diagnostics (MA-20261213T042032+0800-c41f6a2e)
+
+- Time: 2026-12-13T04:22+08:00. Report: [LAB3_QUALIFICATION_AUDIT.md](LAB3_QUALIFICATION_AUDIT.md). Base commit c8b9c70.
+- Files (SHA-256, originals unmodified; isolated copies identical): urFwdKin e704341a…f66d, urBodyJacobian a27c9ca3…e3ff, getXi 32bf1050…b3d, manipulability e7537a54…223, FINV 81548072…09, SKEW3 30b96646…2b; full hashes in private `ai_records/MA-20261213T042032+0800-c41f6a2e/`. Combined Lab3_Code `.m` hash 555d16daf5ccc03aa7d30a18734e9313fc88e7265ac6161f4e6f9cbd0351342d. Member C `+rdkdc_rr` copied (not modified) for D7.
+- Command: `matlab -nodisplay -nosplash -sd <session> -logfile <session>/diag.log -batch "restoredefaultpath; addpath(fullfile(pwd,'lab3_copy')); addpath(pwd); diag_cmd"`; diag_cmd.m SHA-256 f824d25328d09108a2334902af8c35cca607c4fbb72d991dad92d45c414f6810 (agent-written generic property checks, rng(7), N=500 random q in [−π, π]); diag.log 59b0b83b…e9ac. MATLAB R2025b Update 6. Exit 0. No ROS/robot.
+- Results (expected → observed): D1 FK(0)=gst0 → 0; D2 SE(3) validity → ‖RᵀR−I‖ 1.27e-15, |det−1| 8.9e-16; D3 J_b vs central FD → 1.12e-9 (h=1e-6); D4 exp(getXi(g)^)=g → 7.2e-14; D5 FINV → 1.27e-15; D6 "ur5" vs "ur5e" → 0 (type ignored); D7 Lab3 vs C model → FK 0, J 1.6e-15; D8 getXi near π → ≤1.3e-13; D9/D10 σ_min at elbow/wrist singularity → 2.4e-17 / 1.6e-17. All PASS against numerical-precision expectations (no instructor tolerance exists).
+- Limitations: self-consistency only; no official IK, no RViz/hardware, historical lab3_output.txt not hash-bound. Not acceptance of any Final Project task.
+
+## VER-016 — ROS 2 Bridge, MATLAB Path/Toolboxes & C-Module Compatibility Inspection (MA-20261213T043040+0800-9f1a3c52)
+
+- **Time / Session**: 2026-12-13T04:31+08:00, `MA-20261213T043040+0800-9f1a3c52` (Antigravity / Gemini 4 Neon; Member A / Di Xiao). Base commit `4a8addc`. Read-only; zero ROS launches, zero robot motion, zero source edits.
+- **ROS 2 `rdkdc` Build & Launch Readiness**:
+  - Compiled binaries verified in `/home/ubuntu/rdkdc_ws/install/rdkdc/lib/rdkdc/`: `frame_publisher_node`, `ur_mid_control_node` (built Dec 2); all 4 launch files (`ur5e_simulation`, `ur5e_interface`, `ur5_simulation`, `ur5_interface`) installed in `share/rdkdc/launch/`.
+  - Both `ur5e_simulation.launch.py` and `ur5e_interface.launch.py` default to `velocity_control:=true`, `initial_joint_controller:=joint_trajectory_controller`, `ur_type:=ur5e`, and spawn `ur_mid_control_node`.
+- **`ur_mid_control` Control-Mode & Safety Asymmetry** (`src/rdkdc/src/ur_mid_control.cpp`, `include/rdkdc/ur_mid_control.hpp`, `config/ur_controllers.yaml`):
+  - **Position mode (`rdkdc/joint_pos_msg` → `ur.move_joints`)**: forwards `JointTrajectory` directly to `joint_trajectory_controller/joint_trajectory` (BestEffort QoS) with **no safety checks**, **no deadman switch**, and **no cancel/stop service**. `ur_controllers.yaml` sets `enforce_command_limits: false` and relaxed tolerances (`trajectory: 0.5 rad`, `goal: 0.3 rad`).
+  - **Velocity mode (`rdkdc/joint_vel_msg` → `ur.move_joints_vel`)**: 10 ms wall timer enforces `MAX_ACCEL = 0.5 rad/s²` smoothing and a **1.0 s deadman switch** (zeros `desired_vel` if no command for >1 s). Uses `/forward_position_controller/commands` (integrated in node) when `use_fake_hardware=true`, and `/forward_velocity_controller/commands` on real hardware.
+  - **Member C compatibility**: `rdkdc_rr.follow` (`io.move(qNext, dt)`) targets position mode; `ur_mid_control` rejects `rdkdc/joint_pos_msg` in velocity mode. Adopting C's position-mode contract means the 1 s deadman and `MAX_ACCEL` smoothing are inactive; `io.stop()` has no native cancel service and requires explicit adapter design (human decision D4/D5).
+- **Simulation vs Hardware Kinematics Calibration**:
+  - `ur5e_simulation.launch.py` omits `kinematics_params_file` (uses nominal `default_kinematics.yaml`, matching Lab 3 `urFwdKin.m`).
+  - `ur5e_interface.launch.py` loads `config/ur5e_calibration.yaml` (`hash: calib_15296477664354854605`, e.g., `forearm x = -0.425305`, `wrist_1 z = 0.134032`), introducing ~0.3–0.7 mm difference vs nominal FK on physical hardware.
+- **MATLAB Path, Toolboxes & Duplicate Helper Matrix**:
+  - Default MATLAB user path: 1 entry (`/home/ubuntu/Documents/MATLAB`, empty) — no pre-existing path shadowing.
+  - Toolboxes verified (`ver`): `MATLAB 25.2` (R2025b), `ROS Toolbox 25.2`, `Robotics System Toolbox 25.2`.
+  - Duplicate SHA-256 audit across `rdkdc_ws`, `Lab1`, `Lab1_Work`, `Lab2_Work`, `Lab3`: `ur5_interface.m` identical everywhere (`bf5be21c...`); `tf_frame.m` identical in `rdkdc_ws` & `Lab3_Code` (`3e6670ee...`) but differs in `Lab2_Work` (`bfdb7bef...`); `FINV.m` & `SKEW3.m` identical in `Final_project/Lab1` & `Lab3_Code` but differ in `Lab1_Work`/`Lab2_Work`; `ROTX/Y/Z`, `EULERXYZ*`, `EXPC*`, `SKEW6` differ between `Final_project/Lab1` and `Lab1_Work`/`Lab2_Work` (`SKEW6`/`EXPCF` use `[w; v]`). Policy: never use `addpath(genpath(...))` over `RDKDC/`.
+
+## VER-017 — IK Resource Recovery & Offline Compatibility Audit (MA-20261213T044035+0800-a7e3b912)
+
+- **Time / Session**: 2026-12-13T04:41–04:43+08:00, `MA-20261213T044035+0800-a7e3b912` (Antigravity / Gemini 4 Neon; Member A / Di Xiao). Report: [IK_QUALIFICATION_AUDIT.md](IK_QUALIFICATION_AUDIT.md). Base `b17d605`.
+- **Files Inspected (Git-ignored, unmodified, SHA-256)**:
+  - `ur5InvKin/ur5InvKin/ur5InvKin.m`: `77a155ee854b4d97a02a55e08174b741fbf644b8958bfec71d07767e4685eea6`
+  - `ur5InvKin/ur5InvKin/DH.m`: `aa2a7beddd63dafd66061c815b2b34bf108182f112584f533a0cf7e03ec2b017`
+  - `ur5InvKin/ur5InvKin/test_ur5InvKin.m`: `2e7bfa053093feb7e6a589a1370df2e3e6200c9909de487d280e9f01b787dfba`
+  - `UR5_Inverse_Kinematics.pdf` and raw IK `.zip`: **not found** in `/home/ubuntu/DDBRO/RDKDC/` (depth 4).
+- **Offline Execution**: MATLAB `25.2.0.3312555 (R2025b) Update 6`, isolated copy in `ai_records/MA-20261213T044035+0800-a7e3b912/ik_test_copy/` (log `ik_verify.log`, `rng(42)`). Zero ROS/RViz/hardware activity.
+- **Observed Results**:
+  1. Official `test_ur5InvKin.m` (`n_tests=1000`) vs Lab 3 UR5e `urFwdKin.m`: avg joint errors `[0.214, 0.368, 0.236, 0.457, 0.123, 0.322]` rad — **FAIL for UR5e** (UR5 link lengths hardcoded in `ur5InvKin.m`).
+  2. UR5 DH self-consistency (`N=200`): `max_min_joint_err = 1.476e-13 rad`, `max_pose_err = 8.100e-15`, `n_nan = 0` — **PASS for UR5**.
+  3. `DH.m` (UR5e lengths, `theta1+pi`) vs Lab 3 `urFwdKin.m` (`N=200`): `max_pose_diff = 1.387e-15` — **PASS (`base_link`→`tool0` frame convention verified aligned)**.
+  4. Sample poses `gst1`, `gst2` (`REQ-SIM-02`): UR5 FK error `1.03e-15` / `4.22e-16`; Lab 3 UR5e FK position error **`0.0612 m` (6.12 cm)** on both.
+  5. Edge cases: unreachable `[2,0,0]` returns 8 real, NaN-free bogus branches (`min_fk_err = 1.0928 m`, silent `real()` truncation); wrist singularity `theta5=0` returns `16` NaNs + `RCOND = NaN` warnings.
+- **Verdict**: `ur5InvKin.m` `FAILED` for UR5e (`PARTIALLY_QUALIFIED` for UR5); `DH.m` `QUALIFIED`; `test_ur5InvKin.m` `PARTIALLY_QUALIFIED`. `TASK-008`/`TASK-012` remain `BLOCKED`.
+
+## VER-018 — Canonical Helper Diffs, `frame_publisher` Check & `TASK-008` FK Sub-Requirement Qualification (MA-20261213T044726+0800-e52d8b41)
+
+- **Time / Session**: 2026-12-13T04:47+08:00, `MA-20261213T044726+0800-e52d8b41` (Antigravity / Gemini 4 Neon; Member A / Di Xiao). Base `a75d5f8`. Read-only; no tests re-run, no source edited, no ROS/hardware launched.
+- **Precision Clarifications to `VER-017`**:
+  - DH-to-POE alignment (`1.387e-15`) holds **with `theta1 + pi` adjustment** (not unadjusted DH).
+  - Legacy `ur5InvKin.m` is qualified only for tested UR5 self-consistency cases, **not** UR5e; reachability (`real()`) and wrist singularity (`/sin(t5)`) remain unresolved.
+  - Keating PDF (`UR5_Inverse_Kinematics.pdf`) is available to the owner, not yet in the agent's authorized local search scope (`/home/ubuntu/DDBRO/RDKDC/`).
+- **Canonical Helper Diffs (Read-Only)**:
+  - `ROTX.m`, `ROTZ.m`, `SKEW3.m` (`Final_project/Lab1/Lab1_Code/` vs `Lab1_Work/Lab1_Code/`): **mathematically identical** (radians, right-handed); differ only in variable names/comments.
+  - `FINV.m`: same formula `[R' -R'*p; 0 0 0 1]`; `Lab1_Work`/`Lab2_Work` adds finite/real/4×4/row-4 input validation; `Final_project/Lab1`==`Lab3_Code` omits validation.
+  - `tf_frame.m`: `rdkdc_ws`==`Lab3_Code` (`3e6670ee...`, instructor canonical); `Lab2_Work` (`bfdb7bef...`) adds custom `direct_tf` animation publisher.
+- **RViz Frame Publisher Check (`/home/ubuntu/rdkdc_ws/src/rdkdc/src/frame_publisher.cpp`)**:
+  - `MultiFramePublisher` subscribes to `rdkdc/tf_msg` and rebroadcasts registered frames on `/tf` every **1500 ms** (Member D `TASK-013` scripts must wait ≥1.5 s after `move_frame` before reading/capturing TF).
+- **`TASK-008` Sub-Requirement Qualification Matrix (Proposed Member A Scope — Overall `TASK-008` Remains `BLOCKED`)**:
+  - `TASK-008a` (FK numerical validity — `Lab3_Code/urFwdKin.m`, `e704341a...`, UR5e, `base_link`→`tool0`): **`VERIFIED` (offline)** via `VER-015` (D1 `FK(0)=gst0` 0; D2 `N=500` `||R'R-I||<=1.27e-15`, `|detR-1|<=8.88e-16`; D1b `ur.home` upright). Remaining dep: `type` unused (`ISS-009`), hash-bound RViz re-check (`TASK-013`).
+  - `TASK-008b` (UR5e geometric model consistency): **`VERIFIED` (nominal)** via `VER-015` (Lab 3 `L=[0.1625 0.425 0.3922 0.1333 0.0997 0.0996]` matches `ur_description/config/ur5e/default_kinematics.yaml`) + `VER-016` (hardware `ur5e_calibration.yaml` ~0.3–0.7 mm delta documented). Remaining dep: confirm sim/hw UR5e scope (`AMB-06`).
+  - `TASK-008c` (DH-to-POE frame alignment — `DH.m` `aa2a7bed...` vs `urFwdKin.m` `e704341a...`): **`VERIFIED` (with `theta1 + pi` adjustment)** via `VER-017` (`N=200`, `max_pose_diff = 1.387e-15`; `R` diff at `q=0`: `1.369e-16`). Does not claim unadjusted DH equality.
+  - `TASK-008d` (Canonical MATLAB helper dependency audit): **`VERIFIED` (audit complete)** via `VER-016` + `VER-018` (SHA-256 + functional diff matrix complete; default path clean; R2025b ROS/Robotics toolboxes active). Remaining dep: human sign-off of canonical folder in `INTERFACES.md`.
+  - `TASK-008e` (FK integration readiness): **`PARTIALLY_VERIFIED`** — Lab 3 `urFwdKin.m` matches Member C `kinematicsUR5e` (`0` diff, `VER-015`) and `ur5_interface.joint_names`; remaining dep: `INTERFACES.md` sign-off and `AMB-04` (`tool0` vs `pen_tip`).
+
+## VER-019 — `TASK-009`/`TASK-010` Driver, Freedrive, `rdkdc_rr` Contract & RViz Feedback-Freshness Audit (MA-20261213T061520+0800-4c9b7e10)
+
+- **Time / Session**: 2026-12-13T06:15–06:20+08:00, `MA-20261213T061520+0800-4c9b7e10` (Antigravity / Gemini 4 Neon; Member A / Di Xiao). Base `acd0230`. Strictly read-only inspection; zero ROS launches, zero robot motion, zero code generation, zero modifications to Lab 3 or teammate files.
+- **Files Inspected**:
+  - `/opt/ros/jazzy/share/ur_robot_driver/launch/{ur_control.launch.py,ur_rsp.launch.py}`
+  - `/opt/ros/jazzy/share/ur_robot_driver/config/ur_controllers.yaml`
+  - `/home/ubuntu/rdkdc_ws/src/rdkdc/launch/{ur5e_simulation.launch.py,ur5e_interface.launch.py}`
+  - `/home/ubuntu/rdkdc_ws/src/rdkdc/config/ur_controllers.yaml`
+  - `/home/ubuntu/rdkdc_ws/src/rdkdc/src/frame_publisher.cpp`
+  - `member_c_handoff/+rdkdc_rr/{follow.m,step.m}`
+- **Observed Findings (`TASK-009b`, `TASK-009c`, `TASK-010a`, `TASK-010b`)**:
+  1. **Simulation vs. Hardware Freedrive Divergence (`REQ-SW-03`, `REQ-SAFE-02`)**: In `ur_control.launch.py`, `urscript_interface`, `dashboard_client_node`, `robot_state_helper_node`, and `controller_stopper_node` are guarded by `UnlessCondition(use_mock_hardware)` — `ur.enable_freedrive()` has no subscriber in RViz simulation. `io_and_status_controller` remains active in mock hardware (only `tcp_pose_broadcaster` is removed), so `ur_project.m` must separate simulation pose input from hardware freedrive teaching.
+  2. **Hardware Launch Argument Mismatch & Effective Controller Config (`ISS-009`)**: `ur5e_interface.launch.py` passes `'controller_config_file'` to `ur_control.launch.py`, whereas ROS 2 Jazzy `ur_control.launch.py` declares `'controllers_file'` (line 321). Consequently, `ur_control.launch.py` defaults to `/opt/ros/jazzy/share/ur_robot_driver/config/ur_controllers.yaml` (`enforce_command_limits: false`, `joint_trajectory_controller` tolerances `trajectory: 0.2 rad`, `goal: 0.1 rad` — tighter than `rdkdc/config/ur_controllers.yaml`'s `0.5 / 0.3 rad` freedrive-relaxed tolerances). Also `rdkdc` launches duplicate inactive spawners for `forward_position_controller` (sim) / `forward_velocity_controller` (hw). Controller configs were NOT modified (`AGENTS.md` Sec. 8); verify on lab workstation before hardware tests.
+  3. **`ur5_interface` Constructor Dependency**: Constructor unconditionally queries `rdkdc/get_curr_ctrl_mode` (1 s timeout → error if absent), so `velocity_control:=true` (default) is required even for position-only operation.
+  4. **Member C `rdkdc_rr` Integration & Safety Hooks (`follow.m`, `step.m`)**:
+     - `step.m` transforms both FK (`T = T0*cfg.tool`) and body Jacobian via $\operatorname{Ad}_{g_{\text{tool}}}^{-1}$; computes `rotationErrorFro` matching `REQ-ERR-01` $d_{SO(3)}$; validates `q` and `candidate` against `cfg.jointLimits` (`6x2`), scales velocity by `cfg.maxSpeed` (`6x1`) and `cfg.maxStep`, checks scaled `sigmaMin <= max(cfg.sigmaStop, eps(max(s)))`.
+     - `follow.m` calls `cfg.segmentSafe(q, candidate, cfg.dt)` (must return scalar logical `true`) before `io.move(candidate, cfg.dt)` + `io.wait(cfg.dt)`, and invokes `io.stop()` on every non-`reached` exit and `catch` exception (`stopException` recorded).
+     - **Member A adapter obligations (`TASK-010`)**: `cfg.maxSpeed` must stay ≤ `ur5_interface.speed_limit` (`0.25 rad/s`); `segmentSafe` must check full-segment table clearance ($z_{\min}$) including arm links/tool; `io.read()` must enforce timeout and `/joint_states` freshness (not raw blocking `receive()`); `io.stop()` must define position-mode halt behavior. `ISS-011` (`finalJoints` updated after `step()`) remains open with Member C.
+  5. **RViz TF Rebroadcast & Freshness Caveat (`frame_publisher.cpp`, Member D Handoff)**: `updateFrameList` immediately calls `timer_callback()` only for newly inserted frame names; updating an existing frame waits up to **1500 ms** for the next wall-timer tick, and `timer_callback()` re-stamps cached transforms with `now()`. Thus `tf_frame` timestamps alone **never** prove fresh robot `/joint_states` or `tool0` feedback.
+
+## VER-020 — UR5 Model Qualification, Speed-Scaling & Position-Mode Driver/Literature Audit (MA-20261213T064157+0800-8f3c2d91)
+
+- **Time / Session**: 2026-12-13T06:42–06:48+08:00, `MA-20261213T064157+0800-8f3c2d91` (Antigravity / Gemini; Member A / Di Xiao). Report: [UR5_PARAMETER_QUALIFICATION.md](UR5_PARAMETER_QUALIFICATION.md). Base commit `a23c7ee`. Strictly read-only file/documentation inspection + credible literature research; zero assignment code or test scripts generated; zero ROS launches; zero robot motion; zero edits to Lab 3, `ur5InvKin`, `member_c_handoff`, or ROS controller configs.
+- **Local ROS 2 Jazzy & `rdkdc` Files Inspected (Read-Only)**:
+  - `/home/ubuntu/rdkdc_ws/src/rdkdc/launch/{ur5_simulation.launch.py,ur5_interface.launch.py}`
+  - `/home/ubuntu/rdkdc_ws/src/rdkdc/config/` (directory check: only `ur5e_calibration.yaml` and `ur_controllers.yaml`; **no `ur5_calibration.yaml`**)
+  - `/home/ubuntu/rdkdc_ws/src/rdkdc/ur5e_interface/ur5_interface.m` & `/home/ubuntu/rdkdc_ws/src/rdkdc/src/ur_mid_control.cpp`
+  - `/opt/ros/jazzy/share/ur_description/config/ur5/{default_kinematics.yaml,joint_limits.yaml,physical_parameters.yaml,visual_parameters.yaml}`
+  - `/opt/ros/jazzy/share/ur_description/urdf/ur_macro.xacro`
+  - `/opt/ros/jazzy/share/ur_robot_driver/config/{ur5_update_rate.yaml,ur5e_update_rate.yaml,ur_controllers.yaml}`
+  - `/opt/ros/jazzy/share/ur_robot_driver/launch/ur_control.launch.py` & `/opt/ros/jazzy/share/ur_robot_driver/urdf/ur.ros2_control.xacro`
+  - `/opt/ros/jazzy/share/ur_msgs/srv/SetSpeedSliderFraction.srv`
+  - `/opt/ros/jazzy/include/ur_controllers/{gpio_controller.hpp,scaled_joint_trajectory_controller.hpp}`
+  - `/opt/ros/jazzy/include/ur_robot_driver/hardware_interface.hpp`
+  - `/opt/ros/jazzy/include/joint_trajectory_controller/joint_trajectory_controller/{joint_trajectory_controller.hpp,tolerances.hpp}`
+  - Local course/teammate files cross-checked (unmodified): `Lab3/rdkdclab3/Lab3_Code/{urFwdKin,urBodyJacobian,urRRcontrol,lab3}.m`, `ur5InvKin/ur5InvKin/{ur5InvKin,test_ur5InvKin}.m`, `member_c_handoff/{INTERFACE.md,+rdkdc_rr/{kinematicsUR5e,follow,step}.m,tests/run_tests.m}`.
+- **Verified Technical Findings**:
+  1. **UR5 Nominal Geometry Alignment**: `/opt/ros/jazzy/share/ur_description/config/ur5/default_kinematics.yaml` (`calib_209549117540498681`: `d1=0.089159, a2=-0.425, a3=-0.39225, d4=0.10915, d5=0.09465, d6=0.0823` m) matches recovered `ur5InvKin.m` (lines 26–34) and commented line 9 of Lab 3 `urFwdKin.m`/`urBodyJacobian.m` to all 6 significant digits. PDF Fig. 5a prints rounded values (`0.0892, 0.425, 0.392, 0.1093, 0.09475, 0.0825` m, `0.04–0.25 mm` delta).
+  2. **UR5 Reassessment of Existing Modules (`DEC-011`)**:
+     - Unmodified Lab 3 `urFwdKin.m` & `urBodyJacobian.m` and Member C `+rdkdc_rr/kinematicsUR5e.m` **FAIL / are INCOMPATIBLE for confirmed UR5** (hardcode UR5e lengths → `6.12 cm` error on `gst1`/`gst2`, `VER-017`). Historical UR5e records `VER-014`–`VER-019` preserved.
+     - Recovered `ur5InvKin.m` upgrades from `FAILED` (UR5e) to **`PARTIALLY_QUALIFIED` for UR5** (exact UR5 geometry + `1.48e-13 rad` / `8.1e-15` self-consistency & `gst1`/`gst2` pass already proved in `VER-017`; still requires wrapper guards for silent `real()` truncation & `θ5=0` NaNs and official semester confirmation).
+     - DH-to-POE `theta1 + pi` offset directly confirmed in `ur_macro.xacro:278–286` (`base_link`→`base_link_inertia` fixed `rpy="0 0 pi"`).
+  3. **UR5 Driver Rate, Launch & Calibration**: `ur5_update_rate.yaml` sets `update_rate: 125 Hz` (`8 ms`, vs. `500 Hz` for UR5e); `hardware_interface.hpp:346` sets RTDE `receive_timeout_ = 20 ms`; `ur.ros2_control.xacro:66–67` sets `servoj_gain = 2000`, `servoj_lookahead_time = 0.03 s`; `ur5_simulation.launch.py` and `ur5_interface.launch.py` launch `ur_type:=ur5` with default Jazzy `ur_controllers.yaml` (`enforce_command_limits: false`, JTC `trajectory: 0.2 / goal: 0.1 rad`, `stopped_velocity_tolerance: 0.2 rad/s`, `goal_time: 0.0 s`) and **no `ur5_calibration.yaml`** in `rdkdc/config/`.
+  4. **Speed Scaling vs. Installed Position Controller**: `rdkdc` UR5 launches activate **unscaled** `joint_trajectory_controller` (`ur_mid_control.cpp:30–31,186` targets `joint_trajectory_controller/joint_trajectory`), which does **not** bind `speed_scaling/speed_scaling_factor` (unlike `scaled_joint_trajectory_controller`). Mock hardware (`mock_components/GenericSystem`) initializes `speed_scaling_factor = 1.0`. Setting hardware speed slider (`SetSpeedSliderFraction`, `[0.0, 1.0]`) to `0.20` under unscaled `joint_trajectory_controller` causes wall-clock vs. scaled-motion tracking divergence. Furthermore, 20% of UR5 rated `π rad/s` (`0.6283 rad/s`) **exceeds** immutable `ur5_interface.speed_limit = 0.25 rad/s` (7.96% of `π`); 20% of `0.25 rad/s` is `0.05 rad/s`.
+  5. **Position-Mode Stop/Timeout/Completion Gaps**: Jazzy `joint_trajectory_controller` discards empty `JointTrajectory` messages on the topic interface (PR `#902`); clean cancellation exists on the `FollowJointTrajectory` action interface only (`joint_trajectory_controller.hpp:211`). Because `ur_mid_control` forwards BestEffort topic messages with no cancel service, no deadman switch, and no acceleration cap, and `ur5_interface` has unbounded `receive()` and fire-and-forget `move_joints`, Position-Mode stop behavior remains **`UNVERIFIED`**.
+- **Credible Literature Qualified**: Mathiassen et al. (2016, `10.3389/frobt.2016.00001`), Chiriatti et al. (2021, `10.3390/machines9060113`), Chiaverini, Siciliano, & Egeland (1994, *IEEE TCST* 2(2):123–134), Universal Robots UR5 CB3 User Manual v3.13, and ROS 2 Jazzy `ur_robot_driver`/`joint_trajectory_controller` docs — all indexed with exact values, sources, limitations, and 4-tier classification in `project_memory/UR5_PARAMETER_QUALIFICATION.md`.
+- **Limitations**: Static/documentation/offline cross-qualification only. Live UR5 RViz execution (`TASK-013`), Position-Mode stop behavior, physical Pen Gripper/workbench measurements (`TASK-010c`), and hardware tests (`TASK-014`) remain unverified.
