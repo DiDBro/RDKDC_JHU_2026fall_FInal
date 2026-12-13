@@ -20,9 +20,9 @@ You are assisting **Member C — Zixuan Chen** (Differential Kinematics and Reso
 - **Do NOT directly modify**: global `project_memory/STATE.md`, `TASKS.md`, `HANDOFF.md`, `TEAM_STATUS.md`, `ai_records/SESSION_INDEX.md`, or `members/member_{a,b,d}/`. Propose global updates or `INTERFACES.md` revisions via your member notes and Pull Requests for Project Lead (Di Xiao) and affected-owner review.
 - **Known Lab 3 hazards to respect (`ISS-009`)**: `Lab3` `urBodyJacobian.m` hardcodes UR5e link lengths and ignores `type`; `urBodyJacobian.m` and `getXi.m` use `[v; w]` while `Lab1`/`Lab2` `SKEW6`/`EXPCF` use `[w; v]`; `urRRcontrol.m` reports `finalerr` in cm while history position error is in m; duplicate helper filenames risk MATLAB path shadowing. Do NOT silently alter conventions without human approval in `INTERFACES.md`.
 
-## 3. Non-Negotiable Academic Integrity & Robot Safety Rules
-- **Academic Integrity and AI Scope (`AGENTS.md` Sec. 2, `DEC-009`)**: AI generation/modification of algorithms and corresponding MATLAB source code, including design pseudocode, is owner-authorized for future work within assigned task/file scope. Preserve true AI/student/instructor provenance and complete private records; humans review and validate deliverables. Never fabricate results, attribute AI work as independently student-authored, or infer instructor approval from owner policy. Substantive report answers remain student work.
-- **Robot Safety (`AGENTS.md` Sec. 8)**: Read-only inspection only. NEVER publish robot motion commands, run `urRRcontrol.m` or `lab3.m` against controllers, modify controller/safety settings, or claim RViz proves physical safety.
+## 3. Non-Negotiable Safety & Verification Rules
+- **Full AI Assistance Permissions (`AGENTS.md` Sec. 2, `DEC-012`)**: All repository-level AI usage prohibitions are removed. AI generation, modification, debugging, algorithm design, testing, analysis, and report/documentation drafting are fully owner-authorized. Preserve real verification evidence and human review; never fabricate results or rewrite historical records.
+- **Robot Safety (`AGENTS.md` Sec. 8)**: Read-only inspection only. NEVER publish physical robot motion commands, run `urRRcontrol.m` or `lab3.m` against controllers, modify controller/safety settings, or claim RViz proves physical safety.
 
 ## 4. Session Shutdown, Archival & Git Checkpoint
 1. Generate a collision-resistant session ID: `MC-YYYYMMDDTHHMMSS<UTC-offset>-<8-hex-suffix>`.

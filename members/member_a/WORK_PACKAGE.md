@@ -58,7 +58,7 @@
 - **Can Start Immediately (Dec. 12)**:
   - `MA-WP-001` (`TASK-007`): Send concise TA/instructor questions (`AMB-01`, `AMB-04`, `AMB-06`, `AMB-08`, `AMB-10`), retrieve official `urInvKin.m` + FK-vs-IK Test Function, and confirm `TEAM#` + member acknowledgements.
   - `MA-WP-002` (`INTERFACES.md`): Convene Members B, C, D to fill in and sign off the Human Approval Checklist in `project_memory/INTERFACES.md` (especially canonical MATLAB helper folder, twist ordering, robot model, and function signatures).
-  - `MA-WP-003` (`TASK-009` prep): Draft the state-machine / workflow architecture and interface expectations for `ur_project.m` (AI algorithm and corresponding MATLAB source assistance permitted under AGENTS.md Section 2 / DEC-009; human review and provenance required).
+  - `MA-WP-003` (`TASK-009` prep): Draft and build the state-machine / workflow architecture, `ur_project.m`, and Position-Mode I/O adapter (full AI assistance permitted under `AGENTS.md` Section 2 / `DEC-012`; human review and real verification required).
 - **Blocked Until Prerequisites Clear**:
   - `MA-WP-004` (`TASK-009`, `TASK-010`): Finalize `ur_project.m` and safety-check integration (blocked on `INTERFACES.md` approval + Member B PR on `feature/kinematics` + Member C PR on `feature/rr-control`).
   - `MA-WP-005` (`TASK-014`): Supervised physical UR5(e) testing and live demo (blocked on Member D's RViz verification `TASK-013`, lab access confirmation, physical measurements, and Hardware Safety Gate H1).

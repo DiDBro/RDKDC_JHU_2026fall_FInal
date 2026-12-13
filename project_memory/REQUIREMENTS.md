@@ -31,7 +31,8 @@ Every entry below is tagged by provenance / obligation level:
 | ID | Category | Specification | Source |
 | --- | --- | --- | --- |
 | `REQ-AI-01` | **[MANDATORY]** | Exclusively for Fall 2026 EN.530.646 RDKDC students; the specification document may not be scanned, photographed, transcribed, copied, distributed, or transmitted in any form without written permission from the author (copyright Johns Hopkins University). | Page 1 (Notice, Bullet 1) |
-| `REQ-AI-02` | **[MANDATORY]** | Use of LLM or other GenAI tools is allowed strictly under three rules: (1) do not ask for direct answers to any question, in whole or in part; (2) do not ask to write a whole or parts of the code; (3) **include all prompts and AI answers as a PDF in the project report submission**. | Page 1 (Notice, Bullet 2) |
+
+*(Note: Repository-level AI usage prohibitions and the `REQ-AI-02` restriction row were removed per explicit owner directive `DEC-012` on 2026-12-13; see `project_memory/DECISIONS.md`.)*
 
 ---
 

@@ -27,7 +27,7 @@
 - [ ] Commit titles use `[Member][Task ID] Description`.
 - [ ] Working/staged diffs, full staged list and existing tracked content reviewed.
 - [ ] No restricted course materials/source, historical labs, Gradescope metadata, private transcripts, secrets, or unwanted generated artifacts included.
-- [ ] AI assistance fits current AGENTS.md Section 2 / DEC-009 scope; student/AI/instructor provenance, human review and actual verification are recorded. No fabricated results, false independent-authorship claim or invented instructor approval.
+- [ ] AI assistance follows AGENTS.md Section 2 / DEC-012 (full owner-authorized AI permissions); human review and actual verification are recorded with no fabricated results.
 - [ ] Private AI archive completeness recorded honestly; missing exports flagged.
 - [ ] No agent robot motion, hardware controller launches or controller/safety-setting changes; simulation is not claimed as physical safety proof.
 - [ ] Evidence supports status claims; untested work is not marked VERIFIED.

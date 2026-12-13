@@ -153,3 +153,20 @@
   5. **Requested Speed Scaling**: **20% (`0.20`)**. *(Must NOT overwrite stricter course `ur5_interface.speed_limit = 0.25 rad/s`, controller, or lab safety limits; distinguish percentage speed scaling from absolute joint/Cartesian velocity caps; speed scaling alone does not guarantee safe motion; see `ISS-013` regarding unscaled `joint_trajectory_controller`.)*
   6. **Remaining Numerical Parameters**: Qualified from peer-reviewed literature, official Universal Robots UR5 / ROS 2 Jazzy documentation, verified local laboratory evidence, and simulation results (`project_memory/UR5_PARAMETER_QUALIFICATION.md`). Published values and simulation candidates are strictly separated from measured parameters and approved hardware safety limits.
 - **Boundaries**: Does NOT authorize physical robot operation, controller-config modifications, or bypassing Hardware Safety Gate H1 (`AGENTS.md` Sec. 8). All affected teammates (Members B, C, D) are notified via the established coordination process (`TEAM_STATUS.md`, `TASKS.md`, `INTERFACES.md`, `UR5_PARAMETER_QUALIFICATION.md`) without overwriting teammate implementations or branches.
+
+---
+
+## DEC-012 — Owner Lifts All Repository AI Usage Prohibitions & Opens Full AI Assistance Permissions
+
+- **Date / Time**: 2026-12-13T23:00+08:00 (Asia/Shanghai)
+- **Session**: `MA-20261213T224411+0800-7a3e91c4`
+- **Authority**: Explicit owner directive by **Di Xiao (Member A, Repository Owner & Project Lead)**
+- **Status**: Approved repository policy (prospectively supersedes `DEC-001` and `DEC-009` AI-usage restrictions; historical entries remain preserved)
+- **Decision**:
+  - Removed all repository-level AI usage prohibitions and opened **full AI assistance permissions** across `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `README.md`, `.github/ISSUE_TEMPLATE/bug.md`, `.github/PULL_REQUEST_TEMPLATE.md`, `prompts/{MEMBER_A_AGENT,MEMBER_B_AGENT,MEMBER_C_AGENT,MEMBER_D_AGENT,INTEGRATION_REVIEW,RESUME_SESSION}.md`, `project_memory/COLLABORATION_PROTOCOL.md`, and `members/member_a/WORK_PACKAGE.md`.
+  - Removed the `REQ-AI-02` restriction row from `project_memory/REQUIREMENTS.md` per explicit owner instruction (also aligning with remote `origin/feature/integration` `e19e3b2`).
+  - AI agents are now fully permitted by the repository owner to assist with code generation/modification/debugging, algorithm design, unit/integration tests, mathematical derivations, analysis, and technical report/documentation drafting.
+- **Preserved Non-Negotiable Boundaries**:
+  - Truthfulness: never fabricate experimental results, verification evidence, or approvals, and do not rewrite historical records.
+  - Robot physical safety (`AGENTS.md` Sec. 8): no autonomous physical robot motion commands, hardware launches, or safety-setting modifications.
+  - Security & resource hygiene: never commit secrets/tokens (e.g. `Username DiDBro token.txt`) or restricted course materials to public Git. Note truthfully that repository-owner workflow policy does not alter external course grading policies.

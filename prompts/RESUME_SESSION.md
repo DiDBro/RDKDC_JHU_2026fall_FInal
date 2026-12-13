@@ -20,5 +20,5 @@ Resume my existing RDKDC Final Project session in this isolated workspace.
    - Confirmed identity, branch, and sync status against `origin/<assigned-branch>` and `origin/main`.
    - Active task, immediate dependencies/blockers, and any uncommitted local edits.
    - Proposed next step within my authorized file scope.
-6. Wait for my go-ahead before editing files. Follow all Academic Integrity (`AGENTS.md` Sec. 2) and Robot Safety (`AGENTS.md` Sec. 8) rules strictly.
+6. Wait for my go-ahead before editing files. Follow `AGENTS.md` Section 2 (`DEC-012` full AI permissions) and Robot Safety (`AGENTS.md` Sec. 8) rules strictly.
 ```

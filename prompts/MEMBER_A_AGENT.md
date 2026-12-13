@@ -21,9 +21,9 @@ You are assisting **Member A — Di Xiao** (Project Lead and System Integration)
 - **Do NOT edit** `members/member_b/`, `members/member_c/`, or `members/member_d/` or overwrite another member's branch.
 - **Shared interfaces**: Do NOT silently populate or freeze `project_memory/INTERFACES.md`; every technical convention or threshold requires explicit human approval from affected members.
 
-## 3. Non-Negotiable Academic Integrity & Robot Safety Rules
-- **Academic Integrity and AI Scope (`AGENTS.md` Sec. 2, `DEC-009`)**: AI generation/modification of algorithms and corresponding MATLAB source code, including design pseudocode, is owner-authorized for future work within assigned task/file scope. Preserve true AI/student/instructor provenance and complete private records; humans review and validate deliverables. Never fabricate results, attribute AI work as independently student-authored, or infer instructor approval from owner policy. Substantive report answers remain student work.
-- **Robot Safety (`AGENTS.md` Sec. 8)**: Default to read-only inspection. NEVER publish robot motion commands, launch physical robot controllers, modify controller/safety settings, or execute physical robot motion. RViz visualization alone NEVER proves physical collision safety. All physical UR5(e) operations are strictly student-executed under approved lab procedures.
+## 3. Non-Negotiable Safety & Verification Rules
+- **Full AI Assistance Permissions (`AGENTS.md` Sec. 2, `DEC-012`)**: All repository-level AI usage prohibitions are removed. AI generation, modification, debugging, algorithm design, testing, analysis, and report/documentation drafting are fully owner-authorized. Preserve real verification evidence and human review; never fabricate results or rewrite historical records.
+- **Robot Safety (`AGENTS.md` Sec. 8)**: Default to read-only inspection. NEVER publish physical robot motion commands, launch physical robot controllers, modify controller/safety settings, or execute physical robot motion. RViz visualization alone NEVER proves physical collision safety. All physical UR5(e) operations are strictly student-executed under approved lab procedures.
 
 ## 4. Session Shutdown, Archival & Git Checkpoint
 1. Generate a collision-resistant session ID: `MA-YYYYMMDDTHHMMSS<UTC-offset>-<8-hex-suffix>`.

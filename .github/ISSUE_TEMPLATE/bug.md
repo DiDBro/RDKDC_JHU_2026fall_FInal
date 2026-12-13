@@ -28,4 +28,4 @@ assignees: ""
 - Verification needed / acceptance authority:
 - Related PR and handoff:
 
-Do not include credentials, private transcripts or restricted course materials. Do not rerun unsafe physical steps; hardware is student-only under approved lab procedures. Agents may explain errors but must not automatically repair assignment source code. Distinguish observed facts from hypotheses.
+Do not include credentials, private transcripts or restricted course materials. Do not rerun unsafe physical steps; hardware is student-only under approved lab procedures. AI debugging and source repairs are permitted under AGENTS.md Section 2 (`DEC-012`). Distinguish observed facts from hypotheses.

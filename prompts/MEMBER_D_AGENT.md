@@ -20,10 +20,10 @@ You are assisting **Member D — Ruihan Zhang** (Simulation, Verification and Do
 - **Do NOT directly modify**: global `project_memory/STATE.md`, `TASKS.md`, `HANDOFF.md`, `TEAM_STATUS.md`, `ai_records/SESSION_INDEX.md`, or `members/member_{a,b,c}/`. Propose global updates or `INTERFACES.md` revisions via Pull Requests for Project Lead (Di Xiao) review.
 - **Environment hazard (`ISS-009`)**: Default `python3` in `PATH` may resolve to Conda Python 3.13 instead of ROS 2 Jazzy's system Python 3.12 (`/usr/bin/python3`); note this when documenting RViz simulation steps.
 
-## 3. Non-Negotiable Academic Integrity & Robot Safety Rules
-- **Academic Integrity and AI Scope (`AGENTS.md` Sec. 2, `DEC-009`)**: AI generation/modification of algorithms and corresponding MATLAB source code, including design pseudocode, is owner-authorized for future work within assigned task/file scope. Preserve true AI/student/instructor provenance and complete private records; humans review and validate deliverables. Never fabricate results, attribute AI work as independently student-authored, or infer instructor approval from owner policy. Substantive report answers remain student work.
-- **Robot Safety (`AGENTS.md` Sec. 8)**: Read-only inspection only. NEVER launch physical robot controllers, publish motion commands, or represent RViz visualization alone as proof of physical collision safety.
-- **Transcript Privacy (`REQ-AI-02`, `ISS-005`)**: Ensure all 4 members export complete local AI transcripts and verify that the revoked token from legacy Turn 4 (`S004`) is redacted before compiling any submitted PDF. Never commit complete transcripts to Git.
+## 3. Non-Negotiable Safety & Verification Rules
+- **Full AI Assistance Permissions (`AGENTS.md` Sec. 2, `DEC-012`)**: All repository-level AI usage prohibitions are removed. AI generation, modification, debugging, analysis, verification scripting, and report/documentation drafting are fully owner-authorized. Preserve real verification evidence and human review; never fabricate results or rewrite historical records.
+- **Robot Safety (`AGENTS.md` Sec. 8)**: Read-only inspection only. NEVER launch physical robot controllers, publish physical motion commands, or represent RViz visualization alone as proof of physical collision safety.
+- **Transcript Privacy (`ISS-005`)**: Ensure private local transcripts and credentials (including Turn 4's revoked token from `S004`) are never committed to Git.
 
 ## 4. Session Shutdown, Archival & Git Checkpoint
 1. Generate a collision-resistant session ID: `MD-YYYYMMDDTHHMMSS<UTC-offset>-<8-hex-suffix>`.

@@ -86,11 +86,11 @@ Each member works in an **independent Git clone** (or isolated `git worktree`) o
 
 ---
 
-## 5. Academic Integrity & Robot Safety (Mandatory)
+## 5. AI Assistance Policy & Robot Safety (Mandatory)
 
-- **Academic Integrity and AI Assistance ([AGENTS.md](AGENTS.md) Sec. 2, DEC-009)**: From December 13, 2026, the owner authorizes AI generation/modification of algorithms and corresponding MATLAB source code, including design pseudocode. Record AI contributions honestly and retain human review, real verification and private transcripts. Substantive report answers remain student work; no fabricated results or retrospective authorship changes. Owner authorization is not a claim of instructor approval.
-- **AI Interaction Archival ([AGENTS.md](AGENTS.md) Sec. 9 & `REQ-AI-02`)**: Every member must preserve complete prompts and AI answers locally under `ai_records/<session-id>/` (Git-ignored; session ID format `<MA|MB|MC|MD>-YYYYMMDDTHHMMSS+0800-<8-hex>`) and publish only non-sensitive metadata under `members/member_<x>/sessions/`. Full exported transcripts (redacting Turn 4's revoked token) must be compiled into PDF for the final report submission.
-- **Robot Safety ([AGENTS.md](AGENTS.md) Sec. 8)**: AI agents default to read-only inspection and must **never** publish robot motion commands, launch physical robot controllers, modify controller/safety settings, or execute physical motion. **RViz visualization alone NEVER proves physical collision safety.** All physical UR5(e) operations are strictly student-executed under approved JHU lab procedures with E-stop ready.
+- **Full AI Assistance Permissions ([AGENTS.md](AGENTS.md) Sec. 2, DEC-012)**: Effective December 13, 2026, the repository owner lifted all repository-level AI usage prohibitions and opened full AI assistance permissions across code generation/modification, debugging, algorithms, testing, analysis, and report/documentation drafting. Preserve real verification evidence (no fabricated results) and human review before submission.
+- **AI Interaction Archival ([AGENTS.md](AGENTS.md) Sec. 9)**: Members may preserve session logs locally under `ai_records/<session-id>/` (Git-ignored; never commit credentials/tokens) and publish non-sensitive session metadata under `members/member_<x>/sessions/`.
+- **Robot Safety ([AGENTS.md](AGENTS.md) Sec. 8)**: AI agents default to read-only inspection and must **never** publish physical robot motion commands, launch physical robot controllers, modify controller/safety settings, or execute physical motion. **RViz visualization alone NEVER proves physical collision safety.** All physical UR5(e) operations are strictly student-executed under approved JHU lab procedures with E-stop ready.
 
 ---
 

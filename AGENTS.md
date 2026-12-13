@@ -9,30 +9,24 @@
 - Environment: MATLAB, ROS 2, RViz, UR5(e)
 - Deadline: December 16, 2026, midnight Eastern Time
 
-## 2. Academic Integrity and Authorized AI Assistance
+## 2. Authorized AI Assistance — Full Permissions (`DEC-012`)
 
-This is a graded academic project. Effective December 13, 2026 (Asia/Shanghai), the project owner authorizes AI generation and modification of algorithms and their corresponding MATLAB source code, including design explanations and pseudocode, for future work and records (DEC-009 and its source-code confirmation).
+Effective December 13, 2026 (Asia/Shanghai), the repository owner (**Di Xiao**, Project Lead) removes all repository-level AI usage prohibitions and grants **full AI assistance permissions** across all project tasks (`DEC-012`, prospectively superseding `DEC-001` and `DEC-009`).
 
-This is a repository-owner collaboration decision, not evidence of instructor approval. Record course authorization separately when confirmed. This revision supersedes earlier repository prohibitions on AI algorithm and corresponding MATLAB source-code generation/modification prospectively; it does not rewrite previous authorship or claim earlier work was independently student-authored.
+Agents are fully authorized to assist with:
 
-Agents are authorized to assist with:
+- Generating, reviewing, refactoring, and modifying algorithms, MATLAB/ROS 2/Python/shell source code, unit/integration tests, and design explanations/pseudocode.
+- Drafting, editing, and organizing technical reports, mathematical derivations, verification summaries, documentation, and deliverables.
+- Project organization, progress tracking, conceptual guidance, environment diagnostics, error debugging/repairs, archival, and handoff.
 
-- Generating, reviewing and modifying algorithms, their corresponding MATLAB source code, and design explanations/pseudocode within the member's authorized task scope.
-- Project organization, progress tracking, conceptual tutoring and environment diagnostics.
-- Explaining errors, documenting actual work, identifying missing deliverables, archival and handoff.
+Truthfulness, safety, and security guardrails that remain mandatory:
 
-The owner explicitly confirmed that authorization includes the algorithms and corresponding MATLAB source code. Code generation, modification and debugging are permitted within assigned task/file ownership; original instructor/lab resources must not be overwritten without authorization. Students retain responsibility for substantive report answers and standalone mathematical assignment answers outside this authorized scope.
+- Never fabricate experimental results, verification evidence, approvals, or contributions.
+- Preserve truthful historical records (do not rewrite past authorship or claim fabricated verification).
+- Never store, log, or push credentials/tokens, and do not publish restricted third-party materials without owner review.
+- Human owners remain responsible for reviewing and validating work before submission, and for complying with any external course rules independently of this repository's internal workflow.
 
-Agents must NOT:
-
-- Supply substantive report answers or standalone assignment answers outside the authorized scope.
-- Fabricate experimental results, verification evidence, approvals or contributions.
-- Describe AI-generated or AI-modified material as independently student-authored, or remove truthful historical attribution.
-- Upload restricted course materials to external services without authorization.
-
-Every AI-assisted deliverable must record the human owner, agent/provider and session (when known), nature of generation/modification, affected artifacts, human review, and actual verification evidence. Preserve full private prompts/answers and distinguish student-authored, AI-generated, AI-modified and instructor-provided material. Human owners remain accountable for understanding, reviewing and validating work before adoption or submission.
-
-AI assistance does not approve shared interfaces or safety settings, authorize hardware operation, or waive course distribution/privacy rules. Sections 3, 7–11 remain applicable. Shared interface changes require affected-human approval; robot-motion and controller restrictions remain unchanged.
+AI assistance does not silently bypass robot physical safety (`Section 8`) or credential hygiene (`Section 10`). Robot-motion and physical controller safety restrictions remain unchanged.
 
 ## 3. Multi-Member Parallel and Sequential Agent Collaboration
 
@@ -103,7 +97,7 @@ Pay attention to:
 - Cartesian position and orientation errors.
 - Units and coordinate-frame consistency.
 
-Explain concepts and provide algorithm assistance within Section 2's current authorized scope; do not supply other assignment answers outside that scope.
+Explain concepts and provide full algorithm, code, analysis, and documentation assistance under Section 2 (`DEC-012`).
 
 Do not silently assume frame definitions, robot dimensions, joint ordering, tool offsets, or safety thresholds.
 
