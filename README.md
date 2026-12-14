@@ -17,6 +17,7 @@ using SI units (`m`, `rad`, `s`) and the Pen Gripper by default (or bare
 | `rr/` | `+rdkdc_rr`: resolved-rate controller and SE(3) log |
 | `visualization/` | RViz pen gripper mesh (`show_pen_gripper.m`) and table/board/cube scene (`push_scene.m`) |
 | `course_files/` | Course-supplied files, unmodified: `ur5_interface.m`, `tf_frame.m`, `ur5InvKin.m`, `DH.m`, `test_ur5InvKin.m`, plus `ROTX.m`, `ROTZ.m` |
+| `extra/` | Extra task: `write_text.m` writes letters on the board with the pen (IK) |
 | `tests/` | Offline tests: `run_integration_tests.m`, `run_ik_tests.m`, `run_rr_tests.m` |
 | `results/` | Saved run results and test outputs |
 
@@ -87,6 +88,18 @@ PATH=/usr/bin:/bin:$PATH bash tests/ik/replay_tf.sh --headless
   segment is sent in one `move_joints` call (smooth, pen speed `opt.ikCartSpeed`).
 - `IKstep`: waypoint by waypoint with `rdkdc_ik.follow`, checked after each step.
 - `RR`: resolved-rate control, waypoint by waypoint (`opt.rrGain`, `opt.rrSpeed`, `opt.rrSpacing`).
+
+## Extra Task: Writing
+
+After the main task works, and with TA approval:
+
+```matlab
+addpath extra
+R = write_text('JHU');                          % real robot: freedrive the pen tip onto the board first
+R = write_text('JHU', struct('teach', false));  % simulation
+```
+
+Add `/write_path` (MarkerArray) in RViz to see the planned letters. Letters: J H U L T E F I.
 
 ## Notes Before Physical Execution
 
