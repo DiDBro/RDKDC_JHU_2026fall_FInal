@@ -1,19 +1,20 @@
 function result = ur_project(mode, opt)
 % Main script: UR5 push-and-place with IK or RR control
-% mode: 'IK' or 'RR'   opt: optional settings   result: errors and status
+% mode: 'IKtraj' (= 'IK'), 'IKstep' or 'RR'   opt: optional settings   result: errors and status
 % choose control mode
 if nargin < 1 || isempty(mode)
-    raw = strtrim(input('Select control mode (IK or RR) [IK]: ', 's'));
+    raw = strtrim(input('Select control mode (IKtraj, IKstep or RR) [IKtraj]: ', 's'));
     if isempty(raw)
-        mode = 'IK';
+        mode = 'IKTRAJ';
     else
         mode = upper(raw);
     end
 else
     mode = upper(char(mode));
 end
-assert(ismember(mode, {'IK', 'RR'}), 'ur_project:InvalidMode', ...
-    'Control mode must be ''IK'' or ''RR''.');
+if strcmp(mode, 'IK'), mode = 'IKTRAJ'; end
+assert(ismember(mode, {'IKTRAJ', 'IKSTEP', 'RR'}), 'ur_project:InvalidMode', ...
+    'Control mode must be ''IKtraj'', ''IKstep'' or ''RR''.');
 
 % settings and paths
 if nargin < 2 || isempty(opt)
@@ -66,6 +67,10 @@ else
 end
 
 % plan (1) -> (end) -> (2) path
+if strcmp(mode, 'RR')
+    % RR: fewer waypoints, faster joints
+    cfg.waypointSpacing = cfg.rrSpacing;
+end
 plan = rdkdc_int.buildPushPlan(g1, cfg);
 fprintf('Start (1): [%.4f, %.4f, %.4f] | Push (end): [%.4f, %.4f, %.4f] | Target (2): [%.4f, %.4f, %.4f]\n', ...
     plan.g1(1:3, 4), plan.gEnd(1:3, 4), plan.g2(1:3, 4));
@@ -110,16 +115,18 @@ ikCfg = struct( ...
     'segmentSafe',       @(~, ~, ~) true);
 
 % pick controller
-if strcmp(mode, 'IK') && strcmp(cfg.ikMode, 'trajectory')
+if strcmp(mode, 'IKTRAJ')
     runPath = @(targets) ikTrajectory(targets, cfg, io, ur);
-elseif strcmp(mode, 'IK')
+elseif strcmp(mode, 'IKSTEP')
     runPath = @(targets) rdkdc_ik.follow(targets, ikCfg, io);
 else
+    rrSafe = cfg;
+    rrSafe.maxSpeed = min(cfg.rrSpeed, 0.25) * ones(6, 1);
     rrCfg = struct( ...
         'model',             @rdkdc_ik.model, ...
         'tool',              cfg.tool, ...
         'jointLimits',       cfg.jointLimits, ...
-        'maxSpeed',          cfg.maxSpeed, ...
+        'maxSpeed',          rrSafe.maxSpeed, ...
         'dt',                cfg.dt, ...
         'gain',              cfg.rrGain, ...
         'maxStep',           cfg.maxStep, ...
@@ -129,7 +136,7 @@ else
         'damping',           cfg.rrDamping, ...
         'sigmaStop',         cfg.sigmaStop, ...
         'maxIterations',     cfg.rrMaxIterations, ...
-        'segmentSafe',       @(qFrom, qTo, dt) rdkdc_int.segmentSafe(qFrom, qTo, dt, cfg, false));
+        'segmentSafe',       @(qFrom, qTo, dt) rdkdc_int.segmentSafe(qFrom, qTo, dt, rrSafe, false));
     runPath = @(targets) rdkdc_rr.follow(targets, rrCfg, io);
 end
 
@@ -178,6 +185,12 @@ end
 
 % back to home
 moveJointsSafe(io, io.read(), cfg.qHome, cfg, true);
+% then arm straight up (ur5_interface home), slow joint move away from table
+qUp = [0; -pi/2; 0; -pi/2; 0; 0];
+qNow = io.read();
+T = max(4, max(abs(qUp - qNow)) / cfg.jointMoveSpeed);
+io.move(qUp, T);
+io.wait(T);
 
 result.success = result.segA.success && ...
     isfield(result, 'segB') && result.segB.success && ...

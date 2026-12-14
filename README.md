@@ -57,7 +57,7 @@ ros2 launch rdkdc ur5_simulation.launch.py
 
 ```matlab
 restoredefaultpath;
-result = ur_project('IK');   % or 'RR' (omit argument for interactive prompt)
+result = ur_project('IKtraj');   % or 'IKstep', 'RR' (omit argument for prompt)
 ```
 
 3. In RViz, add TF and Marker displays for `/pen_gripper_marker` and
@@ -77,13 +77,16 @@ Optional UR5 URDF kinematic consistency check (after running the offline suite):
 PATH=/usr/bin:/bin:$PATH bash tests/ik/replay_tf.sh --headless
 ```
 
-## IK Execution
+## Control Modes
 
-Default `opt.ikMode = 'trajectory'`: each segment is solved with `ur5InvKin`
-(solution closest to the previous waypoint), every step is checked with
-`segmentSafe`, then the whole segment is sent in one `move_joints` call
-(smooth motion, pen speed `opt.ikCartSpeed` = 0.02 m/s).
-`opt.ikMode = 'stepwise'` moves waypoint by waypoint. RR is always stepwise.
+`ur_project(mode)` with `mode` = `'IKtraj'` (same as `'IK'`), `'IKstep'` or `'RR'`
+(or no argument: prompt).
+
+- `IKtraj`: every waypoint of a segment is solved with `ur5InvKin` (solution
+  closest to the previous one), each step is checked with `segmentSafe`, then the
+  segment is sent in one `move_joints` call (smooth, pen speed `opt.ikCartSpeed`).
+- `IKstep`: waypoint by waypoint with `rdkdc_ik.follow`, checked after each step.
+- `RR`: resolved-rate control, waypoint by waypoint (`opt.rrGain`, `opt.rrSpeed`, `opt.rrSpacing`).
 
 ## Notes Before Physical Execution
 

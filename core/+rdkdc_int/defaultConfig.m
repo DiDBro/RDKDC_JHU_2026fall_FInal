@@ -41,11 +41,12 @@ cfg.angleTolerance    = 0.01;
 cfg.jointTolerance    = 0.01;
 cfg.fkPositionTol     = 1e-6;
 cfg.fkRotationTol     = 1e-6;
-cfg.rrGain            = 2.5;
+cfg.rrGain            = 3.0;
 cfg.rrDamping         = 1e-3;
 cfg.rrMaxIterations   = 80;
+cfg.rrSpeed           = 0.15;
+cfg.rrSpacing         = 0.01;
 cfg.waitMarginS       = 0.05;
-cfg.ikMode            = 'trajectory';
 cfg.ikCartSpeed       = 0.02;
 
 % run options
