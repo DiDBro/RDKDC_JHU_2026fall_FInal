@@ -52,6 +52,8 @@ if strcmpi(cfg.teachMode, 'freedrive')
     ur.switch_to_ros_control();
     pause(1.0);
     g1 = rdkdc_ik.model(qTaught) * cfg.tool;
+    fprintf('pen axis z = %.2f, sin(q5) = %.2f\n', g1(3, 3), sin(qTaught(5)));
+    assert(abs(sin(qTaught(5))) > 0.1, 'Wrist singular, teach again with the pen down');
 else
     g1 = cfg.startPose;
 end
@@ -97,7 +99,9 @@ ikCfg = struct( ...
     'radii',             cfg.radii, ...
     'segmentSafe',       @(~, ~, ~) true);
 
-if strcmp(mode, 'IK')
+if strcmp(mode, 'IK') && strcmp(cfg.ikMode, 'trajectory')
+    runPath = @(targets) ikTrajectory(targets, cfg, io, ur);
+elseif strcmp(mode, 'IK')
     runPath = @(targets) rdkdc_ik.follow(targets, ikCfg, io);
 else
     rrCfg = struct( ...
@@ -191,4 +195,52 @@ moveCfg.maxSpeed = vSafe * ones(6, 1);
 assert(ok, 'ur_project:UnsafeJointMove', 'Blocked joint transition (%s).', reason);
 io.move(qTo, T);
 io.wait(T);
+end
+
+
+function r = ikTrajectory(G, cfg, io, ur)
+% IK path: solve every pose, pick the closest solution, send all at once
+% G: 4x4xn pen poses   r: success, status
+q = io.read();
+n = size(G, 3);
+Q = zeros(6, n);
+t = zeros(1, n);
+g = rdkdc_ik.model(q) * cfg.tool;
+p = g(1:3, 4);
+r.success = false;
+for k = 1:n
+    th = real(ur5InvKin(G(:, :, k) / cfg.tool));
+    th = th - 2*pi*round((th - q) / (2*pi));
+    d = max(abs(th - q));
+    for j = 1:8
+        if ~(norm(rdkdc_ik.model(th(:, j)) * cfg.tool - G(:, :, k)) < 1e-6)
+            d(j) = inf;
+        end
+    end
+    [dmin, j] = min(d);
+    if isinf(dmin)
+        r.status = sprintf('no IK at waypoint %d', k);
+        return
+    end
+    t(k) = max([0.05, norm(G(1:3, 4, k) - p) / cfg.ikCartSpeed, dmin / cfg.maxJointSpeed]);
+    [ok, why] = rdkdc_int.segmentSafe(q, th(:, j), t(k), cfg, false);
+    if ~ok
+        r.status = sprintf('%s at waypoint %d', why, k);
+        return
+    end
+    q = th(:, j);
+    p = G(1:3, 4, k);
+    Q(:, k) = q;
+end
+if isempty(ur)
+    for k = 1:n
+        io.move(Q(:, k), t(k));
+    end
+else
+    ur.move_joints(Q, t);
+    pause(sum(t) + 0.5);
+end
+e = rdkdc_int.computePoseError(io.read(), cfg.tool, G(:, :, end));
+r.success = e.dR3 < 0.005;
+r.status = sprintf('end error %.1f mm', 1000 * e.dR3);
 end

@@ -39,6 +39,8 @@ cfg.rrGain            = 2.5;
 cfg.rrDamping         = 1e-3;
 cfg.rrMaxIterations   = 80;
 cfg.waitMarginS       = 0.05;
+cfg.ikMode            = 'trajectory';
+cfg.ikCartSpeed       = 0.02;
 
 cfg.offline           = false;
 cfg.mockDriftRad      = 0.0;
