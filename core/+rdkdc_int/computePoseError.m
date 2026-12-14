@@ -1,0 +1,9 @@
+function e = computePoseError(q, tool, gd)
+% d_SO3 and d_R3 between reached pose and desired pose gd
+g = rdkdc_ik.model(q) * tool;
+dR = g(1:3, 1:3) - gd(1:3, 1:3);
+e = struct( ...
+    'pose', g, ...
+    'dSO3', sqrt(max(0, trace(dR * dR'))), ...
+    'dR3',  norm(g(1:3, 4) - gd(1:3, 4)));
+end

@@ -1,4 +1,7 @@
 function result = ur_project(mode, opt)
+% Main script: UR5 push-and-place with IK or RR control
+% mode: 'IK' or 'RR'   opt: optional settings   result: errors and status
+% choose control mode
 if nargin < 1 || isempty(mode)
     raw = strtrim(input('Select control mode (IK or RR) [IK]: ', 's'));
     if isempty(raw)
@@ -12,12 +15,13 @@ end
 assert(ismember(mode, {'IK', 'RR'}), 'ur_project:InvalidMode', ...
     'Control mode must be ''IK'' or ''RR''.');
 
+% settings and paths
 if nargin < 2 || isempty(opt)
     opt = struct();
 end
 
 repoRoot = fileparts(mfilename('fullpath'));
-addpath(fullfile(repoRoot, 'members', 'member_a', 'integration'), '-begin');
+addpath(fullfile(repoRoot, 'core'), '-begin');
 
 wantOffline = isfield(opt, 'offline') && logical(opt.offline);
 ifaceDirOpt = '';
@@ -29,6 +33,7 @@ if isempty(cfg.resultsDir)
     cfg.resultsDir = fullfile(repoRoot, 'results');
 end
 
+% robot connection (real/sim) or offline mock
 ur = [];
 if cfg.offline
     io = rdkdc_int.createMockIo(cfg.qHome, cfg);
@@ -38,11 +43,13 @@ else
     io = rdkdc_int.createRosIo(ur, cfg);
 end
 
+% start from home
 qInit = io.read();
 if max(abs(qInit - cfg.qHome)) > 1e-3
     moveJointsSafe(io, qInit, cfg.qHome, cfg, true);
 end
 
+% teach start (1) with freedrive, or use sample start
 if strcmpi(cfg.teachMode, 'freedrive')
     assert(~cfg.offline, 'ur_project:FreedriveOffline', ...
         'Freedrive requires a live ROS 2 connection.');
@@ -58,10 +65,12 @@ else
     g1 = cfg.startPose;
 end
 
+% plan (1) -> (end) -> (2) path
 plan = rdkdc_int.buildPushPlan(g1, cfg);
 fprintf('Start (1): [%.4f, %.4f, %.4f] | Push (end): [%.4f, %.4f, %.4f] | Target (2): [%.4f, %.4f, %.4f]\n', ...
     plan.g1(1:3, 4), plan.gEnd(1:3, 4), plan.g2(1:3, 4));
 
+% show frames, pen and scene in RViz
 rvizFrames = {};
 if ~cfg.offline && cfg.showRviz
     rvizFrames{1} = tf_frame('base_link', 'push_1',   plan.g1);
@@ -79,6 +88,7 @@ if ~cfg.offline && cfg.showRviz
     end
 end
 
+% IK settings
 ikCfg = struct( ...
     'solver',            @rdkdc_ik.inverse, ...
     'tool',              cfg.tool, ...
@@ -99,6 +109,7 @@ ikCfg = struct( ...
     'radii',             cfg.radii, ...
     'segmentSafe',       @(~, ~, ~) true);
 
+% pick controller
 if strcmp(mode, 'IK') && strcmp(cfg.ikMode, 'trajectory')
     runPath = @(targets) ikTrajectory(targets, cfg, io, ur);
 elseif strcmp(mode, 'IK')
@@ -122,6 +133,7 @@ else
     runPath = @(targets) rdkdc_rr.follow(targets, rrCfg, io);
 end
 
+% move above (1)
 qNow = io.read();
 vSafe = min(cfg.jointMoveSpeed, 0.25);
 approachCfg = ikCfg;
@@ -134,14 +146,17 @@ assert(~isempty(qAbove1), 'ur_project:NoSafeApproach', ...
     'No safe approach IK solution (%s).', info.status);
 moveJointsSafe(io, qNow, qAbove1, cfg, false);
 
+% result struct
 result = struct('mode', mode, 'config', cfg, 'plan', plan, 'success', false);
 result.timestamp = char(datetime('now', 'TimeZone', 'local', 'Format', 'yyyy-MM-dd''T''HH:mm:ssXXX'));
 
+% A: down to (1), error at start
 result.segA = runPath(plan.segA);
 result.err1 = rdkdc_int.computePoseError(io.read(), cfg.tool, plan.g1);
 fprintf('Start (1):  status=%s | d_SO3=%.3e | d_R3=%.3e m\n', ...
     result.segA.status, result.err1.dSO3, result.err1.dR3);
 
+% B: push, lift, move over cube, down to (2), error at target
 if result.segA.success
     result.segB = runPath(plan.segB);
     result.err2 = rdkdc_int.computePoseError(io.read(), cfg.tool, plan.g2);
@@ -152,6 +167,7 @@ if result.segA.success
     end
 end
 
+% C: push cube back and lift
 if isfield(result, 'segB') && result.segB.success
     result.segC = runPath(plan.segC);
     result.errBack = rdkdc_int.computePoseError(io.read(), cfg.tool, plan.gAboveBack);
@@ -160,6 +176,7 @@ if isfield(result, 'segB') && result.segB.success
     end
 end
 
+% back to home
 moveJointsSafe(io, io.read(), cfg.qHome, cfg, true);
 
 result.success = result.segA.success && ...
@@ -167,6 +184,7 @@ result.success = result.segA.success && ...
     isfield(result, 'segC') && result.segC.success;
 result.ioStats = io.stats();
 
+% save results
 if cfg.saveResults
     if ~exist(cfg.resultsDir, 'dir')
         mkdir(cfg.resultsDir);
@@ -183,6 +201,7 @@ end
 
 
 function moveJointsSafe(io, qFrom, qTo, cfg, allowSingularStart)
+% joint move with safety check
 vSafe = min(cfg.jointMoveSpeed, 0.25);
 maxDq = max(abs(qTo - qFrom));
 if maxDq <= 1e-6

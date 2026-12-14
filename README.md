@@ -9,19 +9,16 @@ using SI units (`m`, `rad`, `s`) and the Pen Gripper by default (or bare
 
 ## Directory Structure
 
-| Path | Description |
+| Folder | Function |
 | --- | --- |
-| `ur_project.m` | Main push-and-place script (mode selection, teaching, planning, safety, error reporting) |
-| `members/member_a/integration/` | Configuration (`defaultConfig`), path setup, push planner, safety checks, ROS/mock I/O adapters, and `run_integration_tests.m` |
-| `members/member_b/ik/` | UR5 analytical FK/Body Jacobian (`+rdkdc_ik`), IK branch selection, tool/pivot utilities, supplied IK dependencies (`deps/`), and tests |
-| `members/member_b/pen_gripper/` | Pen gripper STL mesh and RViz marker helper (`show_pen_gripper.m`) |
-| `members/member_b/push_test/` | RViz table/whiteboard/cube scene helper (`push_scene.m`) |
-| `members/member_c/rr/` | UR5 resolved-rate controller (`+rdkdc_rr`), SE(3) pose logarithm, and tests |
-| `dependencies/ur5e_interface/` | Course-supplied MATLAB ROS 2 interface classes (`ur5_interface.m`, `tf_frame.m`) |
-
-Course-supplied files (`dependencies/ur5e_interface/{ur5_interface,tf_frame}.m`
-and `members/member_b/ik/deps/{ur5InvKin,DH,test_ur5InvKin}.m`) are included
-unmodified alongside reused rotation helpers (`ROTX.m`, `ROTZ.m`).
+| `ur_project.m` | Main script: mode selection, teaching, planning, control, error report |
+| `core/` | `+rdkdc_int`: default settings, path setup, push path planner, safety check, robot I/O, pose error |
+| `ik/` | `+rdkdc_ik`: UR5 forward kinematics and Jacobian, IK solution selection, pen-tip calibration |
+| `rr/` | `+rdkdc_rr`: resolved-rate controller and SE(3) log |
+| `visualization/` | RViz pen gripper mesh (`show_pen_gripper.m`) and table/board/cube scene (`push_scene.m`) |
+| `course_files/` | Course-supplied files, unmodified: `ur5_interface.m`, `tf_frame.m`, `ur5InvKin.m`, `DH.m`, `test_ur5InvKin.m`, plus `ROTX.m`, `ROTZ.m` |
+| `tests/` | Offline tests: `run_integration_tests.m`, `run_ik_tests.m`, `run_rr_tests.m` |
+| `results/` | Saved run results and test outputs |
 
 ## Offline Run & Integration Tests
 
@@ -39,12 +36,11 @@ Run the full offline integration test suite:
 
 ```matlab
 restoredefaultpath;
-addpath(fullfile(pwd, 'members', 'member_a', 'integration'));
+addpath(fullfile(pwd, 'tests'));
 summary = run_integration_tests();
 ```
 
-Test outputs are written to `results/`, `members/member_b/ik/results/`, and
-`members/member_c/rr/test_results.json`.
+Test outputs are written to `results/`.
 
 ## ROS 2 / RViz Simulation & Freedrive
 
@@ -73,13 +69,21 @@ For physical freedrive teaching of start pose `(1)`, set
 to ROS control via `ur.switch_to_ros_control()`). Additional overrides
 (`usePen`, `tool`, `zMin`, `startPose`, `pushDir`, `maxJointSpeed`,
 `ifaceDir`) are defined in
-`members/member_a/integration/+rdkdc_int/defaultConfig.m`.
+`core/+rdkdc_int/defaultConfig.m`.
 
 Optional UR5 URDF kinematic consistency check (after running the offline suite):
 
 ```bash
-PATH=/usr/bin:/bin:$PATH bash members/member_b/ik/tests/replay_tf.sh --headless
+PATH=/usr/bin:/bin:$PATH bash tests/ik/replay_tf.sh --headless
 ```
+
+## IK Execution
+
+Default `opt.ikMode = 'trajectory'`: each segment is solved with `ur5InvKin`
+(solution closest to the previous waypoint), every step is checked with
+`segmentSafe`, then the whole segment is sent in one `move_joints` call
+(smooth motion, pen speed `opt.ikCartSpeed` = 0.02 m/s).
+`opt.ikMode = 'stepwise'` moves waypoint by waypoint. RR is always stepwise.
 
 ## Notes Before Physical Execution
 
