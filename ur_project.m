@@ -1,20 +1,21 @@
 function result = ur_project(mode, opt)
-% Main script: UR5 push-and-place with IK or RR control
-% mode: 'IKtraj' (= 'IK'), 'IKstep' or 'RR'   opt: optional settings   result: errors and status
+% UR5 push-and-place using IK or resolved-rate control
+% mode: 'IKtraj' (or 'IK'), 'IKstep', 'RR'   opt: settings   result: errors
+
 % choose control mode
 if nargin < 1 || isempty(mode)
-    raw = strtrim(input('Select control mode (IKtraj, IKstep or RR) [IKtraj]: ', 's'));
-    if isempty(raw)
-        mode = 'IKTRAJ';
-    else
-        mode = upper(raw);
-    end
-else
-    mode = upper(char(mode));
+    mode = input('Choose IKtraj, IKstep or RR [IKtraj]: ', 's');
 end
-if strcmp(mode, 'IK'), mode = 'IKTRAJ'; end
-assert(ismember(mode, {'IKTRAJ', 'IKSTEP', 'RR'}), 'ur_project:InvalidMode', ...
-    'Control mode must be ''IKtraj'', ''IKstep'' or ''RR''.');
+
+mode = upper(strtrim(char(mode)));
+
+if isempty(mode) || strcmp(mode, 'IK')
+    mode = 'IKTRAJ';
+end
+
+if ~ismember(mode, {'IKTRAJ', 'IKSTEP', 'RR'})
+    error('ur_project:InvalidMode', 'Choose IKtraj, IKstep or RR.');
+end
 
 % settings and paths
 if nargin < 2 || isempty(opt)
