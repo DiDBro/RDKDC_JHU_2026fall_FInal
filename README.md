@@ -12,7 +12,7 @@ using SI units (`m`, `rad`, `s`) and the Pen Gripper by default (or bare
 | Folder | Function |
 | --- | --- |
 | `ur_project.m` | Main script: mode selection, teaching, planning, control, error report |
-| `core/` | `+rdkdc_int`: default settings, path setup, push path planner, safety check, robot I/O, pose error |
+| `core/` | `+rdkdc_int`: default settings, path setup, push path planner, IK path planner (`ikPlan`), safety check, home and approach moves (`safeIK`, `moveToPose`, `goHome`), robot I/O, pose error |
 | `ik/` | `+rdkdc_ik`: UR5 forward kinematics and Jacobian, IK solution selection, pen-tip calibration |
 | `rr/` | `+rdkdc_rr`: resolved-rate controller and SE(3) log |
 | `visualization/` | RViz pen gripper mesh (`show_pen_gripper.m`) and table/board/cube scene (`push_scene.m`) |
@@ -91,15 +91,17 @@ PATH=/usr/bin:/bin:$PATH bash tests/ik/replay_tf.sh --headless
 
 ## Extra Task: Writing
 
-After the main task works, and with TA approval:
+`extra/write_text.m` uses the same settings, home, teaching, IK planner
+(`rdkdc_int.ikPlan`) and safety check as `ur_project.m`. After the main task
+works, and with TA approval:
 
 ```matlab
 addpath extra
-R = write_text('JHU');                          % real robot: freedrive the pen tip onto the board first
-R = write_text('JHU', struct('teach', false));  % simulation
+R = write_text('JHU');                                     % simulation (sample start)
+R = write_text('JHU', struct('teachMode', 'freedrive'));   % real robot: pen tip on the board
 ```
 
-Add `/write_path` (MarkerArray) in RViz to see the planned letters. Letters: J H U L T E F I.
+Add `/write_path` (MarkerArray) in RViz to see the planned letters. Letters: J H U. Settings: `letterHeight`, `penUp`, `writeStart` in `defaultConfig.m`.
 
 ## Notes Before Physical Execution
 

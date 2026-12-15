@@ -1,302 +1,169 @@
-function R = write_text(txt, opt)
-% WRITE_TEXT  extra task: write letters on the white board with the pen (IK control)
-%   R = write_text()            writes 'JHU'
-%   R = write_text('HUJ', opt)  any word made of the letters in font() below
-%
-% Steps:
-%   1. teach: freedrive the pen tip onto the board, pen vertical (pointing down)
-%      this point is the bottom-left corner of the first letter
-%   2. preview: the planned strokes are drawn in RViz (/write_path, MarkerArray)
-%   3. Enter: lift -> home -> write each stroke (pen down, draw, pen up) -> home
-% Every waypoint is solved with ur5InvKin first (whole path checked before
-% moving), then each stroke is sent as one smooth trajectory.
-%
-% Robot: ros2 launch rdkdc ur5_interface.launch.py (+ control program running)
-% Sim:   ros2 launch rdkdc ur5_simulation.launch.py, use opt.teach = false
+function result = write_text(txt, opt)
+% Extra task: write letters (J, H, U) on the board with the pen, IK control
+% txt: word, e.g. 'JHU'   opt: settings like ur_project   result: errors
 
-if nargin < 1 || isempty(txt), txt = 'JHU'; end
-txt = upper(char(txt));
-
-% ---------------- options ----------------
-here = fileparts(mfilename('fullpath'));
-repo = fileparts(here);
-o.teach    = true;                 % false: use o.start (simulation)
-o.start    = [0 -1 0 0.35; -1 0 0 0.45; 0 0 -1 0.01; 0 0 0 1];  % pen down
-o.phi      = 0;                    % pen bracket angle about tool0 z (deg)
-o.tip      = [-0.049; 0; 0.12228]; % pen tip in bracket frame (m)
-o.height   = 0.05;                 % letter height (m)
-o.press    = 0.0;                  % push the pen this much below the taught point (m)
-o.penUp    = 0.02;                 % pen-up height between strokes (m)
-o.textDir  = [];                   % writing direction in base_link xy, [] = auto
-o.spacing  = 0.002;                % waypoint spacing (m)
-o.vCart    = 0.02;                 % pen speed (m/s)
-o.vJoint   = 0.15;                 % max joint speed (rad/s)
-o.showPath = true;                 % draw the planned strokes in RViz
-if nargin >= 2
-    f = fieldnames(opt);
-    for k = 1:numel(f), o.(f{k}) = opt.(f{k}); end
+if nargin < 1 || isempty(txt)
+    txt = 'JHU';
+end
+if nargin < 2
+    opt = struct();
 end
 
-% ---------------- paths and tool ----------------
-addpath(fullfile(repo, 'core'), '-begin');
-rdkdc_int.setupPaths(repo, '', true);
-c = cosd(o.phi); s = sind(o.phi);
-X = [c -s 0 0; s c 0 0; 0 0 1 0; 0 0 0 1] * [eye(3) o.tip; 0 0 0 1];
+% settings and paths
+repoRoot = fileparts(fileparts(mfilename('fullpath')));
+addpath(fullfile(repoRoot, 'core'), '-begin');
+rdkdc_int.setupPaths(repoRoot, '', true);
+cfg = rdkdc_int.defaultConfig(opt);
 
-% ---------------- robot ----------------
+% robot
 ur = ur5_interface();
-pause(2);
-io.read = @() reshape(ur.get_current_joints(), 6, 1);
+pause(1.0);
+io = rdkdc_int.createRosIo(ur, cfg);
 
-% ---------------- teach the start point ----------------
-if o.teach
-    try
-        ur.switch_to_pendant_control();
-        input('TEACH: freedrive the pen tip onto the board (pen DOWN), then press Enter: ', 's');
-        q0 = io.read();
-        ur.switch_to_ros_control();
-        pause(2);
-    catch err
-        fprintf('switch service failed (%s)\n', err.message);
-        disp('  1. pendant: stop the program, hold Freedrive, put the pen tip on the board');
-        disp('  2. pendant: play the program again');
-        input('  3. press Enter here: ', 's');
-    end
-    q0 = io.read();
-    g0 = rdkdc_ik.model(q0) * X;
-    fprintf('taught q = [%s]\n', sprintf('%.2f ', q0));
-    fprintf('pen axis z = %.2f (want about -1)  |sin q5| = %.2f\n', g0(3, 3), abs(sin(q0(5))));
-    assert(g0(3, 3) < -0.9, 'pen is not vertical. Teach again with the pen pointing down.');
-    assert(abs(sin(q0(5))) > 0.1, 'wrist singular. Teach again: turn the wrist.');
+% go to home first
+rdkdc_int.moveJointsSafe(io, io.read(), cfg.qHome, cfg, true);
+
+% teach the start point with freedrive (pen tip on the board), or use sample start
+if strcmpi(cfg.teachMode, 'freedrive')
+    ur.switch_to_pendant_control();
+    backToRos = onCleanup(@() ur.switch_to_ros_control());
+    input('Move the pen tip onto the board (pen down) in freedrive, then press Enter: ', 's');
+    qTaught = io.read();
+    clear backToRos
+    pause(1.0);
+    g0 = rdkdc_ik.model(qTaught) * cfg.tool;
+    fprintf('pen axis z = %.2f, sin(q5) = %.2f\n', g0(3, 3), sin(qTaught(5)));
+    assert(g0(3, 3) < -0.9, 'Pen not vertical, teach again with the pen down');
+    assert(abs(sin(qTaught(5))) > 0.1, 'Wrist singular, teach again');
 else
-    g0 = o.start;
-    q0 = [];
+    g0 = cfg.writeStart;
 end
 
-% ---------------- writing frame ----------------
+% letter frame: x along the text, y up the letter, board = taught height
 p0 = g0(1:3, 4);
-if isempty(o.textDir)
-    % reader stands on the far side, facing the robot
-    r = p0(1:2) / norm(p0(1:2));
-    o.textDir = [-r(2); r(1)];
-end
-ex = [o.textDir(:) / norm(o.textDir); 0];        % along the text
-ey = [-ex(2); ex(1); 0];                          % letter up
-zMin = p0(3) - o.press - 0.01;                    % pen tip may not go lower
+r = p0(1:2) / norm(p0(1:2));
+ex = [-r(2); r(1); 0];
+ey = [-r(1); -r(2); 0];
+cfg.zMin = p0(3) - 0.01;
+up = [0; 0; cfg.penUp];
 
-% strokes in base_link, each 3 x n, pen tip at board height
+% strokes in base_link
 S = {};
-cursor = 0;
-for ch = txt
-    if ch == ' ', cursor = cursor + 0.6; continue, end
-    L = font(ch);
-    for k = 1:numel(L)
-        uv = L{k};
-        P = p0 + o.height * (ex * (uv(1, :) + cursor) + ey * uv(2, :));
-        P(3, :) = p0(3) - o.press;
-        S{end + 1} = densify(P, o.spacing); %#ok<AGROW>
+for i = 1:length(txt)
+    L = letter(upper(txt(i)));
+    for k = 1:length(L)
+        S{end + 1} = p0 + cfg.letterHeight * (ex * (L{k}(1, :) + 0.85 * (i - 1)) + ey * L{k}(2, :)); %#ok<AGROW>
     end
-    cursor = cursor + 0.85;
-end
-fprintf('writing "%s": %d strokes, %.1f cm wide, %.1f cm high\n', txt, numel(S), ...
-    100 * o.height * (cursor - 0.25), 100 * o.height);
-
-% pose list: pen-up above start, down, draw, up
-Rpen = g0(1:3, 1:3);
-up = [0; 0; o.penUp];
-W = cell(size(S));
-for k = 1:numel(S)
-    P = [S{k}(:, 1) + up, S{k}, S{k}(:, end) + up];
-    W{k} = densifyPoses(P, Rpen, o.spacing);
 end
 
-% ---------------- preview ----------------
-if o.showPath
-    showPath(S);
-    f0 = tf_frame('base_link', 'write_start', g0);
+% pen poses: up -> down -> draw -> up, then to the next stroke
+R0 = g0(1:3, 1:3);
+P = [];
+for k = 1:length(S)
+    P = [P, S{k}(:, 1) + up, S{k}, S{k}(:, end) + up]; %#ok<AGROW>
 end
-if isempty(q0), q0 = io.read(); end
+G = poses(P, R0, 0.002);
 
 % check the whole path with IK before moving
-qA = bestIK(poseAt(Rpen, S{1}(:, 1) + up), X, reshape(ur.home, 6, 1), zMin);
-Q = cell(size(W)); T = cell(size(W));
-q = qA;
-for k = 1:numel(W)
-    [Q{k}, T{k}, msg] = ikSolve(W{k}, X, q, zMin, o);
-    assert(isempty(msg), 'stroke %d: %s', k, msg);
-    q = Q{k}(:, end);
-end
-fprintf('IK ok for all %d strokes, about %.0f s of writing\n', numel(W), sum(cellfun(@sum, T)));
-input('Check /write_path in RViz. Enter to move, Ctrl+C to stop: ', 's');
+q0 = rdkdc_int.safeIK(G(:, :, 1), cfg, cfg.qHome);
+[~, t, status] = rdkdc_int.ikPlan(G, cfg, q0);
+assert(strcmp(status, 'ok'), 'Writing path: %s', status);
+fprintf('Writing "%s": %d strokes, about %.0f s\n', txt, length(S), sum(t));
 
-% ---------------- move ----------------
-if o.teach
-    disp('lift from the board');
-    [Ql, Tl, msg] = ikSolve(densifyPoses([p0, p0 + up + [0; 0; 0.03]], Rpen, o.spacing), X, q0, zMin, o);
-    assert(isempty(msg), 'lift: %s', msg);
-    send(ur, Ql, Tl);
+% show the letters in RViz and wait
+if cfg.showRviz
+    showPath(S);
 end
-disp('go home');
-moveSlow(ur, reshape(ur.home, 6, 1), o.vJoint);
-disp('go above the first stroke');
-moveSlow(ur, qA, o.vJoint);
-
-R = struct('text', txt, 'g0', g0, 'strokes', {S}, 'err', zeros(1, numel(W)));
-for k = 1:numel(W)
-    fprintf('stroke %d of %d\n', k, numel(W));
-    % small joint move to the planned start of this stroke (pen up)
-    qNow = io.read();
-    if max(abs(Q{k}(:, 1) - qNow)) > 1e-3
-        Tm = max(0.5, max(abs(Q{k}(:, 1) - qNow)) / o.vJoint);
-        ur.move_joints(Q{k}(:, 1), Tm); pause(Tm + 0.5);
-    end
-    send(ur, Q{k}(:, 2:end), T{k}(2:end));
-    g = rdkdc_ik.model(io.read()) * X;
-    R.err(k) = norm(g(1:3, 4) - W{k}(1:3, 4, end));
+if cfg.confirmBeforeMove
+    input('Check /write_path in RViz. Press Enter to run, Ctrl+C to abort: ', 's');
 end
-fprintf('end-of-stroke position error: max %.2f mm\n', 1000 * max(R.err));
 
-disp('go home');
-moveSlow(ur, reshape(ur.home, 6, 1), o.vJoint);
-if ~exist(fullfile(repo, 'results'), 'dir'), mkdir(fullfile(repo, 'results')); end
-save(fullfile(repo, 'results', 'write_result.mat'), 'R');
+% lift the pen, move above the first stroke
+if strcmpi(cfg.teachMode, 'freedrive')
+    [Q, t, status] = rdkdc_int.ikPlan(poses([p0, p0 + up], R0, 0.002), cfg, io.read());
+    assert(strcmp(status, 'ok'), 'Lift: %s', status);
+    ur.move_joints(Q, t);
+    pause(sum(t) + 0.5);
+end
+rdkdc_int.moveToPose(io, G(:, :, 1), cfg);
+
+% write everything in one trajectory
+[Q, t, status] = rdkdc_int.ikPlan(G, cfg, io.read());
+assert(strcmp(status, 'ok'), 'Writing path: %s', status);
+ur.move_joints(Q, t);
+pause(sum(t) + 0.5);
+e = rdkdc_int.computePoseError(io.read(), cfg.tool, G(:, :, end));
+fprintf('End error: d_SO3=%.3e | d_R3=%.3e m\n', e.dSO3, e.dR3);
+
+% back to home, then arm straight up
+rdkdc_int.goHome(io, cfg);
+result = struct('text', txt, 'start', g0, 'strokes', {S}, 'err', e);
 end
 
 
-% ================= letters =================
-function L = font(ch)
-% strokes of one letter, unit height, width 0.6, (u right, v up)
-a = @(cx, cy, r, t0, t1) [cx + r * cosd(linspace(t0, t1, 19)); cy + r * sind(linspace(t0, t1, 19))];
+function L = letter(ch)
+% strokes of one letter, height 1, width 0.6 (u right, v up)
+arc = @(cx, cy, r, a, b) [cx + r * cosd(linspace(a, b, 19)); cy + r * sind(linspace(a, b, 19))];
 switch ch
     case 'J'
-        L = {[0.15 0.6; 1 1], [[0.45; 1], a(0.225, 0.3, 0.225, 0, -180)]};
+        L = {[0.15 0.6; 1 1], [[0.45; 1], arc(0.225, 0.3, 0.225, 0, -180)]};
     case 'H'
         L = {[0 0; 1 0], [0.6 0.6; 1 0], [0 0.6; 0.5 0.5]};
     case 'U'
-        L = {[[0; 1], a(0.3, 0.3, 0.3, 180, 360), [0.6; 1]]};
-    case 'L'
-        L = {[0 0 0.6; 1 0 0]};
-    case 'T'
-        L = {[0 0.6; 1 1], [0.3 0.3; 1 0]};
-    case 'E'
-        L = {[0.6 0 0 0.6; 1 1 0 0], [0 0.45; 0.5 0.5]};
-    case 'F'
-        L = {[0.6 0 0; 1 1 0], [0 0.45; 0.5 0.5]};
-    case 'I'
-        L = {[0.3 0.3; 1 0]};
+        L = {[[0; 1], arc(0.3, 0.3, 0.3, 180, 360), [0.6; 1]]};
     otherwise
-        error('letter %s is not in the font (J H U L T E F I)', ch);
+        error('Only J, H and U are defined');
 end
 end
 
 
-% ================= helpers =================
-function P = densify(P, h)
-% points every h along a polyline
-out = P(:, 1);
+function G = poses(P, R, h)
+% pen poses every h meters along the points P, orientation R
+pts = P(:, 1);
 for i = 2:size(P, 2)
     n = max(1, ceil(norm(P(:, i) - P(:, i - 1)) / h));
-    t = (1:n) / n;
-    out = [out, P(:, i - 1) + (P(:, i) - P(:, i - 1)) * t]; %#ok<AGROW>
+    pts = [pts, P(:, i - 1) + (P(:, i) - P(:, i - 1)) * ((1:n) / n)]; %#ok<AGROW>
 end
-P = out;
-end
-
-function W = densifyPoses(P, Rpen, h)
-P = densify(P, h);
-W = zeros(4, 4, size(P, 2));
-for i = 1:size(P, 2), W(:, :, i) = poseAt(Rpen, P(:, i)); end
-end
-
-function g = poseAt(R, p)
-g = [R p(:); 0 0 0 1];
-end
-
-function ok = tableSafe(q, X, zMin)
-[T, ~, P] = rdkdc_ik.model(q);
-tip = T * X;
-ok = all(P(3, :) > zMin + 0.02) && tip(3, 4) > zMin + 0.003;
-end
-
-function [Q, dt, msg] = ikSolve(W, X, q, zMin, o)
-% IK for every pose, branch closest to the previous one, table and singularity checked
-n = size(W, 3); Q = zeros(6, n); dt = zeros(1, n); msg = '';
-p = rdkdc_ik.model(q) * X; p = p(1:3, 4);
-for k = 1:n
-    gt = W(:, :, k) / X;
-    Sol = rdkdc_ik.inverse(gt, 'ur5');
-    best = inf; qk = [];
-    for j = 1:8
-        x = real(Sol(:, j));
-        x = q + atan2(sin(x - q), cos(x - q));
-        if norm(rdkdc_ik.model(x) - gt, 'fro') > 1e-6 || ~tableSafe(x, X, zMin) ...
-                || abs(sin(x(5))) < 0.05 || abs(sin(x(3))) < 0.05
-            continue
-        end
-        if max(abs(x - q)) < best, best = max(abs(x - q)); qk = x; end
-    end
-    if isempty(qk) || best > 0.3
-        msg = sprintf('no safe IK at waypoint %d of %d', k, n); return
-    end
-    pk = W(1:3, 4, k);
-    dt(k) = max([0.05, norm(pk - p) / o.vCart, best / o.vJoint]);
-    Q(:, k) = qk; q = qk; p = pk;
+G = zeros(4, 4, size(pts, 2));
+for i = 1:size(pts, 2)
+    G(:, :, i) = [R pts(:, i); 0 0 0 1];
 end
 end
 
-function send(ur, Q, dt)
-if isempty(Q), return, end
-ur.move_joints(Q, dt);
-pause(sum(dt) + 1);
-end
-
-function q = bestIK(g, X, qNow, zMin)
-gt = g / X;
-Sol = rdkdc_ik.inverse(gt, 'ur5');
-best = inf; q = [];
-for j = 1:8
-    x = real(Sol(:, j));
-    x = qNow + atan2(sin(x - qNow), cos(x - qNow));
-    [T, ~, P] = rdkdc_ik.model(x);
-    if norm(T - gt, 'fro') > 1e-6 || any(P(3, :) < zMin + 0.05) || abs(sin(x(5))) < 0.05
-        continue
-    end
-    if norm(x - qNow) < best, best = norm(x - qNow); q = x; end
-end
-assert(~isempty(q), 'no safe IK solution above the first stroke');
-end
-
-function moveSlow(ur, q, v)
-q0 = reshape(ur.get_current_joints(), 6, 1);
-T = max(4, max(abs(q - q0)) / v);
-ur.move_joints(q, T);
-pause(T + 1);
-end
 
 function showPath(S)
-% planned strokes as red lines in RViz, topic /write_path
+% red lines of the letters in RViz, topic /write_path
 persistent pub tmr
 if isempty(pub)
     pub = ros2publisher(tf_frame.get_node_handle(), '/write_path', 'visualization_msgs/MarkerArray');
 end
 msg = ros2message(pub);
-for k = 1:numel(S)
+for k = 1:length(S)
     m = ros2message('visualization_msgs/Marker');
     m.header.frame_id = 'base_link';
-    m.ns = 'write_path'; m.id = int32(k);
-    m.type = int32(4); m.action = int32(0);          % LINE_STRIP, ADD
+    m.id = int32(k);
+    m.type = int32(4);
     m.pose.orientation.w = 1;
     m.scale.x = 0.003;
-    m.color.r = single(1); m.color.a = single(1);
-    pt = ros2message('geometry_msgs/Point');
-    pts = repmat(pt, 1, size(S{k}, 2));
+    m.color.r = single(1);
+    m.color.a = single(1);
+    pts = repmat(ros2message('geometry_msgs/Point'), 1, size(S{k}, 2));
     for i = 1:size(S{k}, 2)
-        pts(i).x = S{k}(1, i); pts(i).y = S{k}(2, i); pts(i).z = S{k}(3, i);
+        pts(i).x = S{k}(1, i);
+        pts(i).y = S{k}(2, i);
+        pts(i).z = S{k}(3, i);
     end
     m.points = pts;
-    if k == 1, msg.markers = m; else, msg.markers(k) = m; end
+    if k == 1
+        msg.markers = m;
+    else
+        msg.markers(k) = m;
+    end
 end
-if ~isempty(tmr) && isvalid(tmr), stop(tmr); delete(tmr); end
+if ~isempty(tmr) && isvalid(tmr)
+    stop(tmr);
+    delete(tmr);
+end
 tmr = timer('ExecutionMode', 'fixedRate', 'Period', 1, 'TimerFcn', @(~, ~) send(pub, msg));
 start(tmr);
 send(pub, msg);

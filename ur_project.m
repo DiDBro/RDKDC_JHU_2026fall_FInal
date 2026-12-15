@@ -48,7 +48,7 @@ end
 % start from home
 qInit = io.read();
 if max(abs(qInit - cfg.qHome)) > 1e-3
-    moveJointsSafe(io, qInit, cfg.qHome, cfg, true);
+    rdkdc_int.moveJointsSafe(io, qInit, cfg.qHome, cfg, true);
 end
 
 % teach start (1) with freedrive, or use sample start
@@ -56,9 +56,11 @@ if strcmpi(cfg.teachMode, 'freedrive')
     assert(~cfg.offline, 'ur_project:FreedriveOffline', ...
         'Freedrive requires a live ROS 2 connection.');
     ur.switch_to_pendant_control();
+    % give control back to ROS even if Ctrl+C is pressed here
+    backToRos = onCleanup(@() ur.switch_to_ros_control());
     input('Move robot to start pose (1) in freedrive, then press Enter: ', 's');
     qTaught = io.read();
-    ur.switch_to_ros_control();
+    clear backToRos
     pause(1.0);
     g1 = rdkdc_ik.model(qTaught) * cfg.tool;
     fprintf('pen axis z = %.2f, sin(q5) = %.2f\n', g1(3, 3), sin(qTaught(5)));
@@ -142,17 +144,7 @@ else
 end
 
 % move above (1)
-qNow = io.read();
-vSafe = min(cfg.jointMoveSpeed, 0.25);
-approachCfg = ikCfg;
-approachCfg.maxSpeed = vSafe * ones(6, 1);
-approachCfg.maxStep = pi - 1e-6;
-approachCfg.sampleStep = 0.05;
-approachCfg.dt = approachCfg.maxStep / vSafe;
-[qAbove1, info] = rdkdc_ik.select(qNow, plan.gAbove1, approachCfg);
-assert(~isempty(qAbove1), 'ur_project:NoSafeApproach', ...
-    'No safe approach IK solution (%s).', info.status);
-moveJointsSafe(io, qNow, qAbove1, cfg, false);
+rdkdc_int.moveToPose(io, plan.gAbove1, cfg);
 
 % result struct
 result = struct('mode', mode, 'config', cfg, 'plan', plan, 'success', false);
@@ -184,14 +176,8 @@ if isfield(result, 'segB') && result.segB.success
     end
 end
 
-% back to home
-moveJointsSafe(io, io.read(), cfg.qHome, cfg, true);
-% then arm straight up (ur5_interface home), slow joint move away from table
-qUp = [0; -pi/2; 0; -pi/2; 0; 0];
-qNow = io.read();
-T = max(4, max(abs(qUp - qNow)) / cfg.jointMoveSpeed);
-io.move(qUp, T);
-io.wait(T);
+% back to home, then arm straight up
+rdkdc_int.goHome(io, cfg);
 
 result.success = result.segA.success && ...
     isfield(result, 'segB') && result.segB.success && ...
@@ -214,59 +200,16 @@ clear rvizFrames;
 end
 
 
-function moveJointsSafe(io, qFrom, qTo, cfg, allowSingularStart)
-% joint move with safety check
-vSafe = min(cfg.jointMoveSpeed, 0.25);
-maxDq = max(abs(qTo - qFrom));
-if maxDq <= 1e-6
-    return;
-end
-T = max(2.0, maxDq / vSafe);
-moveCfg = cfg;
-moveCfg.maxSpeed = vSafe * ones(6, 1);
-[ok, reason] = rdkdc_int.segmentSafe(qFrom, qTo, T, moveCfg, allowSingularStart);
-assert(ok, 'ur_project:UnsafeJointMove', 'Blocked joint transition (%s).', reason);
-io.move(qTo, T);
-io.wait(T);
-end
-
-
 function r = ikTrajectory(G, cfg, io, ur)
-% IK path: solve every pose, pick the closest solution, send all at once
+% IK path: plan all poses, then send them at once
 % G: 4x4xn pen poses   r: success, status
-q = io.read();
-n = size(G, 3);
-Q = zeros(6, n);
-t = zeros(1, n);
-g = rdkdc_ik.model(q) * cfg.tool;
-p = g(1:3, 4);
 r.success = false;
-for k = 1:n
-    th = real(ur5InvKin(G(:, :, k) / cfg.tool));
-    th = th - 2*pi*round((th - q) / (2*pi));
-    d = max(abs(th - q));
-    for j = 1:8
-        if ~(norm(rdkdc_ik.model(th(:, j)) * cfg.tool - G(:, :, k)) < 1e-6)
-            d(j) = inf;
-        end
-    end
-    [dmin, j] = min(d);
-    if isinf(dmin)
-        r.status = sprintf('no IK at waypoint %d', k);
-        return
-    end
-    t(k) = max([0.05, norm(G(1:3, 4, k) - p) / cfg.ikCartSpeed, dmin / cfg.maxJointSpeed]);
-    [ok, why] = rdkdc_int.segmentSafe(q, th(:, j), t(k), cfg, false);
-    if ~ok
-        r.status = sprintf('%s at waypoint %d', why, k);
-        return
-    end
-    q = th(:, j);
-    p = G(1:3, 4, k);
-    Q(:, k) = q;
+[Q, t, r.status] = rdkdc_int.ikPlan(G, cfg, io.read());
+if ~strcmp(r.status, 'ok')
+    return
 end
 if isempty(ur)
-    for k = 1:n
+    for k = 1:size(Q, 2)
         io.move(Q(:, k), t(k));
     end
 else

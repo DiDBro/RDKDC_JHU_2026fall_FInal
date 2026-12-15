@@ -5,13 +5,13 @@ cfg = struct();
 % speed limits and home
 cfg.maxJointSpeed     = 0.05;
 cfg.jointMoveSpeed    = 0.12;
-cfg.qHome             = [0; -pi/2; pi/2; -pi/2; -pi/2; 0];
+cfg.qHome             = [pi/3; -pi/2; pi/2; -pi/2; -pi/2; 0];
 cfg.jointLimits       = repmat([-2*pi, 2*pi], 6, 1);
 cfg.jointLimits(3, :) = [-pi, pi];
 
 % tool: pen gripper
 cfg.usePen        = true;
-cfg.phiDeg        = 0;
+cfg.phiDeg        = 270;
 cfg.penTipLocal   = [-0.049; 0; 0.12228];
 cfg.tool          = [];
 
@@ -31,6 +31,11 @@ cfg.pushTravel      = 0.03;
 cfg.approachGap     = 0.01;
 cfg.liftHeight      = 0.18;
 cfg.waypointSpacing = 0.003;
+
+% extra task: writing
+cfg.writeStart      = [0 -1 0 0.35; -1 0 0 0.45; 0 0 -1 0.01; 0 0 0 1];
+cfg.letterHeight    = 0.05;
+cfg.penUp           = 0.02;
 
 % controller settings
 cfg.dt                = 0.30;
